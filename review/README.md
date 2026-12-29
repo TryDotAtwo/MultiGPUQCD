@@ -113,6 +113,13 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Exact Brillouin boundary rank](brillouin-rank.md) All finite periodic and antiperiodic extents, a zero-momentum exception and transfer to generic link averages.
 * [Does a stable Ritz ratio enclose the spectrum?](chebyshev-window.md) A Wilson counterexample, interpolation error on and beyond the chosen interval, and the cost of narrowing it.
 * [Which vector did QPB accept?](qpb-residual.md) Two updates to one solution, a two-mode counterexample at any squared tolerance between zero and one, and a trace through file output.
+* [Bounds for the Brillouin overlap kernel](brillouin-spectrum.md) A continuous free enclosure, a positive operator construction for shortest-path averages and its explicit plaquette costs.
+* [A sharper Wilson smoothness test](wilson-gap.md) One commutator per pair, a site bound and a family of four-dimensional SU(3) fields proving first-order sharpness.
+* [From arbitrary path sums to spectral bounds](path-enclosure.md) Transfer a matrix-valued free symbol to noncommuting transports, keeping loops and independent costs for ordering.
+* [From a multiply to a chiral observable](brillouin-cost.md) Threading reversals, multi-node timings, cascaded solves and two different targets for the fitted critical mass.
+* [Clearing a rational denominator on either side](kl-forms.md) An order-dependent reversal in the inversion table, stopping norms and executable Wilson and Brillouin polynomial paths.
+* [What survives from the previous right-hand side?](qpb-directions.md) Two well-conditioned sources that break the shared QPB v2 recurrence, and the effect of perturbing the second one.
+* [Scaling and stopping diagonal Kenney–Laub](kl-scale.md) An exact interval test, a bound for residuals with imperfect collinearity and matching worst-case growth when only norms are known.
 
 ## How to interpret the evidence
 
