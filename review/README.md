@@ -68,6 +68,9 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [When adding an output changes the charge](flow-observables.md) Three analytical fields or output selections distinguish cache reuse across operators, insufficient halo depth and shared scratch storage.
 * [Adaptive and fixed gradient flow](flow-integration.md) Why the preferred integrator changes with the flow horizon, and how five applications handle stage costs, reductions and tolerances.
 * [A three-field adaptive flow schedule](flow-storage.md) Field-copy and halo accounting, a constructive packing bound with rollback, and how the rank of future stage combinations controls reuse.
+* [Gauge history for adjoint flow](adjoint-replay.md) A fixed-slot quadratic family in QUDA, a constructive binomial alternative and a weighted break-even test.
+* [Which discrete adjoint?](discrete-adjoint.md) Anisotropy and order, a transverse Fourier witness, the resident gauge after return, projection and norm sensitivity.
+* [Where to put flow noise](fermion-flow.md) WHOT-QCD, LatticeGPU.jl, endpoint-dependent cost reversal and the variance of forward-only higher-point contractions.
 
 ## How to interpret the evidence
 
