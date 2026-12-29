@@ -24,6 +24,9 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Choosing stochastic trace estimators](trace-estimation.md) Costed comparisons, adverse results, displaced masks in code, and allocation at a prescribed error.
 * [Mixed levels in a two-point function](projected-correlators.md) Check transfer dimensions, retain off-diagonal contributions and project time-dependent insertions.
 * [Reusing polynomials across right-hand sides](reused-polynomials.md) A100 trace timings, failed seed solves, an isotropic-noise counterexample and correction paths.
+* [Which states survive compression?](distillation.md) LapH, profiles, fixed grids, sparse sampling and a cost boundary for wavelet contractions at fixed precision.
+* [From an eigenvector to an output column](distillation-code.md) QUDA-LapH, EasyDistillation with PyQUDA, Hadrons and Grid. Source packing, staging, collectives and liveness.
+* [Restoring components outside the smooth subspace](blending.md) Weights for repeated noise labels, inversion accounting and a QR alternative to per-pair synchronization.
 
 ## How to interpret the evidence
 
