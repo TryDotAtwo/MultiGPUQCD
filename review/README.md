@@ -41,6 +41,10 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Matrix engines and useful columns](matrix-engines.md) Möbius fifth dimension or many RHS, build widths, register arithmetic, padding and a fixed-batch comparison.
 * [Two-link staggered smearing](two-link.md) From corrected A100 and MI250X comparisons to a baryon job, gauge lifetime and time-slice ownership.
 * [A block solver’s residual metric](block-metric.md) Recovering a missing factor, a scale counterexample, and the scope of the diagnostics in Grid.
+* [Dense coarse solves](dense-bottom.md) A source-level accounting of simultaneous matrix copies, split-process collectives and the order of Cartesian exchanges.
+* [Portability of the dense stages](shape-portability.md) Cross-backend shape dependence, staging, useful widths and rank-sensitive thin factorizations.
+* [Gauge staples and MPI](staple-support.md) What scaled on LineShine, what ran on one GPU and which directional link messages suffice in kwqft.
+* [Kokkos and OpenMP](portable-kernels.md) Team coverage, effective bandwidth, compiler behavior and the transfer limits of miniature applications.
 
 ## How to interpret the evidence
 
