@@ -79,6 +79,10 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [How much independent information is in the θ curve?](theta-information.md) Sharp joint bounds from integer moments, a rounding specification and the different costs of resolving tails and cancellations.
 * [Thermal topology across ensembles](thermal-topology.md) Compare four estimators and matched-temperature counts. The nominal field size and the incidence of a nonzero charge both change.
 * [What does the slab parabola determine?](slab-curvature.md) A correlator identity, an ideal-gas counterexample, adjacent-sector checks and reuse of distributed slice profiles.
+* [Bridge++ from solver papers to trajectory records](bridge-trajectories.md) Contrast clover scaling and the scope of six public domain-wall logs, including the acceptance switch and timing boundaries.
+* [Communication and capacity in the same run](bridge-buffers.md) Reconstruct padded buffers and show why minimizing transmitted bytes and allocated space selects different process grids.
+* [Neff scaling and the Schur convention](domain-wall-scaling.md) Separate a physical approximation from a variable change, derive a test for independent layers and bound the condition-number search.
+* [From the scaled matrix to the link derivative](bridge-force.md) Isolate missing column factors and a stale boundary sign in one public OpenACC source tree.
 
 ## How to interpret the evidence
 
