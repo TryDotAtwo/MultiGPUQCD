@@ -88,6 +88,12 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Wilson corrections in production](wilson-reweighting.md) Follow variance and sign effects through openQCD, measurement papers and field-level CLS metadata.
 * [Can more noise samples rescue a singular correlator?](noise-tail.md) Compare the integrability of repeated draws, fitted weights, frequency splitting and spectral projection.
 * [A spectral condition behind the RHMC tolerance](rational-guard.md) Count shifted calls, derive an in-interval remainder bound and isolate a failure outside the interval.
+* [Which sign does a contour establish?](sign-projection.md) Polynomial Arnoldi, spectral flow, the double-negative CLS case, left-bound estimates and the count actually needed.
+* [Parallel contours in lattice QCD](contour-solves.md) Four numerical targets, measured convergences and the difference between an even shift and a shifted full matrix.
+* [Distributed solves and replicated moments](julia-contours.md) Julia source and tests, a global storage term, an equivalent reduction and a noncircular selection counterexample.
+* [Can a local bound settle a sign?](sign-local-bound.md) Magnetic graph bounds, colour holonomy, local positive lifts, quadratic residuals and a rank obstruction.
+* [Two small matrices for a Wilson sign](paired-moments.md) The role of the indefinite metric, half the quadrature nodes versus paired correction, error bounds and a trace test.
+* [Could the projected space have missed a mode?](moment-rank.md) A sharp independent Gaussian witness, limitations of discrete probes, numerical enclosures and repeated testing.
 
 ## How to interpret the evidence
 
