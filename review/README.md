@@ -63,6 +63,11 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Choices along the fifth dimension](fifth-dimension.md) Polar and optimal approximations, reflection symmetry, determinant cancellation and the limits of dispatch.
 * [From TWQCD to DWFQCD](twqcd.md) Which jobs use a shared lattice, how stream ancestry changes uncertainties and why rejected states matter.
 * [Can a flow measurement screen for nonzero index?](charge-proxy.md) An empirical upper bound on variance reduction from published paired counts, and the difference between correcting measurements and changing the measure.
+* [Buying a rare sector](rare-sectors.md) Direct, constrained and multicanonical determinations, a negative result traced to both original tables, and a work-ranking reversal.
+* [How often to compute the spectrum](spectral-cadence.md) Two different thermal boundary conditions, a general bound for nested measurement strides, and what new sampling evidence resolves.
+* [When adding an output changes the charge](flow-observables.md) Three analytical fields or output selections distinguish cache reuse across operators, insufficient halo depth and shared scratch storage.
+* [Adaptive and fixed gradient flow](flow-integration.md) Why the preferred integrator changes with the flow horizon, and how five applications handle stage costs, reductions and tolerances.
+* [A three-field adaptive flow schedule](flow-storage.md) Field-copy and halo accounting, a constructive packing bound with rollback, and how the rank of future stage combinations controls reuse.
 
 ## How to interpret the evidence
 
