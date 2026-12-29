@@ -25,6 +25,14 @@ Improvement requires $B_p>D_p/[C(1-1/p)]$. For a1 the table gives $5.26\,10^{13}
 
 For Roper, $T_4<T_1/4$. Even making all of $T_1$ perfectly divisible would miss this observation. At least one assumption of invariant unit costs, invariant work, a fixed serial component and purely additive communication must change. Reduced spilling with more aggregate memory is consistent with the eviction counts. Kernel efficiency and batch changes remain competing explanations. For deuterium two GPUs removed almost all evictions while making elapsed time slightly worse. At four GPUs the reported transfer volume increases from 8986 to 14552 GB relative to two, yet time decreases. Neither event count nor bytes alone is a sufficient performance statistic.
 
+## Checking the slides against the later paper
+
+[Graph Contractions for Calculating Correlation Functions in Lattice QCD, §7.4, Tables 2–3 and Fig. 16](https://misportal.jlab.org/sti/publications/19818/attachments/4563/3592979.3593409.pdf#page=9) resolves two ambiguities and exposes a discrepancy.
+
+* The queue carries metadata. Classification and construction can be reused for all slices and configurations of a compatible campaign. On one MI100 the first a1 slice costs 925.5 s classification, 929.4 s DAG and 117.1 s contractions. Thus even eliminating the last stage would yield at most $1972/1854.9\simeq1.063$ on that first slice with the other stages fixed. With unchanged per-slice time, contraction work first exceeds that setup at **16** slices, from $R>1854.9/117.1$. Tritium already costs 2952.3 s in contractions against just 56.4 s of setup. The deuterium entries in Table 2 sum to 815.5 s versus 811.5 s printed total. The a1 and tritium rows used here sum consistently.
+* Table 3 explicitly combines host-device and peer movement on MI100. For 1, 2, 4 GPUs these totals in GB are Roper 16074, 10729, 6302, deuterium 9538, 9159, 9013 and tritium 6959, 4807, 4039. Combined movement decreases in every row of this table. The earlier slide's byte column cannot be used as that combined measure. In particular the four-device deuterium slide entry exceeds even the later combined value. The two-device eviction counts also differ for Roper and deuterium, while the endpoints agree. A change of accounting alone need not explain every difference.
+* The paper agrees on the poor multi-meson outcome and discusses the gain for tritium in the rate plot. Largest absolute gain in GFLOP/s, largest ratio of times and largest decline in moved bytes need not select the same channel. Retain the tables as separate reports and avoid reconstructing per-link bandwidth from a mixture of their values.
+
 ## Three different interventions in the same ecosystem
 
 |Intervention and source|Evidence and comparison|Boundary|
