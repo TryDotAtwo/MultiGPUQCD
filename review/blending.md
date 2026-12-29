@@ -1,0 +1,65 @@
+# Blending and the cost of an orthogonal complement
+
+Projecting *external* interpolating fields into a spatially smooth subspace can improve overlap. Projecting an inserted local current into that subspace generally changes the current. [Peardon et al., §IV](https://arxiv.org/pdf/0905.2160#page=14) already explain the limitation of access to only selected propagator elements. [Hu et al., v3, Eqs. 1–2 and supplementary Eqs. 25–29](https://arxiv.org/html/2505.01719v3) restore contributions of the complement stochastically. Their all-to-all construction, a public sink-projection path in QUDA-LapH, and the estimator used by a downstream analysis are three different pieces of evidence.
+
+## What is exact?
+
+Let $V$ contain $e$ orthonormal gauge-covariant Laplacian modes on a time slice. The complementary spatial-colour space has dimension $D=N_c L_xL_yL_z-e$, with spin treated separately. A uniform random orthonormal $n$-frame in the complement gives the unbiased resolution
+
+$$
+ E\left[VV^\dagger+\frac{D}{n}\sum_{j=1}^n w_j w_j^\dagger\right]=I.
+$$
+
+A reuse trap appears for two sides of a current. With $P=\sum_j w_j w_j^\dagger$, substituting the factor $(D/n)^2$ in front of $P I P$ gives expectation $(D/n)I$ on the complement, since $P^2=P$. Even this identity current fails the naive product rule. For the same frame the weight on equal high labels is $D/n$. On distinct high labels it is $D(D-1)/(n(n-1))$. Low labels are always included.
+
+There is a direct way to generalize and to check a contraction compiler. Conditional on a complete complementary basis, choose $n$ labels uniformly without replacement. A monomial involving $k$ **distinct** high labels in that frame is included with probability $(n)_k/(D)_k$ using falling factorials. Invert that probability once per frame. This is the argument in the [v3 supplement](https://arxiv.org/html/2505.01719v3), including its sample-size limitation. A term with $k>n$ has zero inclusion probability. For a tensor product of $r$ resolutions with arbitrary coefficients the universal construction needs $n\ge\min(r,D)$ in that block. Products of weights across frames require the corresponding conditional independence. Counting by physical time alone is incorrect if frames are shared across times or generated with correlated choices. The identity applies to multilinear quantities before formation of ratios, variational eigenvalues or nonlinear fits.
+
+A finite-sample implication concerns basis symmetry. For the same sampled high subspace, an arbitrary unitary rotation of the frame leaves $P$ fixed. It can change the diagonal sum $\sum_i w_iw_i^\dagger M w_iw_i^\dagger$ in the weighted two-sided estimator. Thus the frame itself can matter to replay, even where a change of frame preserves the law. Phases and consistently relabelled permutations leave these rank-one projectors invariant up to the same permutation.
+
+## What the physics comparison pays for
+
+The [v3 paper, Table I, Tables X–XI and cost discussion](https://arxiv.org/pdf/2505.01719v3#page=33) includes a near-physical CLQCD ensemble F64P13 with $64^3\times128$, 41 configurations, 140 low and 60 stochastic modes. There are checks with three- and four-point pion observables and a nucleon axial result. [A subsequent scalar and tensor calculation, Appendix A and Fig. 5](https://arxiv.org/abs/2511.02326) uses the construction and tests the nucleon vector normalization using a separately determined pion normalization, including continuum behavior. Reusing compressed propagators over several operators can spread the cost. It also means these are not independent hardware benchmarks.
+
+* The paper's cost unit is a **12-column equivalent** inversion. There are $4(e+n)$ spin-resolved columns per source time for a complete compressed source basis. With 128 times, $41\times128\times200/3=349866\,\tfrac23$ such units, about 0.35 million. The expression printed below Table X uses 96 instead of 128, which yields 262,400. Table I, the displayed total and the light-plus-strange expression below Table XI agree with 128. This is an internal consistency reconstruction, not a log of the sources actually run.
+* Using simple inverse-sample variance scaling, the nonsinglet entry $1.234(8)$ would require about $0.35(0.008/(0.01\times1.234))^2=0.147$ million units to reach 1% statistical uncertainty. This is consistent with Table X. For the singlet $0.410(20)$ the analogous projection for 4% is $0.70(0.020/(0.04\times0.410))^2\simeq1.04$ million, while Table XI lists 0.70 million in both columns. The comparison does not specify enough to recover the latter conversion from the displayed statistical error alone. If only part of the uncertainty scales with extra solves one needs its decomposition.
+* The comparison crosses actions, volumes, covariances, source strategies and analyses. It also assumes a relative cost for low-precision solves. Inversion counts omit eigenspace construction, the whole stochastic basis, interconnect, compressed data traffic, contractions and fits. Even as a physics projection, independent repetition with stable variance is an assumption. The authors explicitly single out the high cost of applying this approach to overlap fermions.
+
+## Where the public code stops
+
+The following is the **sparse_grid** branch at the linked revision, not an identification of the implementation used by Hu et al.
+
+1. [Task selection](https://github.com/cosmon-collaboration/quda_laph/blob/af37a34334a5859010e34ccac4e6eb3201d72b59/source/task_quark_perambulators.cc#L154-L174) accepts an additional blended output or a random sparse grid, rejecting simultaneous use in this path. [The generator](https://github.com/cosmon-collaboration/quda_laph/blob/af37a34334a5859010e34ccac4e6eb3201d72b59/source/blending_utils.cc#L43-L68) visits sites by offsets in a seed-dependent stream. [Vector creation](https://github.com/cosmon-collaboration/quda_laph/blob/af37a34334a5859010e34ccac4e6eb3201d72b59/source/blending_utils.cc#L192-L205) and [the handler](https://github.com/cosmon-collaboration/quda_laph/blob/af37a34334a5859010e34ccac4e6eb3201d72b59/source/perambulator_handler.cc#L877-L892) use configuration and vector information, then orthonormalize per time slice among the random vectors. The handler explicitly defers projection off the low modes.
+2. [The output routine](https://github.com/cosmon-collaboration/quda_laph/blob/af37a34334a5859010e34ccac4e6eb3201d72b59/source/perambulator_handler.cc#L1422-L1452) reuses the solved quark sinks, applies the same QUDA projection to stochastic sink vectors and stores columns in HDF5. [The restart check](https://github.com/cosmon-collaboration/quda_laph/blob/af37a34334a5859010e34ccac4e6eb3201d72b59/source/perambulator_handler.cc#L1321-L1333) consults the additional outputs when present. This path can obtain extra **sink** projections for existing low-mode sources. It does not on its own establish all high-mode source solves required for an arbitrary high-to-high propagator, the projected current, or final weights. The data required depend on which ends of each line are external, on where the currents are, and on the adjoint relation available.
+3. [The header](https://github.com/cosmon-collaboration/quda_laph/blob/af37a34334a5859010e34ccac4e6eb3201d72b59/source/blending_utils.h#L139-L162) specifies how to use both projections. Put $Y$ equal to the random orthonormal columns before removing $V$, $C=V^\dagger Y$, and $\Phi$ equal to the solved columns. With $Z=(I-VV^\dagger)Y$, $Z^\dagger Z=I-C^\dagger C$. Take $R$ upper triangular with positive real diagonal and $R^\dagger R=Z^\dagger Z$. Then $W=ZR^{-1}$ is orthonormal and
+$$
+ W^\dagger\Phi=R^{-\dagger}\left(Y^\dagger\Phi-C^\dagger(V^\dagger\Phi)\right).
+$$
+The old projections suffice for this step if $C$, ordering, phases, precision and normalizations are consistent. A raw stored $Y^\dagger\Phi$ alone is insufficient. A new $V$ spanning a different subspace also changes the calculation. Positive definiteness and the accuracy of the orthogonalization matter.
+
+## Count the synchronization before choosing a factorization
+
+[The spatial inner product](https://github.com/cosmon-collaboration/quda_laph/blob/af37a34334a5859010e34ccac4e6eb3201d72b59/source/blending_utils.cc#L224-L246) accumulates locally in host loops, fills an array indexed by global time, then calls MPI_Allreduce on the world communicator in the parallel build. [The orthonormalizer](https://github.com/cosmon-collaboration/quda_laph/blob/af37a34334a5859010e34ccac4e6eb3201d72b59/source/blending_utils.cc#L271-L320) takes two norms per vector through the same inner product, makes two passes over previous columns, then checks every unordered pair again. In a complete nonfailing call with $n$ columns this gives
+
+$$
+ N_{\rm allreduce}=2n+3{n\choose2}.
+$$
+
+This count is of source-level collectives for this routine alone. Each has a logical payload of $2T$ doubles. With $n=60$, $T=128$ as a **size illustration from the paper**, it means 5,430 calls of 2,048 bytes, about 10.6 MiB total logical payload per rank. This is independent of the number of spatial lattice sites. It is neither the physical traffic on every link nor evidence that this path dominated a production run. The source also holds a lexicographic complex-double copy of all random vectors at once. That live memory is proportional to the local volume.
+
+### An algebraically equivalent candidate
+
+The following is a deduction from the two stages above. It changes the communication pattern. Its numerical suitability and speed are open.
+
+Suppose the original random columns are $Y_0$ before *either* orthogonalization, full rank after removal of $V$. In exact arithmetic let $Y_0=Y R_0$ and $(I-VV^\dagger)Y=W R_1$ be thin QR factorizations in the given column order with positive real diagonals in $R_0,R_1$. Then
+$$
+ (I-VV^\dagger)Y_0=W(R_1R_0).
+$$
+The product is upper triangular with positive diagonal. Uniqueness of the reduced QR in this convention proves that orthogonalizing the **projected raw columns directly** yields the same $W$, not merely its span. The first orthogonalization can be folded into this operation when only the resulting frame and projected coefficients are needed.
+
+One implementation option uses $H=Y_0^\dagger Y_0$ and $C_0=V^\dagger Y_0$. Instead of the sequential inner products above, form and reduce these small matrix sums in tiles across the ranks of each physical time slice. Form $R^\dagger R=H-C_0^\dagger C_0$ and replace $(R,Y,C)$ in the sink formula by $(R,Y_0,C_0)$ using this new factor. Apply triangular solves, keeping factor and row ordering. The strict requirement is consistency of all projections. Changing the meaning of an existing file containing $Y^\dagger\Phi$ to $Y_0^\dagger\Phi$ without converting it is incorrect. A compatible option is to generate the same pre-projection $Y$ by QR of $Y_0$ and retain the original file semantics.
+
+This exchanges more work per message for fewer dependencies. For a time slice the Hermitian upper triangle plus cross overlaps require $n(n+1)/2+en$ complex entries before compression of the real diagonal. Count the cross overlaps in *both* complete workflows when downstream analysis needs them. They need not be in the original orthonormalization phase. Packing, kernel launch, data placement, transfer and persistence of the factors can outweigh a latency saving. A communicator confined to a spatial slab suffices for these sums if it spans the complete slice and results are delivered to all consumers.
+
+**Numerical limits.** Forming a Gram matrix squares the condition number and subtracting the projected part can lose significant digits. If the low basis has drifted from orthonormality, $VV^\dagger$ itself needs correction, for example by a stable factorization of $V$ with corresponding coefficient transforms. The shortcut also assumes no rank truncation or pivot reordering changes the sampled frame. [Demmel et al., §§9–10](https://arxiv.org/abs/0806.2159) and [the TSQR implementation paper](https://arxiv.org/abs/0809.2407) give a communication-aware, Householder-based alternative. A direct QR of the ordered block $[V,Y_0]$ with consistent phases can recover the complementary columns without subtracting nearly equal Gram matrices. Include the price of processing the low block or reuse its existing factorization. Retain a stable path, check residual low-mode leakage and orthogonality in the accuracy contract, and propagate the actual transformation to **all** insertions. Bitwise identity does not follow from exact-arithmetic QR uniqueness.
+
+The practical question is whether the basis stage, including preparation of overlaps, is on the critical path after the cost of solves and downstream analysis. If an applicable profile bounds it to a small share, improving it in isolation cannot deliver a large campaign gain. If its storage prevents a decomposition or repeated collectives dominate, it becomes a plausible first target. No claim of novelty or speed follows from this accounting.
