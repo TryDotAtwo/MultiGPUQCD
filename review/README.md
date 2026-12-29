@@ -94,6 +94,12 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Can a local bound settle a sign?](sign-local-bound.md) Magnetic graph bounds, colour holonomy, local positive lifts, quadratic residuals and a rank obstruction.
 * [Two small matrices for a Wilson sign](paired-moments.md) The role of the indefinite metric, half the quadrature nodes versus paired correction, error bounds and a trace test.
 * [Could the projected space have missed a mode?](moment-rank.md) A sharp independent Gaussian witness, limitations of discrete probes, numerical enclosures and repeated testing.
+* [What is an overlap crossing worth?](overlap-crossings.md) Transmission, true changes and observable-specific autocorrelation in exact-sign simulations.
+* [Topological weights from boundary encounters](sector-flux.md) Surface density, grazing singularities, flux and virtual moves under a reversible kernel.
+* [Blocked overlap in JuliaQCD](julia-overlap.md) Wilson spinors, MPI transport, live mixed-precision storage and extra fields in a two-flavour force.
+* [Which projection can be batched?](julia-projection.md) An accepted pair of degenerate free Wilson modes distinguishes two projection orders and their adjoints.
+* [What if the rational sign equals one at the lower endpoint?](overlap-normalization.md) One-sided extrema, a check of the reflection-symmetric DWF formula and a sharp massive gap on a free lattice.
+* [Polling after the device has converged](julia-polling.md) Work still issued on split lattices, a posterior decision for the full iteration horizon and a distribution-free bound.
 
 ## How to interpret the evidence
 
