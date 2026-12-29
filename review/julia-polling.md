@@ -1,0 +1,58 @@
+# How late can a distributed solver notice it has stopped?
+
+[Review index](README.md) · [JuliaQCD overlap and MPI](julia-overlap.md) · [Reduction accuracy](precision-and-reductions.md)
+
+The [release notes](https://github.com/akio-tomiya/LatticeDiracOperators.jl/blob/a177e298acf240afe8cb3a0093c0036416c55df7/changes.md#L5-L33) distinguish the checked public product, compact correction and outer residual. A separate scheduling problem sits inside each blocked multi-shift solve. Delaying a host read can save a synchronization even though the device computes a convergence mask every iteration. How much collective work can continue after the mask has frozen the answer?
+
+## The predictor and what it predicts
+
+The [initial state](https://github.com/akio-tomiya/LatticeDiracOperators.jl/blob/a177e298acf240afe8cb3a0093c0036416c55df7/src/OverlapFermion/jacc_shifts.jl#L57-L72) and [coefficient update](https://github.com/akio-tomiya/LatticeDiracOperators.jl/blob/a177e298acf240afe8cb3a0093c0036416c55df7/src/OverlapFermion/jacc_shifts.jl#L96-L145) distinguish an active state, zero source, breakdown and success. At success on iteration $K$ the device sets the flag to $-(K+2)$. The [seed, coefficients and direction](https://github.com/akio-tomiya/LatticeDiracOperators.jl/blob/a177e298acf240afe8cb3a0093c0036416c55df7/src/OverlapFermion/jacc_blocked.jl#L215-L246) then stop advancing. Valid updates of non-seed solutions are [replayed through their last active slot](https://github.com/akio-tomiya/LatticeDiracOperators.jl/blob/a177e298acf240afe8cb3a0093c0036416c55df7/src/OverlapFermion/jacc_blocked.jl#L249-L281). The [host loop](https://github.com/akio-tomiya/LatticeDiracOperators.jl/blob/a177e298acf240afe8cb3a0093c0036416c55df7/src/OverlapFermion/jacc_blocked.jl#L324-L366) does the two exchanges and two distributed reductions **before** deciding whether to read the flag. When it does see success it decodes the true step $K$ as the next predictor, even after a late read.
+
+The [polling policy](https://github.com/akio-tomiya/LatticeDiracOperators.jl/blob/a177e298acf240afe8cb3a0093c0036416c55df7/src/OverlapFermion/jacc_shifts.jl#L199-L204) always checks at the iteration cap $M$. With no previous prediction it also checks every 12 steps. With positive prediction $t$ it checks step 48 and $t,t+6,t+12,\ldots$ within the cap. There is a separate [correction predictor](https://github.com/akio-tomiya/LatticeDiracOperators.jl/blob/a177e298acf240afe8cb3a0093c0036416c55df7/src/OverlapFermion/jacc_mixed.jl#L9-L14) from the [product predictor](https://github.com/akio-tomiya/LatticeDiracOperators.jl/blob/a177e298acf240afe8cb3a0093c0036416c55df7/src/OverlapFermion/jacc_projection.jl#L1-L14). The two calls in one [compact normal multiply](https://github.com/akio-tomiya/LatticeDiracOperators.jl/blob/a177e298acf240afe8cb3a0093c0036416c55df7/src/OverlapFermion/jacc_mixed.jl#L84-L87) share the former. A [change to the sign tolerance alone](https://github.com/akio-tomiya/LatticeDiracOperators.jl/blob/a177e298acf240afe8cb3a0093c0036416c55df7/src/OverlapFermion/overlap.jl#L206-L222) does not reset the workspace. The [action rebind](https://github.com/akio-tomiya/LatticeDiracOperators.jl/blob/a177e298acf240afe8cb3a0093c0036416c55df7/src/action/OverlapFermiAction.jl#L32-L39) can also reuse work across links. The algorithm does not assume that the next right-hand side converges in the predicted number of steps for correctness.
+
+For $t=400$, $K=49$, $M\ge400$, the read at 48 is early and the next read is at 400. That gives 351 extra iterations. With local $8^4$, all four axes split and 16 bytes per complex number, $\sum_d v/l_d=2048$. From the [payload derivation](julia-overlap.md), each step sends 1.5 MiB per rank. Thus the gap entails **526.5 MiB extra outgoing payload per rank and 702 additional scalar Allreduces**. This is conditional arithmetic. It excludes incoming traffic and protocol costs. Neither the frequency of this event nor elapsed seconds are established. In contrast the cold schedule overshoots by at most 11 steps, and after reaching $t$ the spacing bounds the delay by five.
+
+The [product benchmark](https://github.com/akio-tomiya/LatticeDiracOperators.jl/blob/a177e298acf240afe8cb3a0093c0036416c55df7/benchmark/overlap_jacc.jl#L27-L78) repeats a fixed source after warmup, and the [normal solver benchmark](https://github.com/akio-tomiya/LatticeDiracOperators.jl/blob/a177e298acf240afe8cb3a0093c0036416c55df7/benchmark/overlap_outer.jl#L10-L51) rotates solver order on a fixed field and source. These support timing stable cases. They do not identify the transition law across changing fields, masses, sources and accuracy tiers. The mask guarantees concern the arithmetic updates. They do not eliminate host transfers of [distributed reduction scalars](https://github.com/akio-tomiya/LatticeDiracOperators.jl/blob/a177e298acf240afe8cb3a0093c0036416c55df7/src/OverlapFermion/jacc_shifts.jl#L33-L44) or [pack synchronization and MPI waits](https://github.com/cometscome/LatticeMatrices.jl/blob/11857e0d200ce599943eacd4f262f5eaefc99668/src/LatticeMatrices_core.jl#L1048-L1105).
+
+## Alternatives with different assumptions
+
+* [Rupp et al., CG implementation, p. 9](https://arxiv.org/pdf/1410.4054#page=9) move a combined reduction buffer to the host, which already sees the residual needed to check every step. Their pipelined recurrence has a different arithmetic order. In the present distributed code the second reduction returns **before** the scalar mask update. A possible route is to include the previous mask in an already required host interaction, including at the next step. One must account for work already issued, guarantee identical control flow across ranks, flush the valid partial block, propagate breakdown, and preserve true residual checks. Reading a seed norm alone need not recover a multi-shift stopping decision.
+* [Tylek, TU Wien, §§3.5–3.7 and Tables 4.5–4.6](https://repositum.tuwien.at/handle/20.500.12708/231557) evaluates a conditional CUDA graph on an H100 in NGSolve. For point-Jacobi CG at 11,825 degrees of freedom the GPU solver takes 13.7 ms without the graph and 7.5 ms with it. At 514,637 the values are 177.9 and 134.6 ms. The comparison includes changes to dispatch and loop control. It is neither the marginal price of a poll nor evidence that host MPI progress can be captured in that graph.
+* A pure schedule change keeps the same recurrence, transport and device mask. [Viscolani's finite-horizon inspection problem](https://www.numdam.org/item/RO_1991__25_2_203_0.pdf) motivates separating observation cost from the cost of detecting a hidden event late. The discrete analysis below is for a frozen solver, where the terminal step is recorded, no extra arithmetic improvement is obtained after it, and completion must be observed by the cap.
+
+## An exact decision under a specified cost model
+
+Let $K\in\{1,\ldots,M\}$ be the first observable terminal step, treating the cap as terminal and a zero source as observable at the first legal read. Keep the **outcome** as well, since success, limit and breakdown have different consequences. Assume polling only exposes terminal status or survival, with all subsequent numerical operations independent of the poll schedule. At the start use the posterior predictive survival $S(a)=\Pr(K>a\mid\mathcal D)$ from comparable past information, $S(0)=1$, $S(M)=0$. A negative read at $a$ updates survival to $S(b)/S(a)$ for $b>a$ on reachable paths. The recorded flag gives exact $K$ for successes. A limit right-censors an uncapped convergence time. A failure is a separate outcome. Do not train on the first host detection time as if it were $K$.
+
+Suppose issuing an extra frozen step $i$ costs $f_i\ge0$ on the critical path, with $F_b=\sum_{i=1}^b f_i$. A read at $b$ costs $p_b$, and on detection an additional endpoint cost $r_b$ may apply, for example for a partial replay. These are net incremental costs on the actual backend. For this model they are independent of $K$ once the context is given. Work up to $K$ and outcome-dependent repairs independent of the detection time contribute a common expectation. For a schedule $0=b_0<\cdots<b_q=M$ with first detecting poll $B$, the variable cost is
+
+$$ F_B-F_K+\sum_{j:b_j\le B,\ j>0}p_{b_j}+r_B. $$
+
+A transition $a\to b$ occurs when $K>a$, detects completion with unconditional probability $S(a)-S(b)$, and accounts for the incremental prefix $F_b-F_a$. Therefore, ignoring the constant $-\mathbb E F_K$, the best full cost has the recursion
+
+$$ D_0=0,\quad D_b=-S(b)r_b+\min_{0\le a<b}\{D_a-S(a)F_a+S(a)(F_b+p_b+r_b)\}. $$
+
+Recover the schedule from predecessor indices. An adaptive policy using only survival has just one continuation branch at each read, so this comparison already covers all such deterministic policies. A random mixture cannot improve the minimum. Additional observations such as evolving residuals or contention require a larger state and can change the optimum.
+
+Each candidate $a$ supplies a line with slope $S(a)$ and intercept $D_a-S(a)F_a$. The slopes arrive in nonincreasing order. Maintain their lower envelope, discarding a middle line when its interval of optimality is empty. Query at $F_b+p_b+r_b$ by binary search, or advance along the envelope if these abscissae are nondecreasing. This gives $O(M\log M)$ or $O(M)$ work and $O(M)$ storage, respectively. Keep a specified tie order, including duplicate slopes and point ties, and retain the original recurrence if numerical comparisons are ambiguous. See also [Galil and Park on concave one-dimensional dynamic programming](https://mice.cs.columbia.edu/getTechreport.php?format=pdf&techreportID=1222) for the broader monotone case. An optimal schedule under this model does not establish that solving the model repays its own cost.
+
+## Two decisions possible with weak evidence
+
+**An extra read between $a$ and $c$.** Given survival at $a$, putting a read at $b\in(a,c)$ and otherwise keeping the schedule pays exactly when
+
+$$
+\Pr(K\le b\mid K>a,\mathcal D)\,[F_c-F_b+p_c+r_c-r_b]>p_b .
+$$
+
+It saves the rest of this interval and the next read only on detection. If the bracket is positive this gives a break-even probability. If even its upper credible benefit cannot pay for the read, omit it. There is no basis here to supply an empirical probability. For uncertain, correlated costs take the joint expectation with the event indicator.
+
+**No distribution at all.** For constant $f,p>0$ and common terminal cost, compare with a clairvoyant single read at $K$. In interval $j$ of integer length $L_j$ the worst extra cost is $f(L_j-1)+(j-1)p$, attained just after the preceding read. A worst-case allowance $R$ is feasible exactly when
+
+$$
+\sum_{j=1}^{1+\lfloor R/p\rfloor}
+\left(1+\left\lfloor\frac{R-(j-1)p}{f}\right\rfloor\right)\ \ge M .
+$$
+
+Necessity follows by bounding each length. Sufficiency follows by taking successive maximum lengths and truncating the last at the horizon. This is a distribution-free regret boundary, a different criterion from posterior expected cost. It can reject implausible delay promises without inventing a prior.
+
+For a deployed solver compare the best no-probe action, including retaining the present schedule, with the expected post-observation policy **over all remaining calls**. Use information available before each call, include incompatible and adverse outcomes, compilation, setup, monitoring, resource occupancy and communication. Look first for existing conditional step counts and exposed timing. If almost all the cost is in useful hops, even perfect detection has little value. No new timing or replacement of the library policy follows from this model alone.
