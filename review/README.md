@@ -100,6 +100,12 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Which projection can be batched?](julia-projection.md) An accepted pair of degenerate free Wilson modes distinguishes two projection orders and their adjoints.
 * [What if the rational sign equals one at the lower endpoint?](overlap-normalization.md) One-sided extrema, a check of the reflection-symmetric DWF formula and a sharp massive gap on a free lattice.
 * [Polling after the device has converged](julia-polling.md) Work still issued on split lattices, a posterior decision for the full iteration horizon and a distribution-free bound.
+* [From QDP expressions to a Chroma job](qdp-jit.md) Trace the early accelerator, JIT and QUDA comparisons, their included phases and the call inside a solver timer.
+* [Projected shifts in distributed expressions](qdp-shifts.md) What the packer sends, which work waits, how QMP requests persist and when staged and direct paths fit.
+* [What a reusable permutation must preserve](qdp-map-contract.md) Equal message counts with different site membership, peer identities and request reuse for general maps.
+* [What does a QPhiX residual certify?](qphix-residuals.md) An exact Wilson intermediate solution lost before the update, outer stagnation, collective counts and a sharp two-stage residual bound.
+* [When vectorization changes the process grid](vector-lineage.md) Reconcile multi-source HISQ rankings, KNC proxies, KNL solver and force scaling, and a 16,000-rank experiment.
+* [From generated vectors to matched messages](qphix-layout.md) Where parameters enter, a tile counterexample, live storage and the condition for sending the first ready face on a periodic two-rank axis.
 
 ## How to interpret the evidence
 
