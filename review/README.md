@@ -126,6 +126,13 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Extracting pion and kaon moments](mellin.md) Boosts, positive flow time and nonlocal reanalysis, including statistics, renormalization and a different insertion in LALIBE.
 * [Which covariant derivative product?](moment-order.md) Recover a symmetric traceless table, then separate two time-shift prescriptions with a gauge-field counterexample.
 * [How many fields must travel for a high moment?](moment-transport.md) Derive the exact coefficient space and one-step face ranks while retaining all orderings of the links.
+* [Wilson and smearing in programmable logic](fpga.md) Trace the gap between arithmetic estimates, local routing, placement failures and measured FPGA rates.
+* [What is in an accelerator HPCG result?](hpcg-fpga.md) Read a neighbouring benchmark's initialization, smoothing, halo and timing paths before transferring a claim.
+* [Which batch selected the Dslash policies?](quda-policy-state.md) Default NVSHMEM eligibility across a changing batch, a single Wilson request and the block-level constraints.
+* [QUDA halo reuse and split-grid rejoin](quda-release.md) Separate two reported failures and trace a further conditional ordering gap at a fused remote writer.
+* [What is timed in the JUPITER Chroma benchmark?](jupiter-hmc.md) Reconstruct the 3+1 warm-up, 24 multishift calls per update, 264 shift checks and live vector storage.
+* [The 2048-GPU JUWELS measurements](jupiter-scale.md) Geometry, reference records, a large per-site cost jump and the difference between generated and recorded solver targets.
+* [One clover trajectory from Titan to NVL72](chroma-ecp.md) Changes to the determinant split and integrator, dated measurements, active and reserved devices and changing ECP score definitions.
 
 ## How to interpret the evidence
 
