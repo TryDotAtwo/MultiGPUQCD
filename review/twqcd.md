@@ -8,7 +8,7 @@ The same collaboration used multiple GPUs for three different reasons. They made
 
 [Chiu, Lattice 2009, §§4–5](https://arxiv.org/pdf/0911.5029#page=5) gives an unusually useful sequence on a GTX 280. A literal port attained 15 GFLOP/s, constant/texture storage 30, short-loop unrolling 50, coalesced layout 80, fewer local variables 100, and temporal-neighbour reuse 120. These are cumulative stages. Their order can affect each increment. The 4 GB T10 accommodated up to $24^3\times48\times16$ in that design. At publication, the MPI and OpenMP extension was in progress. [The GPU cluster poster](https://www.nvidia.com/content/GTC/posters/43_Chiu_Simulation_of_Lattice_QCD.pdf) describes 64 S1070 GPUs and 56 GTX 285s, with a sustained aggregate figure. It supplies no strong-scaling curve for one trajectory across 120 devices.
 
-[Mao et al., Lattice 2010, §§2–4 and Table 1](https://arxiv.org/pdf/1101.0423#page=5) describe the mixed-precision CG in detail.
+[Chiu et al., Lattice 2010, §§2–4 and Table 1](https://arxiv.org/pdf/1101.0423#page=5) describe the mixed-precision CG in detail.
 
 * On the host a spin-colour real component varies fastest, then $s$. In the GPU layout four single-precision components are contiguous, then the fifth coordinate, then the remaining groups of four. Double precision uses pairs. Layout conversion enters transfers.
 * Threads differing in $s$ share links, which have no fifth index. A temporal loop exploits repeated neighbours. Spin projection precedes colour transport. The chiral $M_5$ blocks have $2N_s^2$ real coefficients independent of site and colour. The implementation uses shared source data and register-held coefficients, along with generated kernels and reduction work fused into earlier operations.
