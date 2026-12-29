@@ -21,6 +21,9 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Conditional sampling across sublattices](multilevel-measurements.md) Where pair reuse helps HVP or glueballs, biased versus corrected loops, real communication and memory in SIMULATeQCD.
 * [Corrected solves and low modes](corrected-measurements.md) When the correction reverses an estimator ranking, eigenvector storage and executable paths for HVP.
 * [Periodic distance coloring](probing-geometry.md) A counterexample at the seam, a minimum within the linear rule, and variance identities for randomized masks.
+* [Choosing stochastic trace estimators](trace-estimation.md) Costed comparisons, adverse results, displaced masks in code, and allocation at a prescribed error.
+* [Mixed levels in a two-point function](projected-correlators.md) Check transfer dimensions, retain off-diagonal contributions and project time-dependent insertions.
+* [Reusing polynomials across right-hand sides](reused-polynomials.md) A100 trace timings, failed seed solves, an isotropic-noise counterexample and correction paths.
 
 ## How to interpret the evidence
 
