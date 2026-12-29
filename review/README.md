@@ -1,0 +1,18 @@
+# Lattice QCD across GPUs and nodes
+
+This is a critical scoping review of calculations with lattice gauge fields. The unit of comparison is a claim about a specified operation under specified physical, numerical and machine conditions. All timings are literature results unless explicitly marked as derivations. No software mentioned here has been benchmarked by this review.
+
+## Reading routes
+
+* [What does “scales” mean?](scaling-units.md) Worked strong, weak and campaign comparisons, including a change of ranking and the effect of the reference allocation.
+* [From a lattice operator to a distributed launch](execution-paths.md) Call sites, control flow, eligibility, tuning and measurement boundaries in QUDA, Grid and SIMULATeQCD.
+
+## How to interpret the evidence
+
+The search starts from the [USQCD computing report](https://arxiv.org/abs/1904.09725), the [computational frontier white paper](https://arxiv.org/abs/2204.00039), [Boyle's algorithms review](https://arxiv.org/abs/2401.16620), the [Lattice QFT Software List](https://lattice-software.github.io/list/static/), [conference programmes](https://indico.fnal.gov/event/57249/sessions/22876/) and [ECP workloads](https://www.exascaleproject.org/research-project/latticeqcd/). These cover different populations. A solver review can miss contractions, a code catalogue can miss experimental methods, and a project score can hide changes in the physics workload.
+
+**Selection.** Follow the physical workflow from sampling to uncertainty. Search by mathematical problem and operation as well as by package, architecture and collaboration. Follow references back to the method, then look for later citations, independent adoptions, failures and production uses. Inspect code at named call sites when the implementation changes the interpretation. Include CPU, non-QCD and reduced-model results where they change a candidate mechanism or establish a limitation. Keep their evidence domain explicit. Treat versions of one work as one evidentiary lineage. A preprint and conference presentation of the same runs are not replications.
+
+**Reading convention.** A proposal motivates a hypothesis. A documented interface establishes stated support. A source path establishes an implementation in a revision. A timing establishes a result for its measured scope. An observable with error analysis is stronger evidence for a physics claim. Each step can fail to imply the next. Citations and section pointers are attached to the relevant claims. A missing condition stays unknown. Recommendations and derived comparisons are the review's interpretation.
+
+**Comparison fields.** Preserve the action, gauge ensemble, masses, spacing, global and local geometry, fifth dimension, boundary conditions, source and estimator, solver and stopping norm, precision by operation, included setup and I/O, topology, node/device unit, measured work, reference and uncertainty to the extent needed and reported. The useful endpoint depends on the job. It may be seconds per accepted solve, effective samples of a specified observable per device-hour, or time to a fixed error including systematic effects. An absence of evidence here is a search result, not a priority or novelty claim.
