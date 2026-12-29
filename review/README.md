@@ -52,6 +52,13 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [HILA Wilson hop](hila-wilson.md) Directional support and an analytic counterexample at two source revisions, with the limits of attribution.
 * [HILA transport](hila-communication.md) MPI vs NCCL/RCCL, effective overlap and numerical errors traced to stream order and cache state.
 * [Remote receive-buffer lifetime](halo-lifetime.md) A graph bound on simultaneous halo versions and the different roles of delivery and release in HILA, QUDA and Jacobi.
+* [Independent ensembles and heterogeneous slabs](heterogeneous-slabs.md) Early gauge simulations, multi-device decomposition, and a coverage condition for the QCDGPU map.
+* [OpenCL thermal lattices and source partitioning](opencl-fermions.md) CL2QCD, SANAM, differing resource units and a counterexample to using a single fastest batch size.
+* [CL2QCD v1.1 execution path](cl2qcd.md) Device discovery, decomposition, OpenCL copies, and the time and unit arithmetic of a reported rate.
+* [Overlap pipelines on clusters](overlap-performance.md) Two eigensystems, background-field multiplicity, clover and HISQ comparisons, GPU fusion and file conventions.
+* [Choosing a spectral investment](overlap-solvers.md) A mode count that wins only under uncertainty, sign relaxation, deflation, SUMR and Wilson preconditioning.
+* [From sign accuracy to the propagator](overlap-accuracy.md) Bounds, chiral defects, mass-shift identities, a one-mode example and index sensitivity.
+* [Chroma overlap code](chroma-overlap.md) Four paths through an exact projected source, mass-shift cancellation and early convergence with unequal tolerances.
 
 ## How to interpret the evidence
 
