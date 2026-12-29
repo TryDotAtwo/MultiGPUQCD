@@ -15,6 +15,8 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Accuracy and synchronization](precision-and-reductions.md) Residual definitions, local errors, lower precision, mixed arithmetic and collective wait times.
 * [What an accepted trajectory costs](hmc.md) Determinant factorization, rational corrections, parallel force work, tuning, stability and production evidence.
 * [The full trajectory in application code](trajectory-code.md) Follow solver choices, cache state, refresh, force, rejection, failure and checkpoint paths from application to device.
+* [Replica exchange, boundary defects and biases](topology-and-replicas.md) Two autocorrelation conventions, full and quenched evidence, which fields move in OpenStaPLE and MetaQCD.jl.
+* [From device time to an error bar](statistics-and-master-fields.md) Statistical and numerical stability, covariance windows, fixed topology and the volume needed for a master field.
 
 ## How to interpret the evidence
 
