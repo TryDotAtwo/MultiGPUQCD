@@ -1,6 +1,6 @@
 # What a trajectory in the JUPITER Chroma benchmark computes
 
-[Review index](README.md) · [HMC](hmc.md) · [Trajectory implementations](trajectory-code.md) · [Shifted solves](krylov-and-eigenvectors.md)
+[Review index](README.md) · [HMC](hmc.md) · [Trajectory implementations](trajectory-code.md) · [Shifted solves](krylov-and-eigenvectors.md) · [Larger cases and JUBE inputs](jupiter-scale.md) · [Chroma ECP](chroma-ecp.md)
 
 A run can be past software tuning and still entirely inside Markov-chain warm-up. In the Jülich Supercomputing Centre's [JUPITER Chroma benchmark](https://github.com/FZJ-JSC/jubench-chroma-qcd/blob/f5ca831905f7af45efed96ddbdbd9622a4945efe/README.md#L5-L11), this distinction is visible in the inputs, the actual control flow and the recorded outputs. It changes the interpretation of a reported trajectory time by more than a factor in a scaling formula.
 
