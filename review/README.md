@@ -141,6 +141,10 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Mass splits and twist splits on Summit](twisted-ratios.md) Acceptance, trajectory time and the actual branches behind the single-source and multiple-source interfaces.
 * [The order of the stout pullback](hasenbusch-force.md) A projected sign change in the three-ratio Chroma path at the public input parameters and what it does and does not imply for acceptance.
 * [One right-hand side per twist](shifted-columns.md) An exact Hermitian reduction, residual and action controls, coarse projections and limits of evidence from product solves.
+* [Two staggered packing paths](quda-tile-pack.md) Why the Dslash runtime stride is meaningful on one path and absent on another, despite successful builds.
+* [Which spinors a slab can reuse](slab-order.md) Exact site footprints, checkerboard index separations and a change of ranking under a different locality measure.
+* [When an untuned baseline persists](quda-cache.md) A temporary change to a C++ flag can replace measured entries and suppress later searches.
+* [What an occupancy sweep selects](quda-sweep.md) From Kepler HISQ to QUDA's proposed joint sweep, with a feasibility proof, exclusions, first-call effects and decision value.
 
 ## How to interpret the evidence
 
