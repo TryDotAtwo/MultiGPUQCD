@@ -77,6 +77,8 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [What is the cost of a mass derivative?](topology-response.md) Chiral response, a parameter ambiguity and where more stochastic solves help.
 * [Which staggered modes are reweighted?](mode-windows.md) Pair counting, the determinant, a source discrepancy and limits on selection uncertainty.
 * [How much independent information is in the θ curve?](theta-information.md) Sharp joint bounds from integer moments, a rounding specification and the different costs of resolving tails and cancellations.
+* [Thermal topology across ensembles](thermal-topology.md) Compare four estimators and matched-temperature counts. The nominal field size and the incidence of a nonzero charge both change.
+* [What does the slab parabola determine?](slab-curvature.md) A correlator identity, an ideal-gas counterexample, adjacent-sector checks and reuse of distributed slice profiles.
 
 ## How to interpret the evidence
 
