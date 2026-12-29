@@ -45,6 +45,13 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Portability of the dense stages](shape-portability.md) Cross-backend shape dependence, staging, useful widths and rank-sensitive thin factorizations.
 * [Gauge staples and MPI](staple-support.md) What scaled on LineShine, what ran on one GPU and which directional link messages suffice in kwqft.
 * [Kokkos and OpenMP](portable-kernels.md) Team coverage, effective bandwidth, compiler behavior and the transfer limits of miniature applications.
+* [SYCL and representation](sycl-and-representation.md) Changing the data representation changes backend comparisons. Separate experimental ports from defaults.
+* [Accelerator ports](accelerator-ports.md) AMD, Intel and other runtime paths, with a study of what an HMC comparison includes.
+* [A MILC campaign](milc-campaign.md) Build identity, simulation mode, process grids and a reversal under a change of rank placement.
+* [HiRep](hirep.md) Representation dependence, inter-group links and conflicting updates at face intersections.
+* [HILA Wilson hop](hila-wilson.md) Directional support and an analytic counterexample at two source revisions, with the limits of attribution.
+* [HILA transport](hila-communication.md) MPI vs NCCL/RCCL, effective overlap and numerical errors traced to stream order and cache state.
+* [Remote receive-buffer lifetime](halo-lifetime.md) A graph bound on simultaneous halo versions and the different roles of delivery and release in HILA, QUDA and Jacobi.
 
 ## How to interpret the evidence
 
