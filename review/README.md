@@ -74,6 +74,9 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Heavy-meson workflow in Hadrons](hadrons-flow.md) Application and module history, field names, boundary repeats, a reusable Laplacian and the actual stage-history fork.
 * [A traced winding line](polyakov.md) Five library paths, colour normalization, a gauge transformation witness and the choice between ordered segment products and reuse.
 * [Which time did the integrator reach?](flow-clock.md) An adaptive gauge-flow endpoint example and how a global squared norm changes the numerical work in weak scaling.
+* [What is the cost of a mass derivative?](topology-response.md) Chiral response, a parameter ambiguity and where more stochastic solves help.
+* [Which staggered modes are reweighted?](mode-windows.md) Pair counting, the determinant, a source discrepancy and limits on selection uncertainty.
+* [How much independent information is in the θ curve?](theta-information.md) Sharp joint bounds from integer moments, a rounding specification and the different costs of resolving tails and cancellations.
 
 ## How to interpret the evidence
 
