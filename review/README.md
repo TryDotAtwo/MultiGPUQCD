@@ -133,6 +133,11 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [What is timed in the JUPITER Chroma benchmark?](jupiter-hmc.md) Reconstruct the 3+1 warm-up, 24 multishift calls per update, 264 shift checks and live vector storage.
 * [The 2048-GPU JUWELS measurements](jupiter-scale.md) Geometry, reference records, a large per-site cost jump and the difference between generated and recorded solver targets.
 * [One clover trajectory from Titan to NVL72](chroma-ecp.md) Changes to the determinant split and integrator, dated measurements, active and reserved devices and changing ECP score definitions.
+* [What did the HMC multigrid refresh save?](quda-tracking.md) Separate setup policies, ordinary and nested GCR counters and four endpoint solves in a comparison of five trajectories.
+* [Tracking after checkerboarding](tracking-geometry.md) A free Wilson counterexample to orthogonality after parity restriction, the odd lift and the role of a forecast rotation.
+* [Which Krylov vectors reach a tracked subspace?](tracking-krylov.md) Derive the CG recording convention, contrast GCR residual histories and count storage that escapes the nominal pool cap.
+* [Does distributing a field change its Boltzmann weight?](hmc-volume.md) Follow the gauge term to Metropolis in an experimental QUDA branch, including an exact single-link diagnostic and the limits of return tests.
+* [Two implementations of a displaced force](force-gradient-paths.md) Follow openQCD and QUDA schedules through temporary gauge shifts, coarse projections and history-dependent choices.
 
 ## How to interpret the evidence
 
