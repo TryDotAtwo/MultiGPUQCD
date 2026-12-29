@@ -120,6 +120,12 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Clearing a rational denominator on either side](kl-forms.md) An order-dependent reversal in the inversion table, stopping norms and executable Wilson and Brillouin polynomial paths.
 * [What survives from the previous right-hand side?](qpb-directions.md) Two well-conditioned sources that break the shared QPB v2 recurrence, and the effect of perturbing the second one.
 * [Scaling and stopping diagonal Kenney–Laub](kl-scale.md) An exact interval test, a bound for residuals with imperfect collinearity and matching worst-case growth when only norms are known.
+* [Does a different space group change the cost?](honeycomb.md) Early scaling disagreements, pure gauge and quenched comparisons, operator mixing and the conditions for a large saving.
+* [Free Wilson spectrum of the 16-cell honeycomb](honeycomb-spectrum.md) Dispersion conventions, poles, chiralities and an exact optimal negative mass for the free interval.
+* [Wilson communication on the honeycomb](honeycomb-cut.md) Exact ranks for a generic or free rectangular cut, phase exceptions and the obstruction to two-colour elimination.
+* [Extracting pion and kaon moments](mellin.md) Boosts, positive flow time and nonlocal reanalysis, including statistics, renormalization and a different insertion in LALIBE.
+* [Which covariant derivative product?](moment-order.md) Recover a symmetric traceless table, then separate two time-shift prescriptions with a gauge-field counterexample.
+* [How many fields must travel for a high moment?](moment-transport.md) Derive the exact coefficient space and one-step face ranks while retaining all orderings of the links.
 
 ## How to interpret the evidence
 
