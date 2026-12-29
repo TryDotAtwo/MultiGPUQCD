@@ -59,6 +59,10 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Choosing a spectral investment](overlap-solvers.md) A mode count that wins only under uncertainty, sign relaxation, deflation, SUMR and Wilson preconditioning.
 * [From sign accuracy to the propagator](overlap-accuracy.md) Bounds, chiral defects, mass-shift identities, a one-mode example and index sensitivity.
 * [Chroma overlap code](chroma-overlap.md) Four paths through an exact projected source, mass-shift cancellation and early convergence with unequal tolerances.
+* [Four- and five-dimensional realizations](four-or-five.md) Schur complements, transfer of residuals, and what changed in a dynamical overlap comparison.
+* [Choices along the fifth dimension](fifth-dimension.md) Polar and optimal approximations, reflection symmetry, determinant cancellation and the limits of dispatch.
+* [From TWQCD to DWFQCD](twqcd.md) Which jobs use a shared lattice, how stream ancestry changes uncertainties and why rejected states matter.
+* [Can a flow measurement screen for nonzero index?](charge-proxy.md) An empirical upper bound on variance reduction from published paired counts, and the difference between correcting measurements and changing the measure.
 
 ## How to interpret the evidence
 
