@@ -27,6 +27,10 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Which states survive compression?](distillation.md) LapH, profiles, fixed grids, sparse sampling and a cost boundary for wavelet contractions at fixed precision.
 * [From an eigenvector to an output column](distillation-code.md) QUDA-LapH, EasyDistillation with PyQUDA, Hadrons and Grid. Source packing, staging, collectives and liveness.
 * [Restoring components outside the smooth subspace](blending.md) Weights for repeated noise labels, inversion accounting and a QR alternative to per-pair synchronization.
+* [When a contraction fits only if its path is generated](contraction-planning.md) ConCorD's candidate filters, a triton memory reversal, cache semantics, numerical fallback and batching.
+* [Redstar and the sign of multi-GPU scaling](redstar.md) Counterexamples on the same host, conflicting traffic series, MemHC, MICCO and scheduling a shared DAG.
+* [Nuclear correlators and term selection](nuclear-contractions.md) Exact antisymmetry, recursion, determinants, node-level timings, losses invisible to effective masses and NBS wave functions.
+* [From quark expressions to GPU reductions](contraction-code.md) QCT, Qlattice, bilocal blocks, Halide, harom, PyTorTractor and a pinned Tiramisu GPU generator and wrapper.
 
 ## How to interpret the evidence
 
