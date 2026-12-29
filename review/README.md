@@ -106,6 +106,13 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [What does a QPhiX residual certify?](qphix-residuals.md) An exact Wilson intermediate solution lost before the update, outer stagnation, collective counts and a sharp two-stage residual bound.
 * [When vectorization changes the process grid](vector-lineage.md) Reconcile multi-source HISQ rankings, KNC proxies, KNL solver and force scaling, and a 16,000-rank experiment.
 * [From generated vectors to matched messages](qphix-layout.md) Where parameters enter, a tile counterexample, live storage and the condition for sending the first ready face on a periodic two-rank axis.
+* [Automatic schedules from Sunway to DCUs](sunway.md) A manual win over genetic scheduling, later virtual-machine gains, sender identification and a reversal between QCD modules.
+* [What must cross a cut?](halo-rank.md) Tree matrix representations, Wilson spin spaces and overlapping Naik layers, including when grouping destinations cannot help.
+* [Batching powers across a slab](power-halos.md) Sharp linear bandwidth for Wilson, improved staggered, smearing, normal and even–odd products versus latency and replication.
+* [QPB sends a whole shell](qpb-exchange.md) Projection choices, a concrete read of a pending MPI receive in the axial path and work repeated across skin lists.
+* [Exact Brillouin boundary rank](brillouin-rank.md) All finite periodic and antiperiodic extents, a zero-momentum exception and transfer to generic link averages.
+* [Does a stable Ritz ratio enclose the spectrum?](chebyshev-window.md) A Wilson counterexample, interpolation error on and beyond the chosen interval, and the cost of narrowing it.
+* [Which vector did QPB accept?](qpb-residual.md) Two updates to one solution, a two-mode counterexample at any squared tolerance between zero and one, and a trace through file output.
 
 ## How to interpret the evidence
 
