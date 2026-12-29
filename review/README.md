@@ -71,6 +71,9 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Gauge history for adjoint flow](adjoint-replay.md) A fixed-slot quadratic family in QUDA, a constructive binomial alternative and a weighted break-even test.
 * [Which discrete adjoint?](discrete-adjoint.md) Anisotropy and order, a transverse Fourier witness, the resident gauge after return, projection and norm sensitivity.
 * [Where to put flow noise](fermion-flow.md) WHOT-QCD, LatticeGPU.jl, endpoint-dependent cost reversal and the variance of forward-only higher-point contractions.
+* [Heavy-meson workflow in Hadrons](hadrons-flow.md) Application and module history, field names, boundary repeats, a reusable Laplacian and the actual stage-history fork.
+* [A traced winding line](polyakov.md) Five library paths, colour normalization, a gauge transformation witness and the choice between ordered segment products and reuse.
+* [Which time did the integrator reach?](flow-clock.md) An adaptive gauge-flow endpoint example and how a global squared norm changes the numerical work in weak scaling.
 
 ## How to interpret the evidence
 
