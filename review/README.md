@@ -38,6 +38,9 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Rank mapping and transport](placement.md) Graph cuts, policy cache identity, ready-send preconditions, and allocation-dependent rankings.
 * [Fugaku and QWS](fugaku.md) Issue scheduling, small collectives, rank placement and an audit of the 102 PFLOP/s convention and stopping counters.
 * [Reconstructing Grid comparisons](grid-records.md) 28 archived records, matched geometries, policy reversals, units and the free-propagator check.
+* [Matrix engines and useful columns](matrix-engines.md) Möbius fifth dimension or many RHS, build widths, register arithmetic, padding and a fixed-batch comparison.
+* [Two-link staggered smearing](two-link.md) From corrected A100 and MI250X comparisons to a baryon job, gauge lifetime and time-slice ownership.
+* [A block solver’s residual metric](block-metric.md) Recovering a missing factor, a scale counterexample, and the scope of the diagnostics in Grid.
 
 ## How to interpret the evidence
 
