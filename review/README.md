@@ -9,6 +9,8 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Which physical problem is being solved?](physics.md) Actions, symmetries, boundary conditions, thermal and precision observables, and the meaning of an accuracy claim.
 * [How the main paths diverged](history.md) Original multi-GPU experiments, adverse results and how later work followed them.
 * [Native openQCD, openQxD and tmLQCD](openqcd-and-tuning.md) Solver port versus dynamical use, Bayesian optimization, and a trace of the residual check from CUDA to the log parser.
+* [How Wilson multigrid changes the work](wilson-multigrid.md) Construction, setup, many right-hand sides, and competing coarse operators with source traces.
+* [Staggered and domain-wall solvers](hisq-domain-wall.md) Kähler–Dirac blocking, rational shifts, alternative 5D coarsenings, split grids and convergence checks.
 
 ## How to interpret the evidence
 
