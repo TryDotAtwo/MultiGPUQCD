@@ -138,6 +138,9 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Which Krylov vectors reach a tracked subspace?](tracking-krylov.md) Derive the CG recording convention, contrast GCR residual histories and count storage that escapes the nominal pool cap.
 * [Does distributing a field change its Boltzmann weight?](hmc-volume.md) Follow the gauge term to Metropolis in an experimental QUDA branch, including an exact single-link diagnostic and the limits of return tests.
 * [Two implementations of a displaced force](force-gradient-paths.md) Follow openQCD and QUDA schedules through temporary gauge shifts, coarse projections and history-dependent choices.
+* [Mass splits and twist splits on Summit](twisted-ratios.md) Acceptance, trajectory time and the actual branches behind the single-source and multiple-source interfaces.
+* [The order of the stout pullback](hasenbusch-force.md) A projected sign change in the three-ratio Chroma path at the public input parameters and what it does and does not imply for acceptance.
+* [One right-hand side per twist](shifted-columns.md) An exact Hermitian reduction, residual and action controls, coarse projections and limits of evidence from product solves.
 
 ## How to interpret the evidence
 
