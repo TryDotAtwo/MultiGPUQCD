@@ -34,6 +34,10 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Light-by-light scattering and adaptive summation](hlbl.md) Coordinate sampling, contacts, normalization and sampled-point storage in Qlattice.
 * [Thousands of pions at fixed charge](many-pions.md) Generating functions, dynamic range, statistics, finite-time energies and the map to chemical potential.
 * [From transfer-matrix moments to energy levels](spectroscopy.md) Prony, block Lanczos, the noise debate, missing levels and the consequences for sources and sinks.
+* [Stencil bytes and extended gauge halos](halo-bytes.md) Finite-bundle operands, message lengths, edge forwarding, alignment and a source-level bound on padding.
+* [Rank mapping and transport](placement.md) Graph cuts, policy cache identity, ready-send preconditions, and allocation-dependent rankings.
+* [Fugaku and QWS](fugaku.md) Issue scheduling, small collectives, rank placement and an audit of the 102 PFLOP/s convention and stopping counters.
+* [Reconstructing Grid comparisons](grid-records.md) 28 archived records, matched geometries, policy reversals, units and the free-propagator check.
 
 ## How to interpret the evidence
 
