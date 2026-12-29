@@ -13,6 +13,8 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Staggered and domain-wall solvers](hisq-domain-wall.md) Kähler–Dirac blocking, rational shifts, alternative 5D coarsenings, split grids and convergence checks.
 * [What many sources share](krylov-and-eigenvectors.md) Separate batched, block, shifted and split-grid approaches, deflation and spectral measurements.
 * [Accuracy and synchronization](precision-and-reductions.md) Residual definitions, local errors, lower precision, mixed arithmetic and collective wait times.
+* [What an accepted trajectory costs](hmc.md) Determinant factorization, rational corrections, parallel force work, tuning, stability and production evidence.
+* [The full trajectory in application code](trajectory-code.md) Follow solver choices, cache state, refresh, force, rejection, failure and checkpoint paths from application to device.
 
 ## How to interpret the evidence
 
