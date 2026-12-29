@@ -17,6 +17,8 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [The full trajectory in application code](trajectory-code.md) Follow solver choices, cache state, refresh, force, rejection, failure and checkpoint paths from application to device.
 * [Replica exchange, boundary defects and biases](topology-and-replicas.md) Two autocorrelation conventions, full and quenched evidence, which fields move in OpenStaPLE and MetaQCD.jl.
 * [From device time to an error bar](statistics-and-master-fields.md) Statistical and numerical stability, covariance windows, fixed topology and the volume needed for a master field.
+* [Domain-decomposed HMC](domain-hmc.md) Boundary determinants, production choices in PACS, an operator-cost bound, mask coverage, and precision confounders in Grid.
+* [Conditional sampling across sublattices](multilevel-measurements.md) Where pair reuse helps HVP or glueballs, biased versus corrected loops, real communication and memory in SIMULATeQCD.
 
 ## How to interpret the evidence
 
