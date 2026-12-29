@@ -145,6 +145,11 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Which spinors a slab can reuse](slab-order.md) Exact site footprints, checkerboard index separations and a change of ranking under a different locality measure.
 * [When an untuned baseline persists](quda-cache.md) A temporary change to a C++ flag can replace measured entries and suppress later searches.
 * [What an occupancy sweep selects](quda-sweep.md) From Kepler HISQ to QUDA's proposed joint sweep, with a feasibility proof, exclusions, first-call effects and decision value.
+* [The cost of choosing a process map](mapping-evidence.md) Negative results, GPU-HeiPa selection and storage costs, graph scores and exposed halo time.
+* [From Tofu routing to the physical box](qws-shape.md) K and Fugaku predictions checked against measured waits. A successful QWS remap can change global extents.
+* [When Cartesian blocks lose](torus-hosts.md) A periodic family with exact best peak and total sends. Disconnected rank sets can be required.
+* [When Cartesian blocks suffice](nested-cuts.md) Product bounds and an exact assignment across nested groups for processes arranged in cycles of lengths two and four.
+* [When link prices change the optimum](price-torus.md) Four placements solve the nested 3 by 4n case over all positive face and tier weights. Conditions for learning the prices.
 
 ## How to interpret the evidence
 
