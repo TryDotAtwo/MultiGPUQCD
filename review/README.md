@@ -83,6 +83,11 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Communication and capacity in the same run](bridge-buffers.md) Reconstruct padded buffers and show why minimizing transmitted bytes and allocated space selects different process grids.
 * [Neff scaling and the Schur convention](domain-wall-scaling.md) Separate a physical approximation from a variable change, derive a test for independent layers and bound the condition-number search.
 * [From the scaled matrix to the link derivative](bridge-force.md) Isolate missing column factors and a stale boundary sign in one public OpenACC source tree.
+* [Which weight count?](reweight-counts.md) Trace a normalization through JLQCD references and bound concentration and block influence.
+* [Three low-mode corrections](determinant-corrections.md) Separate exact subspace updates, truncated spectra and stochastic determinants, with error bounds for weighted observables.
+* [Wilson corrections in production](wilson-reweighting.md) Follow variance and sign effects through openQCD, measurement papers and field-level CLS metadata.
+* [Can more noise samples rescue a singular correlator?](noise-tail.md) Compare the integrability of repeated draws, fitted weights, frequency splitting and spectral projection.
+* [A spectral condition behind the RHMC tolerance](rational-guard.md) Count shifted calls, derive an in-interval remainder bound and isolate a failure outside the interval.
 
 ## How to interpret the evidence
 
