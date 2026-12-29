@@ -1,0 +1,75 @@
+# Trading device fields, host copies and halo exchanges in adaptive flow
+
+[Review index](README.md) · [Integrator comparisons](flow-integration.md) · [Flow observables](flow-observables.md) · [Halo lifetimes](halo-lifetime.md)
+
+**Result.** For the embedded three-stage pair below, three full uncompressed link-field allocations suffice in exact arithmetic, retaining the original field for rejection and evaluating each force once per attempt. This is a constructive storage bound under stated assumptions. It is neither a minimality claim nor a measured acceleration. The separate communication analysis also applies to the existing four-field path without changing the arithmetic representation.
+
+## What is already implemented?
+
+[SIMULATeQCD](https://arxiv.org/pdf/2306.01098) supports fixed and adaptive evolution. Its [documentation](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/docs_src/03_applications/gradientFlow.md#L67-L74) describes two adaptive routes. Count only the persistent group-size fields for now. Let $F=4(2N_c^2)b\prod_\mu(\ell_\mu+2r_\mu)$ bytes, where $b$ is bytes per real scalar and the [halo radius](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/base/indexer/bulkIndexer.h#L184-L208) vanishes on unsplit axes in the standard layout. This follows from [the allocation](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/gauge/gaugefield.h#L20-L35), [the full stacked representation](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/base/math/su3array.h#L23-L31) and [its byte count](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/base/math/stackedArray.h#L74-L80). Include reduction arrays, additional observable fields, halo workspaces, allocator overhead and other live processes separately.
+
+### Host-backed route
+
+The two [base device fields](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/modules/gradientFlow/su3rungeKutta3.h#L45-L64) are supplemented by [four host fields](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/modules/gradientFlow/su3rungeKutta3AdStepSize.h#L11-L39). [Assignment](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/gauge/gaugefield.h#L37-L48) reaches [a full-size copy](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/base/math/stackedArray.h#L46-L50), dispatched [by memory location](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/base/memoryManagement.cpp#L100-L133). Counting assignments in [one attempt](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/modules/gradientFlow/su3rungeKutta3AdStepSize.h#L157-L231) gives
+
+| Transfer | Lines | Field equivalents |
+|---|---|---:|
+| Device to host | 165, 170, 181, 187, 193 | 5 |
+| Host to device | 182, 188, 194, 196, 210 | 5 |
+| Host to host | 166, 171 | 2 |
+| Additional host to device on rejection | 224 | 1 |
+
+For $p$ attempts ending in one acceptance this is $(11p-1)F$ across the host/device boundary plus $2pF$ host copy payload. Halo staging is separate. The [other implementation](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/modules/gradientFlow/su3rungeKutta3AdStepSizeAllGPU.h#L14-L36) adds two device fields and uses [swaps](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/modules/gradientFlow/su3rungeKutta3AdStepSizeAllGPU.h#L95-L118) for rollback. These are [storage swaps](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/gauge/gaugefield.h#L87-L89), not assignments. The memory-feasibility question precedes any preference for the latter route.
+
+### Which halos have consumers?
+
+In [the all-device path](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/modules/gradientFlow/su3rungeKutta3AdStepSizeAllGPU.h#L47-L119) there is one entry refresh, five inner refreshes per attempt, and in [the application](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/applications/main_gradientFlow.cpp#L886-L893) one after acceptance. Inspect the [bulk iteration](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/gauge/gaugefield.h#L158-L164), [first stage](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/modules/gradientFlow/su3rungeKutta3.h#L141-L151), [paired algebra combinations](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/modules/gradientFlow/su3rungeKutta3AdStepSize.h#L73-L91), [last two group updates](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/modules/gradientFlow/su3rungeKutta3.h#L214-L265), [distance](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/modules/gradientFlow/su3rungeKutta3AdStepSize.h#L114-L143) and [Wilson](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/modules/gradientFlow/gradientFlow.h#L50-L66) or [Zeuthen force](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/modules/gradientFlow/gradientFlow.h#L124-L140). The dependencies are as follows.
+
+| Field at refresh | Consumer | Needs remote values at this point? |
+|---|---|---|
+| A on entry | Force on original links | Yes if halos are stale |
+| B at line 69 | $Z_0$ used at the same link | No |
+| C at 70 | Force on $W_1$ | Yes on split stencil axes |
+| C at 84 | Force on $W_2$ | Yes on split stencil axes |
+| D at 85 | Embedded group estimate for local distance | No |
+| B at 91 | Candidate for local distance, then possible acceptance | Only an accepted field needs valid halos for the next stencil |
+| Caller after acceptance | Observables or next step | Yes if a neighbour read follows and the halo has not already been filled |
+
+With valid entry halos, no intervening gauge writes and the accepted output refreshed once, the value dependencies permit **$2p+1$ instead of $5p+2$ calls**. Invalid input halos add a refresh to the proposed schedule. This comparison counts calls in the integration path, excluding separate measurement exchanges. It assumes consistent rank order, no pending writes to reused buffers and explicit replacement of any needed completion fences. [A refresh](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/base/communication/siteComm.h#L285-L354) can take different backend paths and even return immediately on a single rank. The same [workspace](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/base/communication/siteComm.h#L94-L101) can also back [reduction data](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/base/latticeContainer.h#L94-L108). An asynchronous implementation has to respect those lifetimes. [QUDA already exchanges the evolving group field at three stages](https://github.com/lattice/quda/blob/406f3e711203d6ee010a9c8f65f485f143c26466/lib/gauge_wilson_flow.cpp#L30-L41) of its fixed third-order step.
+
+For illustration only, take a local $32^3\times16$ block, time split, depth one, full double-precision SU(3). Then $F=324$ MiB. One unrejected host-backed attempt copies 3,240 MiB across memory domains before any halo staging. The full-link outgoing payload for the two time faces is 36 MiB per exchange. Under that packing model seven calls correspond to 252 MiB and three to 108 MiB per rank. No packet overhead, receives or topology effects are included. A deeper stencil changes both the traffic and whether a field fits.
+
+## A third point on the memory curve
+
+The starting point is the pair in [Fritzsch and Ramos, Appendix D](https://arxiv.org/pdf/1301.4388). [Bazavov and Chuna, Eqs. 31–34, footnote 4 and Algorithm 8](https://arxiv.org/pdf/2101.05320) discuss the difficulty of low storage for embedded methods. The [MILC adaptive layout](https://github.com/milc-qcd/milc_qcd/blob/cda70978b154dbf6de2f5997c3deaeec0ac40a8f/wilson_flow/lattice.h#L32-L57) already uses anti-Hermitian arrays for the stages. The following derivation asks how many **independent combinations** have to survive to the next stencil and how to pack them.
+
+Let $Z_i=hZ(W_i)$ be anti-Hermitian and $W_0=U$. Define $D=8Z_1/9-17Z_0/36$ and $E=2Z_1-Z_0$. For a complex $n\times n$ anti-Hermitian matrix, one triangle off the diagonal and all imaginary diagonal entries require $n(n-1)+n=n^2$ real scalars. Keep all diagonals even for a traceless force. Two such matrices require $2n^2$ reals, **exactly the size of one full complex matrix**. No group reconstruction or conversion to a lower precision is needed in the algebraic construction.
+
+Use three allocations A, B and C. One thread or cooperating group owns all stores to a particular bulk link. Synchronization between stages is a true dependency.
+
+1. Leave A equal to $U$ throughout the attempt. Read its valid stencil, compute $Z_0$ and write the packed result to B. Write $W_1=\exp(Z_0/4)U$ to C. Complete the halo of C.
+2. With C **read only**, evaluate $Z_1$. Load the local $Z_0$ before replacing B at that link by the packed pair $(D,E)$. Complete this pass before modifying C. A naive fused write into C here would race a neighbour's evaluation of $Z_1$.
+3. Update C in place by $W_2=\exp(D)W_1$ using only the same link. Refresh its halo.
+4. Evaluate $Z_2$ from the unchanged C stencil. Read both halves of B locally. Form $\widetilde V=\exp(E)U$ and $V=\exp(3Z_2/4-D)W_2$. Compute the link distance before retiring the temporaries and overwrite B at that link with the full $V$. A block maximum and a global reduction can replace a stored field of distances if the finite-value and reduction contracts are preserved.
+5. If rejected, A and its halos are intact. Reuse B and C as scratch with the new step. On acceptance make B the new state, update time once, invalidate old observables and refresh only the required accepted halos. No collective decision is skipped.
+
+This is a liveness proof. At the second stencil only the original field, intermediate group links and two local algebra matrices survive. During the last pass B is overwritten link by link, since no other output reads those algebra entries. It assumes that the final two exponentials and distance can be scheduled with local temporaries and reduction scratch, and that B's layout permits disjoint link-wise overwrites. A change from stacked to interleaved addressing requires an explicit ownership proof. One can also split a costly final kernel by recomputation or staging if pressure spills to memory, but that is a different cost point. The claim of $3F$ concerns group-sized allocations. In the illustrative case this is 972 MiB instead of 1,296 MiB. It gives no 25% bound on total allocated memory.
+
+### Which other integrators admit the idea?
+
+At a stage boundary collect as rows of a matrix the coefficients of future linear combinations of already evaluated algebra fields. With arbitrary independent past values, linear summaries, no recomputation and no recovery from group states, their rank is necessary and sufficient for representing these combinations. Indeed the kernel of the stored linear map must lie inside the kernel of the required map, and a row-space basis suffices. This statement concerns the linear part of the schedule. Products of exponentials do **not** in general combine by adding exponents.
+
+For the pair above the two rows $(-17/36,8/9)$ and $(-1,2)$ have determinant $-1/18$. One combination is insufficient in that restricted model. For a more general third-order scheme put $D=aZ_0+bZ_1$, stage times $c_2,c_3$, and use the embedded exponent $\lambda_1Z_0+\lambda_2Z_1+\lambda_3Z_2$. The two order conditions in the paper require $\sum\lambda_i=1$ and $c_2\lambda_2+c_3\lambda_3=1/2$. The first two coefficients are proportional to $(a,b)$ precisely when a scalar $s$ solves
+
+$$
+s\,[b c_2-(a+b)c_3]=1/2-c_3,\qquad
+(\lambda_1,\lambda_2,\lambda_3)=(sa,sb,1-s(a+b)).
+$$
+
+Using [Table B.3](https://arxiv.org/pdf/2101.05320) reproduces the exceptional reuse described in the footnote. W6 gives $s=3$ and $\lambda_3=-1/4$. For W7 the [recurrence](https://github.com/GianlucaFuwa/MetaQCD.jl/blob/d7c16567d01b0d9298a63d5fb6c9cf53e0c32775/src/smearing/gradientflow_integrators.jl#L51-L62) has $(a,b)=(-25/48,15/16)$ and $(c_2,c_3)=(1/3,3/4)$. The bracket vanishes with nonzero right side. **Both** still fit the two-combination packing when the embedded exponent is linear in the stages. Store the first two terms of its sum beside $D$ and add the last term when $Z_2$ is available. Choosing a different $\lambda$ changes the controller and is only legal when that change is permitted.
+
+### Floating-point and performance boundary
+
+* The [Wilson force](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/gauge/gaugeActionDeriv.h#L17-L29) explicitly calls [traceless anti-Hermitian projection](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/base/math/su3.h#L1165-L1181). Even here, reconstructing the last diagonal as minus the sum of the first two can change rounding. The nine-real choice avoids that step. A transported [Zeuthen combination](https://github.com/LatticeQCD/SIMULATeQCD/blob/f44cbb60e9dde1c6846afff9e453033f0485445e/src/modules/gradientFlow/gradientFlow.h#L124-L140) may be anti-Hermitian in exact arithmetic and lose the property at roundoff. Simply projecting it again changes the discrete computation.
+* For a bitwise contract, prove equality of the reconstructed components, operation order, floating-point modes and signed-zero handling or keep the full representation. For an error-bounded contract, an interval on $d$ that crosses the decision boundary is insufficient for choosing the branch. Re-evaluate with the reference path **from A** when needed. Agreement on the branch alone does not guarantee the same next $h$, final state or output. The controller and required accuracy must also be respected.
+* The storage result holds for full matrices. A compressed group link may be smaller than two algebra matrices. Alignment, vector lanes, register pressure, reduction workspace, packing and live neighbour traffic belong in the eligibility and cost model. A complete candidate set includes the existing host-backed and device-backed schemes, fixed-step methods at acceptable error, and a different decomposition when a field does not fit. A capacity crossing or eliminating a dominant transfer can justify a new implementation. No available timing here resolves that trade for a new machine.
