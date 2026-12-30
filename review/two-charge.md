@@ -2,7 +2,9 @@
 
 [Review](README.md) · [Center averaging](center-orbits.md) · [Alias bounds](replica-alias.md) · [Combining ensembles](orbit-bridges.md)
 
-[Adam et al., Eqs. (32)–(37)](https://arxiv.org/html/2604.14117) tabulate two one-dimensional functions per field. Their reported thermodynamics projects baryon number at $\varphi_S=0$. That sums over strangeness sectors. It does not select net strangeness zero or tune a chemical potential to zero **mean** strangeness. The paper leaves the joint projection open.
+For the canonical study, the formulas for the angle tables here refer to [arXiv v1](https://arxiv.org/abs/2604.14117v1). See the [version comparison](replica-derivatives.md) before using the journal notation.
+
+[Adam et al., Eqs. (32)–(37)](https://arxiv.org/html/2604.14117v1) tabulate two one-dimensional functions per field. Their reported thermodynamics projects baryon number at $\varphi_S=0$. That sums over strangeness sectors. It does not select net strangeness zero or tune a chemical potential to zero **mean** strangeness. The paper leaves the joint projection open.
 
 [Bellwied et al., Eq. (9), Table I and Secs. III–IV](https://arxiv.org/pdf/2102.06625) provide a contrasting two-angle calculation. They simulate imaginary baryon and strangeness chemical potentials at 145, 150, 155 and 160 MeV with $N_t=8,10,12$ and $LT$ near 3. The reported 144 points include the origin. Nonzero points have individual RHMC streams, measuring every fifth configuration. They constrain Fourier coefficients of the **pressure** via fluctuation observables. The authors describe continuum estimates given remaining taste effects. The text next to Table I gives $j=0,\ldots,9$ alongside $9\times16=144$ and 143 nonzero pairs. Those inclusive bounds give ten values, so the exact grid should not be reconstructed from the endpoints alone. Pressure coefficients have a different meaning from the following Fourier coefficients of the normalized partition function.
 
