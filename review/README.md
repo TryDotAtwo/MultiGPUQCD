@@ -27,16 +27,17 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 19. [Density derivatives](#density-derivatives)
 20. [Canonical and imaginary chemical potentials](#canonical-and-imaginary-chemical-potentials)
 21. [Real density and criticality](#real-density-and-criticality)
-22. [Thermal rates and real time](#thermal-rates-and-real-time)
-23. [Learned estimators and local controls](#learned-estimators-and-local-controls)
-24. [Transformed dynamics and defect flows](#transformed-dynamics-and-defect-flows)
-25. [Learned actions and sector proposals](#learned-actions-and-sector-proposals)
-26. [Learned solvers and inverse approximations](#learned-solvers-and-inverse-approximations)
-27. [Plaquette variables and local refinement](#plaquette-variables-and-local-refinement)
-28. [Diffusion and population sampling](#diffusion-and-population-sampling)
-29. [Fourier dynamics and momentum refresh](#fourier-dynamics-and-momentum-refresh)
-30. [Gauge metrics and coordinates](#gauge-metrics-and-coordinates)
-31. [Extended trajectories and measurements](#extended-trajectories-and-measurements)
+22. [Complex Langevin and finite volume pairing](#complex-langevin-and-finite-volume-pairing)
+23. [Thermal rates and real time](#thermal-rates-and-real-time)
+24. [Learned estimators and local controls](#learned-estimators-and-local-controls)
+25. [Transformed dynamics and defect flows](#transformed-dynamics-and-defect-flows)
+26. [Learned actions and sector proposals](#learned-actions-and-sector-proposals)
+27. [Learned solvers and inverse approximations](#learned-solvers-and-inverse-approximations)
+28. [Plaquette variables and local refinement](#plaquette-variables-and-local-refinement)
+29. [Diffusion and population sampling](#diffusion-and-population-sampling)
+30. [Fourier dynamics and momentum refresh](#fourier-dynamics-and-momentum-refresh)
+31. [Gauge metrics and coordinates](#gauge-metrics-and-coordinates)
+32. [Extended trajectories and measurements](#extended-trajectories-and-measurements)
 
 ### Starting points
 
@@ -358,6 +359,22 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [Direct sign and phase ensembles](sign-ensembles.md) Mean-sign precision, the real projection, and the different dense kernels used for acceptance and measurement.
 * [Sign nodes and observable variance](sign-observables.md) A conditional divergence of a density estimate and an interpolation with a convex independent-draw objective.
 * [Direct tests of continuation](real-density-tests.md) Same-box comparisons, noisy versus exact derivatives and a low-temperature rooting artifact.
+
+### Complex Langevin and finite volume pairing
+
+* [Complex Langevin comparisons](complex-langevin.md) Cooling, drift tails, wrong onset and stabilization bias in dynamical QCD.
+* [Complexified links in transit](sl3-transport.md) Why unitary reconstruction fails, what a determinant chart saves and how errors enter the drift.
+* [Pressure at real density](langevin-eos.md) Reconcile path, step control and validity windows in two equation-of-state calculations.
+* [From fitted pressure to response](langevin-response.md) How differentiation and constraints change the uncertainty at fixed chemical potential and density.
+* [Which part ran on the accelerator?](langevin-machines.md) Solver offload, coarse-grained MPI evidence and an external-field measurement have different denominators.
+* [The perturbative gap matrix](pairing-kernel.md) Read the published power method and reconstruct normal and folded terms of the staggered kernel.
+* [Finding the leading sector](pairing-positive.md) Prove a sixteenfold dimension reduction for the largest staggered value by cone-preserving averaging.
+* [A reduced Fourier product](pairing-fft.md) Derive the signed lift, short dual stencil and communication alternatives, with comparisons to Eliashberg solvers.
+* [Critical coupling intervals](pairing-bounds.md) Bound the leading value from existing products and recover an exact scalar limit at zero chemical potential.
+* [Multiplicity in finite volume](pairing-periphery.md) Prove simple and double leading levels under the stated staggered assumptions.
+* [Near the massless pair](pairing-split.md) A strictly quadratic splitting controls mode separation and need not control critical-coupling accuracy.
+* [Wilson flavor restrictions](pairing-wilson.md) Prove strict dominance in a flavor-antisymmetric channel and locate a temporal-grid ambiguity at the pole.
+* [Wilson pairing across a cut](pairing-wilson-fft.md) Short dual stencil, spin rank and the cost of distributing parity grids.
 
 ### Thermal rates and real time
 
