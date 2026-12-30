@@ -7,40 +7,41 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 For the project direction, see [what MultiGPUQCD should derive from a calculation](library.md). For numerical comparisons, start with [scaling units](scaling-units.md) and [physics](physics.md). For an implementation, start with [the path from an operator to a distributed launch](execution-paths.md) and [the cost of choosing a plan](decision-value.md). For a simulation campaign, connect [trajectory correctness](trajectory-code.md), [statistical error](statistics-and-master-fields.md) and [scheduling](campaign-groups.md). The [evidence conventions](#how-to-interpret-the-evidence) apply across sections.
 
 1. [Starting points](#starting-points)
-2. [Measured campaigns and scaling limits](#measured-campaigns-and-scaling-limits)
-3. [Production ensembles and measurements](#production-ensembles-and-measurements)
-4. [Software and portable implementations](#software-and-portable-implementations)
-5. [Communication and placement](#communication-and-placement)
-6. [Execution policies and local kernels](#execution-policies-and-local-kernels)
-7. [Solvers and multigrid](#solvers-and-multigrid)
-8. [Overlap and domain walls](#overlap-and-domain-walls)
-9. [Twists and coarse operators](#twists-and-coarse-operators)
-10. [Stencil alternatives and analytic bounds](#stencil-alternatives-and-analytic-bounds)
-11. [Evolution and forces](#evolution-and-forces)
-12. [Clover formulations and external fields](#clover-formulations-and-external-fields)
-13. [Determinant corrections and spectral tests](#determinant-corrections-and-spectral-tests)
-14. [Sampling rare sectors and topology](#sampling-rare-sectors-and-topology)
-15. [Flow and differentiated observables](#flow-and-differentiated-observables)
-16. [Measurements and stochastic estimation](#measurements-and-stochastic-estimation)
-17. [Contractions and spectroscopy](#contractions-and-spectroscopy)
-18. [Vacuum polarization and spectral reconstruction](#vacuum-polarization-and-spectral-reconstruction)
-19. [Gauge fixing and electromagnetism](#gauge-fixing-and-electromagnetism)
-20. [Storage and campaign scheduling](#storage-and-campaign-scheduling)
-21. [Reliability and energy](#reliability-and-energy)
-22. [Density derivatives](#density-derivatives)
-23. [Canonical and imaginary chemical potentials](#canonical-and-imaginary-chemical-potentials)
-24. [Real density and criticality](#real-density-and-criticality)
-25. [Complex Langevin and finite volume pairing](#complex-langevin-and-finite-volume-pairing)
-26. [Thermal rates and real time](#thermal-rates-and-real-time)
-27. [Learned estimators and local controls](#learned-estimators-and-local-controls)
-28. [Transformed dynamics and defect flows](#transformed-dynamics-and-defect-flows)
-29. [Learned actions and sector proposals](#learned-actions-and-sector-proposals)
-30. [Learned solvers and inverse approximations](#learned-solvers-and-inverse-approximations)
-31. [Plaquette variables and local refinement](#plaquette-variables-and-local-refinement)
-32. [Diffusion and population sampling](#diffusion-and-population-sampling)
-33. [Fourier dynamics and momentum refresh](#fourier-dynamics-and-momentum-refresh)
-34. [Gauge metrics and coordinates](#gauge-metrics-and-coordinates)
-35. [Extended trajectories and measurements](#extended-trajectories-and-measurements)
+2. [Deriving plans from the problem](#deriving-plans-from-the-problem)
+3. [Measured campaigns and scaling limits](#measured-campaigns-and-scaling-limits)
+4. [Production ensembles and measurements](#production-ensembles-and-measurements)
+5. [Software and portable implementations](#software-and-portable-implementations)
+6. [Communication and placement](#communication-and-placement)
+7. [Execution policies and local kernels](#execution-policies-and-local-kernels)
+8. [Solvers and multigrid](#solvers-and-multigrid)
+9. [Overlap and domain walls](#overlap-and-domain-walls)
+10. [Twists and coarse operators](#twists-and-coarse-operators)
+11. [Stencil alternatives and analytic bounds](#stencil-alternatives-and-analytic-bounds)
+12. [Evolution and forces](#evolution-and-forces)
+13. [Clover formulations and external fields](#clover-formulations-and-external-fields)
+14. [Determinant corrections and spectral tests](#determinant-corrections-and-spectral-tests)
+15. [Sampling rare sectors and topology](#sampling-rare-sectors-and-topology)
+16. [Flow and differentiated observables](#flow-and-differentiated-observables)
+17. [Measurements and stochastic estimation](#measurements-and-stochastic-estimation)
+18. [Contractions and spectroscopy](#contractions-and-spectroscopy)
+19. [Vacuum polarization and spectral reconstruction](#vacuum-polarization-and-spectral-reconstruction)
+20. [Gauge fixing and electromagnetism](#gauge-fixing-and-electromagnetism)
+21. [Storage and campaign scheduling](#storage-and-campaign-scheduling)
+22. [Reliability and energy](#reliability-and-energy)
+23. [Density derivatives](#density-derivatives)
+24. [Canonical and imaginary chemical potentials](#canonical-and-imaginary-chemical-potentials)
+25. [Real density and criticality](#real-density-and-criticality)
+26. [Complex Langevin and finite volume pairing](#complex-langevin-and-finite-volume-pairing)
+27. [Thermal rates and real time](#thermal-rates-and-real-time)
+28. [Learned estimators and local controls](#learned-estimators-and-local-controls)
+29. [Transformed dynamics and defect flows](#transformed-dynamics-and-defect-flows)
+30. [Learned actions and sector proposals](#learned-actions-and-sector-proposals)
+31. [Learned solvers and inverse approximations](#learned-solvers-and-inverse-approximations)
+32. [Plaquette variables and local refinement](#plaquette-variables-and-local-refinement)
+33. [Diffusion and population sampling](#diffusion-and-population-sampling)
+34. [Fourier dynamics and momentum refresh](#fourier-dynamics-and-momentum-refresh)
+35. [Gauge metrics and coordinates](#gauge-metrics-and-coordinates)
+36. [Extended trajectories and measurements](#extended-trajectories-and-measurements)
 
 ### Starting points
 
@@ -51,6 +52,13 @@ For the project direction, see [what MultiGPUQCD should derive from a calculatio
 * [How the main paths diverged](history.md) Original multi-GPU experiments, adverse results and how later work followed them.
 * [From device time to an error bar](statistics-and-master-fields.md) Statistical and numerical stability, covariance windows, fixed topology and the volume needed for a master field.
 * [What is another measurement worth?](decision-value.md) Online knowledge gradient, QCD decision examples and sharp upper bounds for two plans and finite scenarios without a fitted prior.
+
+### Deriving plans from the problem
+
+* [Finding a real or quaternionic form](symmetry-discovery.md) A constructive linear test with a maximum-rank proof under explicit constraints, including reducible and nonnormal operators.
+* [Counting solves for a whole source space](symmetry-solves.md) Exact counts with an antiunitary symmetry, the real adjoint and the two reduction paths in Grid_meas.
+* [Changing a basis of stochastic sources](source-frames.md) An exact conditional variance for fixed-column frames and a signed graph for two signatures with the same inversion count.
+* [Where to differentiate a distributed calculation](action-compiler.md) What GPT, Gaugefields.jl, Enzyme and xDSL derive, and why a change to the forward kernel changes reverse communication.
 
 ### Measured campaigns and scaling limits
 
@@ -77,6 +85,7 @@ For the project direction, see [what MultiGPUQCD should derive from a calculatio
 * [SIMULATeQCD campaigns](simulate-production.md) Separate RHMC scaling from dynamical static potentials and quenched magnetic measurements.
 * [Magnetic insertions](magnetic-lines.md) Reuse ordered products or contract all separations by transforms while retaining temporal winding.
 * [HISQ solver reuse and HVP](milc-hvp-scope.md) Derive two multigrid crossovers and distinguish propagator tasks from wall sources and eigenpairs.
+* [Kaon kinematics and a change in resource cost](kaon-campaign.md) Separate periodic and G-parity calculations, trajectory time and node-hours, and the split-grid measurement stage.
 
 ### Software and portable implementations
 
