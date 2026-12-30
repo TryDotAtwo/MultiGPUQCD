@@ -1,6 +1,8 @@
 # MultiGPUQCD
 
-An open research project on lattice quantum chromodynamics across GPUs and compute nodes.
+MultiGPUQCD is a research project to develop a lattice QCD library for multiple GPUs and compute nodes. The proposed library would derive valid computational alternatives from the physical problem and select among them using the data, available hardware and remaining work.
+
+[Read the library design and its evidence](review/library.md) · [Explore the literature and software review](review/README.md)
 
 ## First study
 
@@ -10,4 +12,4 @@ The review covers the physics and numerical assumptions alongside the engineerin
 
 Research notes and references belong in this repository. Original redistributable data and measurement tables belong in the [companion dataset](https://huggingface.co/datasets/TryDotAtwo/multigpuqcd-results).
 
-[Read the review and source notes](review/README.md)
+The design is a research proposal. The linked measurements are from the literature.
