@@ -2,7 +2,9 @@
 
 [Review](README.md) · [Replica derivatives](replica-derivatives.md) · [Center projection](center-orbits.md) · [The reduced phase](fugacity-phase.md)
 
-[Adam et al., Eqs. (49)–(54)](https://arxiv.org/html/2604.14117) take larger integer charges $N$ at a fixed density $n$ by choosing $\alpha=N/(nV)$. The angle mesh, the number of statistically resolved charges and the precision of cancellation impose separate conditions. The following bounds concern discretizing the Fourier integral. They do not diagnose a bias in the published finite fit range.
+For the canonical study, the integer total charge convention here refers to [arXiv v1](https://arxiv.org/abs/2604.14117v1). See the [version comparison](replica-derivatives.md) before using the journal notation.
+
+[Adam et al., Eqs. (49)–(54)](https://arxiv.org/html/2604.14117v1) take larger integer charges $N$ at a fixed density $n$ by choosing $\alpha=N/(nV)$. The angle mesh, the number of statistically resolved charges and the precision of cancellation impose separate conditions. The following bounds concern discretizing the Fourier integral. They do not diagnose a bias in the published finite fit range.
 
 ## The limit at fixed mesh
 
