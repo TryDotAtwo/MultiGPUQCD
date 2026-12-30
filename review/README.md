@@ -183,6 +183,15 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Which operator directions retain the best bound?](two-time-matrix.md) Exact two-time matrix result for one weighted forward observable. A counterexample to direct cubing and a sharp construction using a resolvent.
 * [What does a zero-width spectral interval identify?](spectral-span.md) Read a recent 16-level example after kernel transformation, distinguish the weighted Lorentzian from the polynomial and quantify the worst ambiguity.
 * [Which uncertainty survives positivity?](spectral-noise.md) Published calibration tests, a coverage failure and a sharp robust two-time bound using simultaneous uncertainty in the measured matrices.
+* [Generated observables against released arrays](lqcdmaster.md) Reconcile benchmark counts, task definitions, existing correlators, rank layouts and the separation between preparation and computation.
+* [Open baryon colors under local gauge transformations](open-color.md) A sink transpose can reverse the sign and rescale the gauge average. Derive the orbit mean and a variance floor.
+* [Are those spin-color columns or independent noise vectors?](probe-columns.md) A change in contraction alters the mean and, even after renormalization, inflates conditional loop variance at the same solve count.
+* [Symbolic generation of a Schur solve](qiral.md) Compare QIRAL's early and later rules, isolate a contact defect invisible off source and read full-solve versus iteration rankings.
+* [From instruction scheduling to the strange force](bagel.md) Trace QCDOC simulations, measurements and memory transitions into BAGEL and the changing optimal layout of two Blue Gene/Q trajectories.
+* [IroIro++ storage and site coverage](iroiro.md) Count conversion temporaries, follow backend selection and derive when rational reconstruction projects the heat bath onto a proper subspace.
+* [Probing a four-hop coarse operator](hdcg-phases.md) The measured object, published momenta and Grid implementation. A uniform bound for the full box and an obstruction for arbitrary phase patterns.
+* [A better conditioned two-hop extraction at fixed work count](pv-phases.md) Split 33 probes by reversal symmetry and change a parity character without adding any fine matrix applications.
+* [How many probes for condition number one?](pv-orthogonal.md) An exact result for a small periodic two-hop grid even with arbitrary complex mixing of basis columns, and an explicit attaining construction.
 
 ## How to interpret the evidence
 
