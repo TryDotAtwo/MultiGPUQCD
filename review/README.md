@@ -8,36 +8,38 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 
 1. [Starting points](#starting-points)
 2. [Measured campaigns and scaling limits](#measured-campaigns-and-scaling-limits)
-3. [Software and portable implementations](#software-and-portable-implementations)
-4. [Communication and placement](#communication-and-placement)
-5. [Execution policies and local kernels](#execution-policies-and-local-kernels)
-6. [Solvers and multigrid](#solvers-and-multigrid)
-7. [Overlap and domain walls](#overlap-and-domain-walls)
-8. [Twists and coarse operators](#twists-and-coarse-operators)
-9. [Stencil alternatives and analytic bounds](#stencil-alternatives-and-analytic-bounds)
-10. [Evolution and forces](#evolution-and-forces)
-11. [Determinant corrections and spectral tests](#determinant-corrections-and-spectral-tests)
-12. [Sampling rare sectors and topology](#sampling-rare-sectors-and-topology)
-13. [Flow and differentiated observables](#flow-and-differentiated-observables)
-14. [Measurements and stochastic estimation](#measurements-and-stochastic-estimation)
-15. [Contractions and spectroscopy](#contractions-and-spectroscopy)
-16. [Vacuum polarization and spectral reconstruction](#vacuum-polarization-and-spectral-reconstruction)
-17. [Gauge fixing and electromagnetism](#gauge-fixing-and-electromagnetism)
-18. [Storage and campaign scheduling](#storage-and-campaign-scheduling)
-19. [Density derivatives](#density-derivatives)
-20. [Canonical and imaginary chemical potentials](#canonical-and-imaginary-chemical-potentials)
-21. [Real density and criticality](#real-density-and-criticality)
-22. [Complex Langevin and finite volume pairing](#complex-langevin-and-finite-volume-pairing)
-23. [Thermal rates and real time](#thermal-rates-and-real-time)
-24. [Learned estimators and local controls](#learned-estimators-and-local-controls)
-25. [Transformed dynamics and defect flows](#transformed-dynamics-and-defect-flows)
-26. [Learned actions and sector proposals](#learned-actions-and-sector-proposals)
-27. [Learned solvers and inverse approximations](#learned-solvers-and-inverse-approximations)
-28. [Plaquette variables and local refinement](#plaquette-variables-and-local-refinement)
-29. [Diffusion and population sampling](#diffusion-and-population-sampling)
-30. [Fourier dynamics and momentum refresh](#fourier-dynamics-and-momentum-refresh)
-31. [Gauge metrics and coordinates](#gauge-metrics-and-coordinates)
-32. [Extended trajectories and measurements](#extended-trajectories-and-measurements)
+3. [Production ensembles and measurements](#production-ensembles-and-measurements)
+4. [Software and portable implementations](#software-and-portable-implementations)
+5. [Communication and placement](#communication-and-placement)
+6. [Execution policies and local kernels](#execution-policies-and-local-kernels)
+7. [Solvers and multigrid](#solvers-and-multigrid)
+8. [Overlap and domain walls](#overlap-and-domain-walls)
+9. [Twists and coarse operators](#twists-and-coarse-operators)
+10. [Stencil alternatives and analytic bounds](#stencil-alternatives-and-analytic-bounds)
+11. [Evolution and forces](#evolution-and-forces)
+12. [Determinant corrections and spectral tests](#determinant-corrections-and-spectral-tests)
+13. [Sampling rare sectors and topology](#sampling-rare-sectors-and-topology)
+14. [Flow and differentiated observables](#flow-and-differentiated-observables)
+15. [Measurements and stochastic estimation](#measurements-and-stochastic-estimation)
+16. [Contractions and spectroscopy](#contractions-and-spectroscopy)
+17. [Vacuum polarization and spectral reconstruction](#vacuum-polarization-and-spectral-reconstruction)
+18. [Gauge fixing and electromagnetism](#gauge-fixing-and-electromagnetism)
+19. [Storage and campaign scheduling](#storage-and-campaign-scheduling)
+20. [Reliability and energy](#reliability-and-energy)
+21. [Density derivatives](#density-derivatives)
+22. [Canonical and imaginary chemical potentials](#canonical-and-imaginary-chemical-potentials)
+23. [Real density and criticality](#real-density-and-criticality)
+24. [Complex Langevin and finite volume pairing](#complex-langevin-and-finite-volume-pairing)
+25. [Thermal rates and real time](#thermal-rates-and-real-time)
+26. [Learned estimators and local controls](#learned-estimators-and-local-controls)
+27. [Transformed dynamics and defect flows](#transformed-dynamics-and-defect-flows)
+28. [Learned actions and sector proposals](#learned-actions-and-sector-proposals)
+29. [Learned solvers and inverse approximations](#learned-solvers-and-inverse-approximations)
+30. [Plaquette variables and local refinement](#plaquette-variables-and-local-refinement)
+31. [Diffusion and population sampling](#diffusion-and-population-sampling)
+32. [Fourier dynamics and momentum refresh](#fourier-dynamics-and-momentum-refresh)
+33. [Gauge metrics and coordinates](#gauge-metrics-and-coordinates)
+34. [Extended trajectories and measurements](#extended-trajectories-and-measurements)
 
 ### Starting points
 
@@ -63,6 +65,16 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [Automatic schedules from Sunway to DCUs](sunway.md) A manual win over genetic scheduling, later virtual-machine gains, sender identification and a reversal between QCD modules.
 * [Wilson and smearing in programmable logic](fpga.md) Trace the gap between arithmetic estimates, local routing, placement failures and measured FPGA rates.
 * [What is in an accelerator HPCG result?](hpcg-fpga.md) Read a neighbouring benchmark's initialization, smoothing, halo and timing paths before transferring a claim.
+
+### Production ensembles and measurements
+
+* [96I on Summit](summit-96i.md) Compare trajectory costs, occupancy and restart evidence across successive reports.
+* [One CPS trajectory](cps-integrator.md) Derive the embedded step count, force work and resident field requirements from a public input.
+* [EOFA force buffers](cps-eofa-force.md) Trace a left solution overwritten by a right source and show why reversibility can miss the changed force.
+* [Electric charge fluctuations](wb-charge.md) Connect discretization effects to source work, continuum checks and finite-volume controls.
+* [SIMULATeQCD campaigns](simulate-production.md) Separate RHMC scaling from dynamical static potentials and quenched magnetic measurements.
+* [Magnetic insertions](magnetic-lines.md) Reuse ordered products or contract all separations by transforms while retaining temporal winding.
+* [HISQ solver reuse and HVP](milc-hvp-scope.md) Derive two multigrid crossovers and distinguish propagator tasks from wall sources and eigenpairs.
 
 ### Software and portable implementations
 
@@ -321,6 +333,13 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [Four-node tasks at machine scale](campaign-groups.md) Compare METAQ and mpi_jm timelines, Sierra and Summit throughput, productive occupancy and grouping over the remaining workload.
 * [Which ILDG update was read?](ildg-messages.md) Two correctly selected byte ranges can give 1 and 8/9 for the mean plaquette. Open boundaries, site storage and global count limits in two readers.
 * [Scheduler completion and scientific inclusion](task-states.md) METAQ and mpi_jm state transitions, a block placement example approaching a factor of two and a selection bias condition.
+
+### Reliability and energy
+
+* [Trajectory replay](trajectory-reproduction.md) Separate fault detection, retry policy, continuation and selection of accepted output.
+* [Reproducible QUDA sums](quda-reproducible.md) Trace accumulator transport through MPI and distinguish reproducibility from sorting rank partials.
+* [Solver faults](solver-faults.md) Compare detector coverage, conditional miss bounds and the price of checking an application.
+* [Energy and allocation](energy-work.md) Relate device power, resident jobs and node utilization to energy per physical work unit.
 
 ### Density derivatives
 
