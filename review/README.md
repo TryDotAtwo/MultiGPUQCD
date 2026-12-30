@@ -207,6 +207,9 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Two ways to change a plaquette in HDF5](qdp-hdf5.md) Derive the selected slab and pointer stride in QDP++ and contrast a separate coordinate-order discrepancy.
 * [Which sources survive a subspace cache hit?](grid-replay.md) Follow Grid's random fields across reloads and separate an operator cache from HMC restart state.
 * [Four-node tasks at machine scale](campaign-groups.md) Compare METAQ and mpi_jm timelines, Sierra and Summit throughput, productive occupancy and grouping over the remaining workload.
+* [NERSC-10 timers and correctness](n10-score.md) A save outside the timer reverses the sign of I/O in the score. The patched 3G1F loop, trajectory extrapolation and an AWK false pass.
+* [Which ILDG update was read?](ildg-messages.md) Two correctly selected byte ranges can give 1 and 8/9 for the mean plaquette. Open boundaries, site storage and global count limits in two readers.
+* [Scheduler completion and scientific inclusion](task-states.md) METAQ and mpi_jm state transitions, a block placement example approaching a factor of two and a selection bias condition.
 
 ## How to interpret the evidence
 
