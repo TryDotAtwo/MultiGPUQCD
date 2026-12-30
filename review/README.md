@@ -28,6 +28,7 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 20. [Canonical and imaginary chemical potentials](#canonical-and-imaginary-chemical-potentials)
 21. [Real density and criticality](#real-density-and-criticality)
 22. [Thermal rates and real time](#thermal-rates-and-real-time)
+23. [Learned estimators and local controls](#learned-estimators-and-local-controls)
 
 ### Starting points
 
@@ -362,6 +363,21 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [A factor in the radial conversion](axion-normalization.md) Compare commutator, retarded and produced number conventions in the axion preprint.
 * [Upper bound on integrated production](axion-bound.md) A sharp envelope for two subtracted moments and the limits of the central-value example.
 * [What an extra frequency could settle](axion-third.md) A lower endpoint from nonstatic modes, its measurable gap and an alternative using ultraviolet information.
+
+### Learned estimators and local controls
+
+* [When training pays](flow-variance.md) One source derivative, the pure gauge loss, and the different cost balance for hadrons.
+* [Learning a generating functional](learned-moments.md) Why a joint transport can improve both insertions and which glueball tests have been reported.
+* [Derivative estimator in source](glueball-controls.md) Which tangent fields symmetry excludes and which derivatives the consumer uses.
+* [Training and connected subtraction](control-crossfit.md) The one-sided identity, a two-sided failure and the limits of a grouped jackknife.
+* [Few-parameter controls](local-controls.md) A competing pure gauge method, shared work across loops and the limits of operation counts.
+* [Support and conditional variance](control-support.md) An exact variance floor, product rules and the difference between one-point and final targets.
+* [One lattice spacing](adjacent-links.md) A joint divergence correction for neighboring temporal sides with the color sum removed.
+* [Heat baths through CUDA measurement](multihit-cuda.md) What the hit count means, when a spatial operator changes the method and which radii need special treatment.
+* [Composing two sources](mixed-controls.md) A zero-step formula, the commutator and a support test for reusing time correlations.
+* [Common pseudofermions](coupled-weights.md) A conditional cross moment, finite-difference stability and a separate sample-product correction.
+* [All source pairs](determinant-pairs.md) Three ways to retain nonlocal determinant curvature and share Dirac solutions across channels.
+* [Averaging within hardware groups](noise-rotation.md) A provable variance ordering at fixed solves, partial layouts and a paired estimate of the gain.
 
 ## How to interpret the evidence
 
