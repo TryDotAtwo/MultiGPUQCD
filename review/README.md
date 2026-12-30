@@ -214,6 +214,11 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Assembling a mixed product from split one-hop tiles](direct-gram.md) Local assembly, mass reuse and a two-stage face exchange with explicit counts for the 33-point domain-wall setup.
 * [From LUMI-G tuning histories to the next tmLQCD call](tm-tuning.md) The retained set, printed optimum, solver output and communicator-wide timing have different roles.
 * [What is another measurement worth?](decision-value.md) Online knowledge gradient, QCD decision examples and sharp upper bounds for two plans and finite scenarios without a fitted prior.
+* [Gauge fixing on many devices](gauge-fixing.md) Separate copy choice, convergence, timing and temporal links in cuLGT, MILC, GLU, QUDA and Grid.
+* [A removed Fourier mode and a long open line](fix-cutoff.md) An exact SU(3) field with positive divergence, zero functional change and a finite open-line error.
+* [How a color permutation changes a Coulomb test](glu-metric.md) The contracted components of GLU's search and stopping metric and their relation to the invariant norm.
+* [Which Fourier operations cross ranks?](temporal-fft.md) Grid packing to MPI, the QUDA transform count and the linearized effect of mixing time in Coulomb gauge.
+* [A periodic Poisson step across time slabs](time-slab-poisson.md) Exact communication dimensions, zero modes, band removal and the boundary conditions of GPU tridiagonal solvers.
 
 ## How to interpret the evidence
 
