@@ -30,6 +30,7 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 22. [Thermal rates and real time](#thermal-rates-and-real-time)
 23. [Learned estimators and local controls](#learned-estimators-and-local-controls)
 24. [Transformed dynamics and defect flows](#transformed-dynamics-and-defect-flows)
+25. [Learned actions and sector proposals](#learned-actions-and-sector-proposals)
 
 ### Starting points
 
@@ -390,6 +391,19 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [Two switching implementations](defect-code.md) Why local action increments match global heat subtraction, and which fields PyTorch distributes.
 * [The fine-lattice cost curve](defect-cost.md) Table-level reconstruction, a slope discrepancy and sensitivity to the observable and common scale uncertainty.
 * [Longer switches or extra starts](defect-planning.md) When the proposed ESS optimum moves and how to reuse fields without weighting them by device count.
+
+### Learned actions and sector proposals
+
+* [Correlated pions and setup cost](pion-cost.md) A dynamical Feynman–Hellmann example with two incompatible readings of the published training cost.
+* [Learning a fixed-point action](fixed-point-action.md) Which action is simulated, what the weights and force code do and which discretization effects justify a coarser lattice.
+* [Covariant channel exchange](covariant-channels.md) Exact linear message dimensions when transported channels enter local bilinears or only their traces.
+* [Independent gauge proposals](direct-flow.md) Joint and marginal diagnostics, the 4D QCD test and two counterexamples for handling pseudofermion weights.
+* [Why global ESS can mislead](missing-modes.md) Sharp sector bound, slow rare events with acceptance near one and losses confined to irrelevant modes.
+* [Transported replica swaps](flow-exchange.md) Wilson hopping-parameter tempering, T-REX and DR-REX with the cost of sector renewal.
+* [Sector proposals in two dimensions](sector-sampling.md) Windings, instantons, learned sector densities, constrained heat baths and the measured cost of exact fermion corrections.
+* [Completing a wrapped flux orbit](flux-orbits.md) Every orbit meets charge zero. Correct for varying multiplicity and evaluate the pure U(1) charge sums in linear work.
+* [A full-sector map using scalar reductions](flux-map.md) Keep the shift on smooth fields, match both boundaries exactly on each ray and include its Jacobian.
+* [Tail control and charge conjugation](flux-variance.md) At fixed charge and physical volume in 2D pure U(1), pairing signs changes the leading order of the relative variance.
 
 ## How to interpret the evidence
 
