@@ -31,6 +31,7 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 23. [Learned estimators and local controls](#learned-estimators-and-local-controls)
 24. [Transformed dynamics and defect flows](#transformed-dynamics-and-defect-flows)
 25. [Learned actions and sector proposals](#learned-actions-and-sector-proposals)
+26. [Learned solvers and inverse approximations](#learned-solvers-and-inverse-approximations)
 
 ### Starting points
 
@@ -404,6 +405,17 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [Completing a wrapped flux orbit](flux-orbits.md) Every orbit meets charge zero. Correct for varying multiplicity and evaluate the pure U(1) charge sums in linear work.
 * [A full-sector map using scalar reductions](flux-map.md) Keep the shift on smooth fields, match both boundaries exactly on each ray and include its Jacobian.
 * [Tail control and charge conjugation](flux-variance.md) At fixed charge and physical volume in 2D pure U(1), pairing signs changes the leading order of the relative variance.
+
+### Learned solvers and inverse approximations
+
+* [Neural Wilson–clover preconditioners](learned-preconditioners.md) Compare high-mode layers, covariant pooling, longer paths and discrepancies in the reported stopping tolerance.
+* [The GPT path into FGMRES](ptc-code.md) Normalized training pairs, right versus left inverse residuals and histories censored by layer-dependent limits.
+* [Learning the multigrid setup](learned-setup.md) Separate sequential mode transport from amortization across fields with setup times, transfer records and failures.
+* [Two costs for neural CG](schwinger-cg.md) How two operation tables reverse the value of repeated solves, plus source, tolerance and shape issues in the JAX paths.
+* [What GMRES bounds](gmres-bound.md) Match the objective in the Wilson propagator comparison and test the claimed polynomial bound on an explicit four-dimensional field.
+* [An exact one-hop baseline](one-hop-fit.md) Compute a shared optimum from oriented plaquette moments. Relate published spin weights to the message size.
+* [Optimality at half-spin traffic](projector-optimum.md) A sufficient condition over arbitrary rank-two hop matrices and an extension to anisotropic moments.
+* [Reach and missing propagator weight](transport-reach.md) A recursive circulant distance, two reported geometries and a lower bound from pseudoscalar contractions.
 
 ## How to interpret the evidence
 
