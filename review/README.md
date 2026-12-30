@@ -59,6 +59,9 @@ For the project direction, see [what MultiGPUQCD should derive from a calculatio
 * [Counting solves for a whole source space](symmetry-solves.md) Exact counts with an antiunitary symmetry, the real adjoint and the two reduction paths in Grid_meas.
 * [Changing a basis of stochastic sources](source-frames.md) An exact conditional variance for fixed-column frames and a signed graph for two signatures with the same inversion count.
 * [Where to differentiate a distributed calculation](action-compiler.md) What GPT, Gaugefields.jl, Enzyme and xDSL derive, and why a change to the forward kernel changes reverse communication.
+* [Which plans can reach selection?](plan-generation.md) Compare algebra generation, scheduling and cache behavior. A shared materialization can defeat every single-consumer improvement.
+* [A common layout question from registers to nodes](layout-owners.md) Exact logical arrivals with replication, a regular-layout count and the limits of reducing movement to time.
+* [When can a slower prefix be removed?](continuation-value.md) Physical state and information both affect replacement. A weighted deficiency bound prices a missing observation over future decisions.
 
 ### Measured campaigns and scaling limits
 
