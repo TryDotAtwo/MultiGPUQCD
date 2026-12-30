@@ -40,7 +40,7 @@ The physical conclusions also constrain reuse. [The discussion of earlier 4stout
 
 ## Which machine evidence transfers
 
-* [The GCS project account, p. 1](https://www.gauss-centre.eu/fileadmin/research_projects/2023/EPP/Borsanyi_hwu34/chwu34_Borsanyi.pdf#page=1) records 13.8 million **core hours** on JUWELS/Booster and describes results presented at Quark Matter 2022. It provides no conversion to GPU-hours per continuum point of the later paper.
+* [The GCS project account, p. 1](https://www.gauss-centre.eu/fileadmin/research_projects/2023/EPP/Borsanyi_hwu34/chwu34_Borsanyi.pdf#page=1) records 13.8 million **core hours** on JUWELS/Booster and describes results presented at Quark Matter 2022. The [later paper, acknowledgments](https://arxiv.org/pdf/2606.14491#page=6) also names Booster among other resources. That overlap provides no conversion to GPU-hours per continuum point of the later paper.
 * [Kumar et al., Lattice 2024, §5](https://arxiv.org/pdf/2502.03249#page=7) report a single-GPU OpenCL production use for the density-of-states equation of state, with distributed support under development. [The backend measurements](opencl-fermions.md) distinguish a CG update, solver and multiple-vector kernel. None identifies the executable, device grid or solver throughput of these charge ensembles.
 
 The evidence supports comparing changes in discretization, estimator and scheduling together for a **common continuum target**. It leaves the fastest device plan unresolved. If the action and ensembles are fixed, the admissible comparison narrows to estimators and execution plans for those inputs.
