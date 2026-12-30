@@ -29,6 +29,7 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 21. [Real density and criticality](#real-density-and-criticality)
 22. [Thermal rates and real time](#thermal-rates-and-real-time)
 23. [Learned estimators and local controls](#learned-estimators-and-local-controls)
+24. [Transformed dynamics and defect flows](#transformed-dynamics-and-defect-flows)
 
 ### Starting points
 
@@ -378,6 +379,17 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [Common pseudofermions](coupled-weights.md) A conditional cross moment, finite-difference stability and a separate sample-product correction.
 * [All source pairs](determinant-pairs.md) Three ways to retain nonlocal determinant curvature and share Dirac solutions across channels.
 * [Averaging within hardware groups](noise-rotation.md) A provable variance ordering at fixed solves, partial layouts and a paired estimate of the gain.
+
+### Transformed dynamics and defect flows
+
+* [Learned molecular dynamics](learned-md.md) Distributed training over chains and an SU(3) closure criterion for masked updates.
+* [Changing variables](neural-variables.md) Different cost denominators in CP models, U(1), and an SU(3) neural force on A100.
+* [Range and batch size](trivializing-cost.md) Physical footprint versus stencil width, and an O(3) example where sampling slower modes faster costs more.
+* [Field transformation with 2+1 domain-wall fermions](field-transformed-hmc.md) The measured overhead, which autocorrelation improved and the Grid path through the Jacobian force.
+* [Closing a defect](defect-flow.md) Periodic topology from weighted trajectories, the training transfer rule and its fine-lattice follow-up.
+* [Two switching implementations](defect-code.md) Why local action increments match global heat subtraction, and which fields PyTorch distributes.
+* [The fine-lattice cost curve](defect-cost.md) Table-level reconstruction, a slope discrepancy and sensitivity to the observable and common scale uncertainty.
+* [Longer switches or extra starts](defect-planning.md) When the proposed ESS optimum moves and how to reuse fields without weighting them by device count.
 
 ## How to interpret the evidence
 
