@@ -57,7 +57,7 @@ A concrete case is [the RBC/UKQCD Summit report, §5](https://arxiv.org/pdf/1912
 
 [The later Summit report, §§2–4](https://arxiv.org/pdf/1912.13150#page=3) separates three questions often conflated here.
 
-* With other parameters fixed, switching to EOFA reduced time per trajectory by 30% on the small $32^3\times64\times12$ tuning ensemble on Mira. The authors explicitly report **no comparable RHMC run** on the large Summit ensemble.
+* With other parameters fixed, switching to EOFA reduced time per trajectory by 30% on the small $32^3\times64\times12$ tuning ensemble on Mira. At the time of this report the authors explicitly had **no comparable RHMC run** on the large Summit ensemble. [Jung’s later 96I timing bars](summit-96i.md) supply a large-volume comparison on 128 and 1024 nodes, without establishing equal acceptance.
 * Production on Summit used CPS and QUDA, with rational work in the pseudofermion refresh and a generalized Möbius solve. Parameters learned on the small volume were revisited during thermalization.
 * Table 2 measures a Gaussian-source normal-equation solve to $10^{-12}$. At 1,024 Summit nodes CG took 195.2 s and the best tabulated multisplitting case took 159.7 s. That ratio of 1.22 is a solver result. It cannot be multiplied by the small-volume substitution or the G-parity tuning factor.
 
