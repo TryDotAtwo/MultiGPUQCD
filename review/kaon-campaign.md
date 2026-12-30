@@ -1,6 +1,6 @@
 # A boundary can change both the state and the best algorithm
 
-[Review](README.md) · [Library design](library.md) · [Boundary placement](cstar-placement.md) · [Grouping sources](campaign-groups.md) · [Bias correction](corrected-measurements.md)
+[Review](README.md) · [Library design](library.md) · [Deriving the source count](symmetry-solves.md) · [Boundary placement](cstar-placement.md) · [Grouping sources](campaign-groups.md) · [Bias correction](corrected-measurements.md)
 
 **Two kinds of choice appear in the same kaon calculation.** Going from periodic to G-parity spatial boundaries changes the finite-volume system, its ensemble and the route to on-shell kinematics. Changing the representation of a G-parity operator can leave that problem intact. Only the second is ordinarily a transparent implementation choice. The reported resource saving combines a change of representation, of evolution algorithm and of node count.
 
@@ -33,7 +33,7 @@ The [change of variables, §§3–5](https://pos.sissa.it/453/335/pdf#page=4) us
 
 ## A competing physical strategy
 
-[Blum et al., 2023, §§II–III](https://arxiv.org/pdf/2306.06781#page=8) used periodic boundaries on $24^3\times64$, $a^{-1}=1.023(2)$ GeV. A variational analysis separates levels including an excited state near the physical energy. Spin, colour and time dilution require 768 inversions for each of light and strange. There are 258 configurations, 14 with the exact all-mode-averaging correction. [The interpolation discussion](https://arxiv.org/pdf/2306.06781#page=53) explains why a further high level can introduce systematics even when available.
+[Blum et al., 2023, §§II–III](https://arxiv.org/pdf/2306.06781#page=8) used periodic boundaries on $24^3\times64$, $a^{-1}=1.023(2)$ GeV. A variational analysis separates levels including an excited state near the physical energy. Spin, colour and time dilution require 768 inversions for each of light and strange. There are 258 configurations, 14 with the exact all-mode-averaging correction. [The interpolation discussion](https://arxiv.org/pdf/2306.06781#page=52) explains why a further high level can introduce systematics even when available.
 
 [Tomii, Lattice 2024, §§2–3](https://arxiv.org/pdf/2501.18077#page=3) reports roughly doubled coarse statistics and adds $32^3\times64$. On the coarse ensemble the approximation uses shorter fifth extent than the target, on the finer both use $L_s=12$. The authors use different sloppy stopping points and assess the paired correction. The first excited levels are about 6% and 11% above the kaon respectively. [After applying the corresponding Lellouch–Lüscher factors](https://arxiv.org/pdf/2501.18077#page=6), most compared matrix elements agree with the G-parity results, with tension for $Q_7,Q_8$. The [Lattice 2026 abstract](https://indico.global/event/16565/contributions/161809/) specifically addresses interpolation through the on-shell vanishing of the pseudoscalar-density matrix element, subtraction dependence and first $48^3\times96$ results. That abstract alone does not settle the tension.
 
