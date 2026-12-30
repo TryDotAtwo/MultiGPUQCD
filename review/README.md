@@ -33,6 +33,7 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 25. [Learned actions and sector proposals](#learned-actions-and-sector-proposals)
 26. [Learned solvers and inverse approximations](#learned-solvers-and-inverse-approximations)
 27. [Plaquette variables and local refinement](#plaquette-variables-and-local-refinement)
+28. [Diffusion and population sampling](#diffusion-and-population-sampling)
 
 ### Starting points
 
@@ -428,6 +429,16 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [How the refinement spectrum depends on shape](plaquette-spectrum.md) An exact transverse momentum calculation including odd extents.
 * [A sharp bound for noncommuting fields](plaquette-unitary.md) The finite difference of completed 4D plaquettes stays between two fixed multiples of the input difference at fixed coarse links.
 * [Communication in directional refinement](plaquette-traffic.md) Derive the payload and show why reordering axis doublings cannot lower its sum on a fixed process grid.
+
+### Diffusion and population sampling
+
+* [Which distribution is corrected?](diffusion-weights.md) Compare finite annealing, noisy log densities, path weights and the sign of a gauge score.
+* [Model quality or relaxation time?](annealing-controls.md) The U(2) code path and a matched-step comparison including annealing without a learned drift.
+* [The acceptance law on a compact group](maala-branches.md) A Wilson counterexample to a single-branch ratio, the published exact extension and a finite-work bound on winding.
+* [A conserved ratio can lose its signal](creutz-signal.md) Derive the late-time variance of a joint Creutz-ratio estimate under link diffusion.
+* [Four-dimensional diffusion and correction](diffusion-cost.md) Identify the work in an SU(3) predictor and HMD callback and the limits of a thermalization comparison.
+* [Path weights across a population](transport-population.md) Inspect periodic displacements, shared ancestors, independent run errors and one-device batching in ASTRA.
+* [Communication after population resampling](resampling-traffic.md) Keep systematic order fixed and distinguish transmitting children from importing a parent once.
 
 ## How to interpret the evidence
 
