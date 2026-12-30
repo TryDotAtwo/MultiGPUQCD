@@ -34,6 +34,11 @@ A backend should expose what it actually consumes, produces and retains, includi
 | Retain a result or only a reusable space | Which field, twist, charge, precision, boundary or configuration changed, and whether the consumer actually uses the stored data | [Valence twists](twist-reuse.md), [charged links](openqxd-charge.md), [HVP cost](milc-hvp-scope.md) |
 | Reorder trajectories, measurements or random draws | Required transition, autocorrelation, covariance, coupling of noise between terms and requested reproducibility | [Rank agreement](rank-acceptance.md), [photon draws](photon-draw.md), [trace estimates](trace-estimation.md), [reproducibility](quda-reproducible.md) |
 
+## Worked decisions
+
+* **A family of matrices.** [Discover the symmetry](symmetry-discovery.md) from the coefficient matrices, including boundary terms. Then [count solves](symmetry-solves.md) from the whole request, not the operator dimension alone. For stochastic traces an allowed [change of frame](source-frames.md) can change variance even at fixed inversion count. The [kaon campaign](kaon-campaign.md) illustrates how the same symmetry changes both the evolution algorithm and the measurement schedule.
+* **A differentiable action.** [Compare the path, solver and compiler levels](action-compiler.md). Transposing a communication map may permit aggregation on the sender. A locally fused forward computation can also add a stage to the reverse pass. Choose a schedule using both.
+
 ## How a choice should be made
 
 **Generate before ranking.** Start with the stated operations and their properties. Generate possible factorizations and schedules from those properties and backend capabilities. Device names, published benchmark dimensions and membership in a popular family supply no mathematical exclusion rule. Keep scientifically distinct calculations distinct. Merge equivalent derivations only when their relevant future choices agree. Track omitted or unexplored possibilities. A winner among explored plans has no general optimality guarantee.
