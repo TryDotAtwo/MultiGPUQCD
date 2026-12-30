@@ -4,57 +4,134 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 
 ## Reading routes
 
+For numerical comparisons, start with [scaling units](scaling-units.md) and [physics](physics.md). For an implementation, start with [the path from an operator to a distributed launch](execution-paths.md) and [the cost of choosing a plan](decision-value.md). For a simulation campaign, connect [trajectory correctness](trajectory-code.md), [statistical error](statistics-and-master-fields.md) and [scheduling](campaign-groups.md). The [evidence conventions](#how-to-interpret-the-evidence) apply across sections.
+
+1. [Starting points](#starting-points)
+2. [Measured campaigns and scaling limits](#measured-campaigns-and-scaling-limits)
+3. [Software and portable implementations](#software-and-portable-implementations)
+4. [Communication and placement](#communication-and-placement)
+5. [Execution policies and local kernels](#execution-policies-and-local-kernels)
+6. [Solvers and multigrid](#solvers-and-multigrid)
+7. [Overlap and domain walls](#overlap-and-domain-walls)
+8. [Twists and coarse operators](#twists-and-coarse-operators)
+9. [Stencil alternatives and analytic bounds](#stencil-alternatives-and-analytic-bounds)
+10. [Evolution and forces](#evolution-and-forces)
+11. [Determinant corrections and spectral tests](#determinant-corrections-and-spectral-tests)
+12. [Sampling rare sectors and topology](#sampling-rare-sectors-and-topology)
+13. [Flow and differentiated observables](#flow-and-differentiated-observables)
+14. [Measurements and stochastic estimation](#measurements-and-stochastic-estimation)
+15. [Contractions and spectroscopy](#contractions-and-spectroscopy)
+16. [Vacuum polarization and spectral reconstruction](#vacuum-polarization-and-spectral-reconstruction)
+17. [Gauge fixing and electromagnetism](#gauge-fixing-and-electromagnetism)
+18. [Storage and campaign scheduling](#storage-and-campaign-scheduling)
+19. [Density derivatives](#density-derivatives)
+20. [Canonical and imaginary chemical potentials](#canonical-and-imaginary-chemical-potentials)
+21. [Real density and criticality](#real-density-and-criticality)
+
+### Starting points
+
 * [What does “scales” mean?](scaling-units.md) Worked strong, weak and campaign comparisons, including a change of ranking and the effect of the reference allocation.
 * [From a lattice operator to a distributed launch](execution-paths.md) Call sites, control flow, eligibility, tuning and measurement boundaries in QUDA, Grid and SIMULATeQCD.
 * [Which physical problem is being solved?](physics.md) Actions, symmetries, boundary conditions, thermal and precision observables, and the meaning of an accuracy claim.
 * [How the main paths diverged](history.md) Original multi-GPU experiments, adverse results and how later work followed them.
-* [Native openQCD, openQxD and tmLQCD](openqcd-and-tuning.md) Solver port versus dynamical use, Bayesian optimization, and a trace of the residual check from CUDA to the log parser.
-* [How Wilson multigrid changes the work](wilson-multigrid.md) Construction, setup, many right-hand sides, and competing coarse operators with source traces.
-* [Staggered and domain-wall solvers](hisq-domain-wall.md) Kähler–Dirac blocking, rational shifts, alternative 5D coarsenings, split grids and convergence checks.
-* [What many sources share](krylov-and-eigenvectors.md) Separate batched, block, shifted and split-grid approaches, deflation and spectral measurements.
-* [Accuracy and synchronization](precision-and-reductions.md) Residual definitions, local errors, lower precision, mixed arithmetic and collective wait times.
-* [What an accepted trajectory costs](hmc.md) Determinant factorization, rational corrections, parallel force work, tuning, stability and production evidence.
-* [The full trajectory in application code](trajectory-code.md) Follow solver choices, cache state, refresh, force, rejection, failure and checkpoint paths from application to device.
-* [Replica exchange, boundary defects and biases](topology-and-replicas.md) Two autocorrelation conventions, full and quenched evidence, which fields move in OpenStaPLE and MetaQCD.jl.
 * [From device time to an error bar](statistics-and-master-fields.md) Statistical and numerical stability, covariance windows, fixed topology and the volume needed for a master field.
-* [Domain-decomposed HMC](domain-hmc.md) Boundary determinants, production choices in PACS, an operator-cost bound, mask coverage, and precision confounders in Grid.
-* [Conditional sampling across sublattices](multilevel-measurements.md) Where pair reuse helps HVP or glueballs, biased versus corrected loops, real communication and memory in SIMULATeQCD.
-* [Corrected solves and low modes](corrected-measurements.md) When the correction reverses an estimator ranking, eigenvector storage and executable paths for HVP.
-* [Periodic distance coloring](probing-geometry.md) A counterexample at the seam, a minimum within the linear rule, and variance identities for randomized masks.
-* [Choosing stochastic trace estimators](trace-estimation.md) Costed comparisons, adverse results, displaced masks in code, and allocation at a prescribed error.
-* [Mixed levels in a two-point function](projected-correlators.md) Check transfer dimensions, retain off-diagonal contributions and project time-dependent insertions.
-* [Reusing polynomials across right-hand sides](reused-polynomials.md) A100 trace timings, failed seed solves, an isotropic-noise counterexample and correction paths.
-* [Which states survive compression?](distillation.md) LapH, profiles, fixed grids, sparse sampling and a cost boundary for wavelet contractions at fixed precision.
-* [From an eigenvector to an output column](distillation-code.md) QUDA-LapH, EasyDistillation with PyQUDA, Hadrons and Grid. Source packing, staging, collectives and liveness.
-* [Restoring components outside the smooth subspace](blending.md) Weights for repeated noise labels, inversion accounting and a QR alternative to per-pair synchronization.
-* [When a contraction fits only if its path is generated](contraction-planning.md) ConCorD's candidate filters, a triton memory reversal, cache semantics, numerical fallback and batching.
-* [Redstar and the sign of multi-GPU scaling](redstar.md) Counterexamples on the same host, conflicting traffic series, MemHC, MICCO and scheduling a shared DAG.
-* [Nuclear correlators and term selection](nuclear-contractions.md) Exact antisymmetry, recursion, determinants, node-level timings, losses invisible to effective masses and NBS wave functions.
-* [From quark expressions to GPU reductions](contraction-code.md) QCT, Qlattice, bilocal blocks, Halide, harom, PyTorTractor and a pinned Tiramisu GPU generator and wrapper.
-* [Light-by-light scattering and adaptive summation](hlbl.md) Coordinate sampling, contacts, normalization and sampled-point storage in Qlattice.
-* [Thousands of pions at fixed charge](many-pions.md) Generating functions, dynamic range, statistics, finite-time energies and the map to chemical potential.
-* [From transfer-matrix moments to energy levels](spectroscopy.md) Prony, block Lanczos, the noise debate, missing levels and the consequences for sources and sinks.
+* [What is another measurement worth?](decision-value.md) Online knowledge gradient, QCD decision examples and sharp upper bounds for two plans and finite scenarios without a fitted prior.
+
+### Measured campaigns and scaling limits
+
+* [A MILC campaign](milc-campaign.md) Build identity, simulation mode, process grids and a reversal under a change of rank placement.
+* [What is timed in the JUPITER Chroma benchmark?](jupiter-hmc.md) Reconstruct the 3+1 warm-up, 24 multishift calls per update, 264 shift checks and live vector storage.
+* [The 2048-GPU JUWELS measurements](jupiter-scale.md) Geometry, reference records, a large per-site cost jump and the difference between generated and recorded solver targets.
+* [One clover trajectory from Titan to NVL72](chroma-ecp.md) Changes to the determinant split and integrator, dated measurements, active and reserved devices and changing ECP score definitions.
+* [NERSC-10 timers and correctness](n10-score.md) A save outside the timer reverses the sign of I/O in the score. The patched 3G1F loop, trajectory extrapolation and an AWK false pass.
+* [Fugaku and QWS](fugaku.md) Issue scheduling, small collectives, rank placement and an audit of the 102 PFLOP/s convention and stopping counters.
+* [Neff scaling and the Schur convention](domain-wall-scaling.md) Separate a physical approximation from a variable change, derive a test for independent layers and bound the condition-number search.
+* [Reconstructing Grid comparisons](grid-records.md) 28 archived records, matched geometries, policy reversals, units and the free-propagator check.
+* [Automatic schedules from Sunway to DCUs](sunway.md) A manual win over genetic scheduling, later virtual-machine gains, sender identification and a reversal between QCD modules.
+* [Wilson and smearing in programmable logic](fpga.md) Trace the gap between arithmetic estimates, local routing, placement failures and measured FPGA rates.
+* [What is in an accelerator HPCG result?](hpcg-fpga.md) Read a neighbouring benchmark's initialization, smoothing, halo and timing paths before transferring a claim.
+
+### Software and portable implementations
+
+* [Native openQCD, openQxD and tmLQCD](openqcd-and-tuning.md) Solver port versus dynamical use, Bayesian optimization, and a trace of the residual check from CUDA to the log parser.
+* [Kokkos and OpenMP](portable-kernels.md) Team coverage, effective bandwidth, compiler behavior and the transfer limits of miniature applications.
+* [SYCL and representation](sycl-and-representation.md) Changing the data representation changes backend comparisons. Separate experimental ports from defaults.
+* [Accelerator ports](accelerator-ports.md) AMD, Intel and other runtime paths, with a study of what an HMC comparison includes.
+* [HiRep](hirep.md) Representation dependence, inter-group links and conflicting updates at face intersections.
+* [HILA Wilson hop](hila-wilson.md) Directional support and an analytic counterexample at two source revisions, with the limits of attribution.
+* [HILA transport](hila-communication.md) MPI vs NCCL/RCCL, effective overlap and numerical errors traced to stream order and cache state.
+* [Independent ensembles and heterogeneous slabs](heterogeneous-slabs.md) Early gauge simulations, multi-device decomposition, and a coverage condition for the QCDGPU map.
+* [OpenCL thermal lattices and source partitioning](opencl-fermions.md) CL2QCD, SANAM, differing resource units and a counterexample to using a single fastest batch size.
+* [CL2QCD v1.1 execution path](cl2qcd.md) Device discovery, decomposition, OpenCL copies, and the time and unit arithmetic of a reported rate.
+* [From QDP expressions to a Chroma job](qdp-jit.md) Trace the early accelerator, JIT and QUDA comparisons, their included phases and the call inside a solver timer.
+* [Projected shifts in distributed expressions](qdp-shifts.md) What the packer sends, which work waits, how QMP requests persist and when staged and direct paths fit.
+* [What a reusable permutation must preserve](qdp-map-contract.md) Equal message counts with different site membership, peer identities and request reuse for general maps.
+* [What does a QPhiX residual certify?](qphix-residuals.md) An exact Wilson intermediate solution lost before the update, outer stagnation, collective counts and a sharp two-stage residual bound.
+* [When vectorization changes the process grid](vector-lineage.md) Reconcile multi-source HISQ rankings, KNC proxies, KNL solver and force scaling, and a 16,000-rank experiment.
+* [From generated vectors to matched messages](qphix-layout.md) Where parameters enter, a tile counterexample, live storage and the condition for sending the first ready face on a periodic two-rank axis.
+* [Generated observables against released arrays](lqcdmaster.md) Reconcile benchmark counts, task definitions, existing correlators, rank layouts and the separation between preparation and computation.
+* [Symbolic generation of a Schur solve](qiral.md) Compare QIRAL's early and later rules, isolate a contact defect invisible off source and read full-solve versus iteration rankings.
+* [From instruction scheduling to the strange force](bagel.md) Trace QCDOC simulations, measurements and memory transitions into BAGEL and the changing optimal layout of two Blue Gene/Q trajectories.
+* [IroIro++ storage and site coverage](iroiro.md) Count conversion temporaries, follow backend selection and derive when rational reconstruction projects the heat bath onto a proper subspace.
+
+### Communication and placement
+
 * [Stencil bytes and extended gauge halos](halo-bytes.md) Finite-bundle operands, message lengths, edge forwarding, alignment and a source-level bound on padding.
 * [Rank mapping and transport](placement.md) Graph cuts, policy cache identity, ready-send preconditions, and allocation-dependent rankings.
-* [Fugaku and QWS](fugaku.md) Issue scheduling, small collectives, rank placement and an audit of the 102 PFLOP/s convention and stopping counters.
-* [Reconstructing Grid comparisons](grid-records.md) 28 archived records, matched geometries, policy reversals, units and the free-propagator check.
+* [Gauge staples and MPI](staple-support.md) What scaled on LineShine, what ran on one GPU and which directional link messages suffice in kwqft.
+* [Remote receive-buffer lifetime](halo-lifetime.md) A graph bound on simultaneous halo versions and the different roles of delivery and release in HILA, QUDA and Jacobi.
+* [What must cross a cut?](halo-rank.md) Tree matrix representations, Wilson spin spaces and overlapping Naik layers, including when grouping destinations cannot help.
+* [Batching powers across a slab](power-halos.md) Sharp linear bandwidth for Wilson, improved staggered, smearing, normal and even–odd products versus latency and replication.
+* [QPB sends a whole shell](qpb-exchange.md) Projection choices, a concrete read of a pending MPI receive in the axial path and work repeated across skin lists.
+* [Which spinors a slab can reuse](slab-order.md) Exact site footprints, checkerboard index separations and a change of ranking under a different locality measure.
+* [The cost of choosing a process map](mapping-evidence.md) Negative results, GPU-HeiPa selection and storage costs, graph scores and exposed halo time.
+* [From Tofu routing to the physical box](qws-shape.md) K and Fugaku predictions checked against measured waits. A successful QWS remap can change global extents.
+* [When Cartesian blocks lose](torus-hosts.md) A periodic family with exact best peak and total sends. Disconnected rank sets can be required.
+* [When Cartesian blocks suffice](nested-cuts.md) Product bounds and an exact assignment across nested groups for processes arranged in cycles of lengths two and four.
+* [When link prices change the optimum](price-torus.md) Four placements solve the nested 3 by 4n case over all positive face and tier weights. Conditions for learning the prices.
+* [When the accessible peer is the wrong neighbor](peer-identity.md) MPI rank order, NVSHMEM bootstrap, application subgroups and a four-rank Wilson witness.
+* [Multi-node NVLink from handle to usable halo](mnnvl.md) Measured scope on NVL72, implementation history, conditional exchanges and the memory cost of retaining GDR.
+* [A one-layer rectangle and a two-layer failure](rectangle-support.md) Exact minimum raw halo for translated rectangle sums, a wrong-plane example, global averaging and boundary staples.
+* [Information across a planar gauge-action cut](gauge-cut.md) Axial transport, nondegenerate mixed derivatives and exact continuous counts with interactive communication for values and forces.
+* [Gauge communication at fixed error](gauge-bits.md) Sharp leading bit costs at fixed geometry for worst inputs, including protocols allowed to fail with bounded probability.
+* [Linearized gauge forces with one layer of data](gauge-response.md) A local polynomial attains the minimax two-layer response error on a class of curved backgrounds. Includes the Chroma anisotropy switch.
+* [Which rows enter a reported rate?](grid-padded.md) Recover a factor of six between padded products and retained rows, then follow the implementation that avoids it.
+* [When a wrap cannot identify a ghost](grid-short-axis.md) Trace a row-count mismatch on a split extent of two and its distinct effect on adjoint construction.
+
+### Execution policies and local kernels
+
 * [Matrix engines and useful columns](matrix-engines.md) Möbius fifth dimension or many RHS, build widths, register arithmetic, padding and a fixed-batch comparison.
 * [Two-link staggered smearing](two-link.md) From corrected A100 and MI250X comparisons to a baryon job, gauge lifetime and time-slice ownership.
 * [A block solver’s residual metric](block-metric.md) Recovering a missing factor, a scale counterexample, and the scope of the diagnostics in Grid.
 * [Dense coarse solves](dense-bottom.md) A source-level accounting of simultaneous matrix copies, split-process collectives and the order of Cartesian exchanges.
 * [Portability of the dense stages](shape-portability.md) Cross-backend shape dependence, staging, useful widths and rank-sensitive thin factorizations.
-* [Gauge staples and MPI](staple-support.md) What scaled on LineShine, what ran on one GPU and which directional link messages suffice in kwqft.
-* [Kokkos and OpenMP](portable-kernels.md) Team coverage, effective bandwidth, compiler behavior and the transfer limits of miniature applications.
-* [SYCL and representation](sycl-and-representation.md) Changing the data representation changes backend comparisons. Separate experimental ports from defaults.
-* [Accelerator ports](accelerator-ports.md) AMD, Intel and other runtime paths, with a study of what an HMC comparison includes.
-* [A MILC campaign](milc-campaign.md) Build identity, simulation mode, process grids and a reversal under a change of rank placement.
-* [HiRep](hirep.md) Representation dependence, inter-group links and conflicting updates at face intersections.
-* [HILA Wilson hop](hila-wilson.md) Directional support and an analytic counterexample at two source revisions, with the limits of attribution.
-* [HILA transport](hila-communication.md) MPI vs NCCL/RCCL, effective overlap and numerical errors traced to stream order and cache state.
-* [Remote receive-buffer lifetime](halo-lifetime.md) A graph bound on simultaneous halo versions and the different roles of delivery and release in HILA, QUDA and Jacobi.
-* [Independent ensembles and heterogeneous slabs](heterogeneous-slabs.md) Early gauge simulations, multi-device decomposition, and a coverage condition for the QCDGPU map.
-* [OpenCL thermal lattices and source partitioning](opencl-fermions.md) CL2QCD, SANAM, differing resource units and a counterexample to using a single fastest batch size.
-* [CL2QCD v1.1 execution path](cl2qcd.md) Device discovery, decomposition, OpenCL copies, and the time and unit arithmetic of a reported rate.
+* [Which batch selected the Dslash policies?](quda-policy-state.md) Default NVSHMEM eligibility across a changing batch, a single Wilson request and the block-level constraints.
+* [QUDA halo reuse and split-grid rejoin](quda-release.md) Separate two reported failures and trace a further conditional ordering gap at a fused remote writer.
+* [Two staggered packing paths](quda-tile-pack.md) Why the Dslash runtime stride is meaningful on one path and absent on another, despite successful builds.
+* [When an untuned baseline persists](quda-cache.md) A temporary change to a C++ flag can replace measured entries and suppress later searches.
+* [What an occupancy sweep selects](quda-sweep.md) From Kepler HISQ to QUDA's proposed joint sweep, with a feasibility proof, exclusions, first-call effects and decision value.
+* [Which field does a fused HISQ force differentiate?](hisq-fusion.md) Two hidden ordering conditions traced through PyQUDA, MILC and QUDA, with a flat-link residual witness.
+* [Charm mass and Naik conventions](naik-mass.md) Resolve two historical ensemble coefficients and construct commuting operators for which the first Krylov space misses the second inverse.
+* [From LUMI-G tuning histories to the next tmLQCD call](tm-tuning.md) The retained set, printed optimum, solver output and communicator-wide timing have different roles.
+* [Sparse-propagator request ordering in GPT](gpt-cache.md) Source permutation, effective capacity, entry traffic and a family where a correct reorder incurs unbounded extra line loads.
+
+### Solvers and multigrid
+
+* [How Wilson multigrid changes the work](wilson-multigrid.md) Construction, setup, many right-hand sides, and competing coarse operators with source traces.
+* [Staggered and domain-wall solvers](hisq-domain-wall.md) Kähler–Dirac blocking, rational shifts, alternative 5D coarsenings, split grids and convergence checks.
+* [What many sources share](krylov-and-eigenvectors.md) Separate batched, block, shifted and split-grid approaches, deflation and spectral measurements.
+* [Accuracy and synchronization](precision-and-reductions.md) Residual definitions, local errors, lower precision, mixed arithmetic and collective wait times.
+* [What did the HMC multigrid refresh save?](quda-tracking.md) Separate setup policies, ordinary and nested GCR counters and four endpoint solves in a comparison of five trajectories.
+* [Tracking after checkerboarding](tracking-geometry.md) A free Wilson counterexample to orthogonality after parity restriction, the odd lift and the role of a forecast rotation.
+* [Which Krylov vectors reach a tracked subspace?](tracking-krylov.md) Derive the CG recording convention, contrast GCR residual histories and count storage that escapes the nominal pool cap.
+* [How far can a CG residual move between checks?](cg-excursions.md) A sharp interval bound, its shifted extension and realization on free staggered lattices, including late crossings.
+* [Which Wilson updates actually execute?](quda-shift-worker.md) Follow each deferred shift through the QUDA Dslash worker, a two-step free-field example, the process counter and optional repair.
+* [Which source enters the action?](quda-bilinear.md) Two QUDA bilinear normalization counterexamples that survive exact inversion and their scope for trajectory drivers.
+* [17 stored blocks and 33 source offsets](coarse-square.md) An explicit Shamir witness and an exact covariant Laplacian correction when the first-order projection is squared.
+* [Assembling a mixed product from split one-hop tiles](direct-gram.md) Local assembly, mass reuse and a two-stage face exchange with explicit counts for the 33-point domain-wall setup.
+
+### Overlap and domain walls
+
 * [Overlap pipelines on clusters](overlap-performance.md) Two eigensystems, background-field multiplicity, clover and HISQ comparisons, GPU fusion and file conventions.
 * [Choosing a spectral investment](overlap-solvers.md) A mode count that wins only under uncertainty, sign relaxation, deflation, SUMR and Wilson preconditioning.
 * [From sign accuracy to the propagator](overlap-accuracy.md) Bounds, chiral defects, mass-shift identities, a one-mode example and index sensitivity.
@@ -62,54 +139,30 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Four- and five-dimensional realizations](four-or-five.md) Schur complements, transfer of residuals, and what changed in a dynamical overlap comparison.
 * [Choices along the fifth dimension](fifth-dimension.md) Polar and optimal approximations, reflection symmetry, determinant cancellation and the limits of dispatch.
 * [From TWQCD to DWFQCD](twqcd.md) Which jobs use a shared lattice, how stream ancestry changes uncertainties and why rejected states matter.
-* [Can a flow measurement screen for nonzero index?](charge-proxy.md) An empirical upper bound on variance reduction from published paired counts, and the difference between correcting measurements and changing the measure.
-* [Buying a rare sector](rare-sectors.md) Direct, constrained and multicanonical determinations, a negative result traced to both original tables, and a work-ranking reversal.
-* [How often to compute the spectrum](spectral-cadence.md) Two different thermal boundary conditions, a general bound for nested measurement strides, and what new sampling evidence resolves.
-* [When adding an output changes the charge](flow-observables.md) Three analytical fields or output selections distinguish cache reuse across operators, insufficient halo depth and shared scratch storage.
-* [Adaptive and fixed gradient flow](flow-integration.md) Why the preferred integrator changes with the flow horizon, and how five applications handle stage costs, reductions and tolerances.
-* [A three-field adaptive flow schedule](flow-storage.md) Field-copy and halo accounting, a constructive packing bound with rollback, and how the rank of future stage combinations controls reuse.
-* [Gauge history for adjoint flow](adjoint-replay.md) A fixed-slot quadratic family in QUDA, a constructive binomial alternative and a weighted break-even test.
-* [Which discrete adjoint?](discrete-adjoint.md) Anisotropy and order, a transverse Fourier witness, the resident gauge after return, projection and norm sensitivity.
-* [Where to put flow noise](fermion-flow.md) WHOT-QCD, LatticeGPU.jl, endpoint-dependent cost reversal and the variance of forward-only higher-point contractions.
-* [Heavy-meson workflow in Hadrons](hadrons-flow.md) Application and module history, field names, boundary repeats, a reusable Laplacian and the actual stage-history fork.
-* [A traced winding line](polyakov.md) Five library paths, colour normalization, a gauge transformation witness and the choice between ordered segment products and reuse.
-* [Which time did the integrator reach?](flow-clock.md) An adaptive gauge-flow endpoint example and how a global squared norm changes the numerical work in weak scaling.
-* [What is the cost of a mass derivative?](topology-response.md) Chiral response, a parameter ambiguity and where more stochastic solves help.
-* [Which staggered modes are reweighted?](mode-windows.md) Pair counting, the determinant, a source discrepancy and limits on selection uncertainty.
-* [How much independent information is in the θ curve?](theta-information.md) Sharp joint bounds from integer moments, a rounding specification and the different costs of resolving tails and cancellations.
-* [Thermal topology across ensembles](thermal-topology.md) Compare four estimators and matched-temperature counts. The nominal field size and the incidence of a nonzero charge both change.
-* [What does the slab parabola determine?](slab-curvature.md) A correlator identity, an ideal-gas counterexample, adjacent-sector checks and reuse of distributed slice profiles.
-* [Bridge++ from solver papers to trajectory records](bridge-trajectories.md) Contrast clover scaling and the scope of six public domain-wall logs, including the acceptance switch and timing boundaries.
-* [Communication and capacity in the same run](bridge-buffers.md) Reconstruct padded buffers and show why minimizing transmitted bytes and allocated space selects different process grids.
-* [Neff scaling and the Schur convention](domain-wall-scaling.md) Separate a physical approximation from a variable change, derive a test for independent layers and bound the condition-number search.
-* [From the scaled matrix to the link derivative](bridge-force.md) Isolate missing column factors and a stale boundary sign in one public OpenACC source tree.
-* [Which weight count?](reweight-counts.md) Trace a normalization through JLQCD references and bound concentration and block influence.
-* [Three low-mode corrections](determinant-corrections.md) Separate exact subspace updates, truncated spectra and stochastic determinants, with error bounds for weighted observables.
-* [Wilson corrections in production](wilson-reweighting.md) Follow variance and sign effects through openQCD, measurement papers and field-level CLS metadata.
-* [Can more noise samples rescue a singular correlator?](noise-tail.md) Compare the integrability of repeated draws, fitted weights, frequency splitting and spectral projection.
-* [A spectral condition behind the RHMC tolerance](rational-guard.md) Count shifted calls, derive an in-interval remainder bound and isolate a failure outside the interval.
-* [Which sign does a contour establish?](sign-projection.md) Polynomial Arnoldi, spectral flow, the double-negative CLS case, left-bound estimates and the count actually needed.
-* [Parallel contours in lattice QCD](contour-solves.md) Four numerical targets, measured convergences and the difference between an even shift and a shifted full matrix.
-* [Distributed solves and replicated moments](julia-contours.md) Julia source and tests, a global storage term, an equivalent reduction and a noncircular selection counterexample.
-* [Can a local bound settle a sign?](sign-local-bound.md) Magnetic graph bounds, colour holonomy, local positive lifts, quadratic residuals and a rank obstruction.
-* [Two small matrices for a Wilson sign](paired-moments.md) The role of the indefinite metric, half the quadrature nodes versus paired correction, error bounds and a trace test.
-* [Could the projected space have missed a mode?](moment-rank.md) A sharp independent Gaussian witness, limitations of discrete probes, numerical enclosures and repeated testing.
 * [What is an overlap crossing worth?](overlap-crossings.md) Transmission, true changes and observable-specific autocorrelation in exact-sign simulations.
 * [Topological weights from boundary encounters](sector-flux.md) Surface density, grazing singularities, flux and virtual moves under a reversible kernel.
 * [Blocked overlap in JuliaQCD](julia-overlap.md) Wilson spinors, MPI transport, live mixed-precision storage and extra fields in a two-flavour force.
 * [Which projection can be batched?](julia-projection.md) An accepted pair of degenerate free Wilson modes distinguishes two projection orders and their adjoints.
 * [What if the rational sign equals one at the lower endpoint?](overlap-normalization.md) One-sided extrema, a check of the reflection-symmetric DWF formula and a sharp massive gap on a free lattice.
 * [Polling after the device has converged](julia-polling.md) Work still issued on split lattices, a posterior decision for the full iteration horizon and a distribution-free bound.
-* [From QDP expressions to a Chroma job](qdp-jit.md) Trace the early accelerator, JIT and QUDA comparisons, their included phases and the call inside a solver timer.
-* [Projected shifts in distributed expressions](qdp-shifts.md) What the packer sends, which work waits, how QMP requests persist and when staged and direct paths fit.
-* [What a reusable permutation must preserve](qdp-map-contract.md) Equal message counts with different site membership, peer identities and request reuse for general maps.
-* [What does a QPhiX residual certify?](qphix-residuals.md) An exact Wilson intermediate solution lost before the update, outer stagnation, collective counts and a sharp two-stage residual bound.
-* [When vectorization changes the process grid](vector-lineage.md) Reconcile multi-source HISQ rankings, KNC proxies, KNL solver and force scaling, and a 16,000-rank experiment.
-* [From generated vectors to matched messages](qphix-layout.md) Where parameters enter, a tile counterexample, live storage and the condition for sending the first ready face on a periodic two-rank axis.
-* [Automatic schedules from Sunway to DCUs](sunway.md) A manual win over genetic scheduling, later virtual-machine gains, sender identification and a reversal between QCD modules.
-* [What must cross a cut?](halo-rank.md) Tree matrix representations, Wilson spin spaces and overlapping Naik layers, including when grouping destinations cannot help.
-* [Batching powers across a slab](power-halos.md) Sharp linear bandwidth for Wilson, improved staggered, smearing, normal and even–odd products versus latency and replication.
-* [QPB sends a whole shell](qpb-exchange.md) Projection choices, a concrete read of a pending MPI receive in the axial path and work repeated across skin lists.
+
+### Twists and coarse operators
+
+* [Probing a four-hop coarse operator](hdcg-phases.md) The measured object, published momenta and Grid implementation. A uniform bound for the full box and an obstruction for arbitrary phase patterns.
+* [A better conditioned two-hop extraction at fixed work count](pv-phases.md) Split 33 probes by reversal symmetry and change a parity character without adding any fine matrix applications.
+* [How many probes for condition number one?](pv-orthogonal.md) An exact result for a small periodic two-hop grid even with arbitrary complex mixing of basis columns, and an explicit attaining construction.
+* [Changing a valence twist](twist-reuse.md) Compare reuse in HDCG, EigCG and a fifth-dimensional implementation, including the phase actually applied.
+* [Which windings need separate projections?](twist-projection.md) Count independent projections from the character table on the requested twists, including coincident neighbors.
+* [Temporary seam phases](seam-probes.md) Extract radius-one offsets with fixed conditioning even on incompatible periodic lengths.
+* [Recover a Hermitian box in 41 waves](hermitian-probes.md) Use reciprocal directed weights and translated adjoints to reach the complete-probe dimension bound.
+* [The distributed price of paired probes](probe-exchange.md) Count extra coefficient transfers, exploit local axes and derive a finite cycle decoder.
+* [Seventeen complete two-hop probes](hermitian-ball.md) Certify a 33-offset collision pattern and its exact condition number on every torus.
+* [A massive regulator product and a singular projection](pv-gap.md) Prove a uniform five-dimensional singular value bound and exhibit an exact coarse null vector at the same parameters.
+* [Eigenvalues versus the quadratic form](pv-form.md) Audit the Pauli–Villars proof, give a free Shamir counterexample to uniform accretivity and an exact test for it.
+* [What spectral location can be proved?](pv-resolvent.md) Reduce the problem to a boundary resolvent, exclude the nonpositive real axis for Shamir and prove the half-plane bound for normal kernels.
+
+### Stencil alternatives and analytic bounds
+
 * [Exact Brillouin boundary rank](brillouin-rank.md) All finite periodic and antiperiodic extents, a zero-momentum exception and transfer to generic link averages.
 * [Does a stable Ritz ratio enclose the spectrum?](chebyshev-window.md) A Wilson counterexample, interpolation error on and beyond the chosen interval, and the cost of narrowing it.
 * [Which vector did QPB accept?](qpb-residual.md) Two updates to one solution, a two-mode counterexample at any squared tolerance between zero and one, and a trace through file output.
@@ -123,50 +176,22 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Does a different space group change the cost?](honeycomb.md) Early scaling disagreements, pure gauge and quenched comparisons, operator mixing and the conditions for a large saving.
 * [Free Wilson spectrum of the 16-cell honeycomb](honeycomb-spectrum.md) Dispersion conventions, poles, chiralities and an exact optimal negative mass for the free interval.
 * [Wilson communication on the honeycomb](honeycomb-cut.md) Exact ranks for a generic or free rectangular cut, phase exceptions and the obstruction to two-colour elimination.
-* [Extracting pion and kaon moments](mellin.md) Boosts, positive flow time and nonlocal reanalysis, including statistics, renormalization and a different insertion in LALIBE.
-* [Which covariant derivative product?](moment-order.md) Recover a symmetric traceless table, then separate two time-shift prescriptions with a gauge-field counterexample.
-* [How many fields must travel for a high moment?](moment-transport.md) Derive the exact coefficient space and one-step face ranks while retaining all orderings of the links.
-* [Wilson and smearing in programmable logic](fpga.md) Trace the gap between arithmetic estimates, local routing, placement failures and measured FPGA rates.
-* [What is in an accelerator HPCG result?](hpcg-fpga.md) Read a neighbouring benchmark's initialization, smoothing, halo and timing paths before transferring a claim.
-* [Which batch selected the Dslash policies?](quda-policy-state.md) Default NVSHMEM eligibility across a changing batch, a single Wilson request and the block-level constraints.
-* [QUDA halo reuse and split-grid rejoin](quda-release.md) Separate two reported failures and trace a further conditional ordering gap at a fused remote writer.
-* [What is timed in the JUPITER Chroma benchmark?](jupiter-hmc.md) Reconstruct the 3+1 warm-up, 24 multishift calls per update, 264 shift checks and live vector storage.
-* [The 2048-GPU JUWELS measurements](jupiter-scale.md) Geometry, reference records, a large per-site cost jump and the difference between generated and recorded solver targets.
-* [One clover trajectory from Titan to NVL72](chroma-ecp.md) Changes to the determinant split and integrator, dated measurements, active and reserved devices and changing ECP score definitions.
-* [What did the HMC multigrid refresh save?](quda-tracking.md) Separate setup policies, ordinary and nested GCR counters and four endpoint solves in a comparison of five trajectories.
-* [Tracking after checkerboarding](tracking-geometry.md) A free Wilson counterexample to orthogonality after parity restriction, the odd lift and the role of a forecast rotation.
-* [Which Krylov vectors reach a tracked subspace?](tracking-krylov.md) Derive the CG recording convention, contrast GCR residual histories and count storage that escapes the nominal pool cap.
+
+### Evolution and forces
+
+* [What an accepted trajectory costs](hmc.md) Determinant factorization, rational corrections, parallel force work, tuning, stability and production evidence.
+* [The full trajectory in application code](trajectory-code.md) Follow solver choices, cache state, refresh, force, rejection, failure and checkpoint paths from application to device.
+* [Domain-decomposed HMC](domain-hmc.md) Boundary determinants, production choices in PACS, an operator-cost bound, mask coverage, and precision confounders in Grid.
+* [Bridge++ from solver papers to trajectory records](bridge-trajectories.md) Contrast clover scaling and the scope of six public domain-wall logs, including the acceptance switch and timing boundaries.
+* [Communication and capacity in the same run](bridge-buffers.md) Reconstruct padded buffers and show why minimizing transmitted bytes and allocated space selects different process grids.
+* [From the scaled matrix to the link derivative](bridge-force.md) Isolate missing column factors and a stale boundary sign in one public OpenACC source tree.
 * [Does distributing a field change its Boltzmann weight?](hmc-volume.md) Follow the gauge term to Metropolis in an experimental QUDA branch, including an exact single-link diagnostic and the limits of return tests.
 * [Two implementations of a displaced force](force-gradient-paths.md) Follow openQCD and QUDA schedules through temporary gauge shifts, coarse projections and history-dependent choices.
 * [Mass splits and twist splits on Summit](twisted-ratios.md) Acceptance, trajectory time and the actual branches behind the single-source and multiple-source interfaces.
 * [The order of the stout pullback](hasenbusch-force.md) A projected sign change in the three-ratio Chroma path at the public input parameters and what it does and does not imply for acceptance.
 * [One right-hand side per twist](shifted-columns.md) An exact Hermitian reduction, residual and action controls, coarse projections and limits of evidence from product solves.
-* [Two staggered packing paths](quda-tile-pack.md) Why the Dslash runtime stride is meaningful on one path and absent on another, despite successful builds.
-* [Which spinors a slab can reuse](slab-order.md) Exact site footprints, checkerboard index separations and a change of ranking under a different locality measure.
-* [When an untuned baseline persists](quda-cache.md) A temporary change to a C++ flag can replace measured entries and suppress later searches.
-* [What an occupancy sweep selects](quda-sweep.md) From Kepler HISQ to QUDA's proposed joint sweep, with a feasibility proof, exclusions, first-call effects and decision value.
-* [The cost of choosing a process map](mapping-evidence.md) Negative results, GPU-HeiPa selection and storage costs, graph scores and exposed halo time.
-* [From Tofu routing to the physical box](qws-shape.md) K and Fugaku predictions checked against measured waits. A successful QWS remap can change global extents.
-* [When Cartesian blocks lose](torus-hosts.md) A periodic family with exact best peak and total sends. Disconnected rank sets can be required.
-* [When Cartesian blocks suffice](nested-cuts.md) Product bounds and an exact assignment across nested groups for processes arranged in cycles of lengths two and four.
-* [When link prices change the optimum](price-torus.md) Four placements solve the nested 3 by 4n case over all positive face and tier weights. Conditions for learning the prices.
-* [When the accessible peer is the wrong neighbor](peer-identity.md) MPI rank order, NVSHMEM bootstrap, application subgroups and a four-rank Wilson witness.
-* [Multi-node NVLink from handle to usable halo](mnnvl.md) Measured scope on NVL72, implementation history, conditional exchanges and the memory cost of retaining GDR.
-* [A sign and a basis in disconnected vector loops](one-end-sign.md) Resolve two insertion orders in kaon and HVP equations. A finite SU(3) field separates them from an unrotated contraction.
-* [Sharing stochastic sources across masses](one-end-covariance.md) Conditional covariance, a sharp two-interval bound, a lattice counterexample to further improvement and unbiased products.
-* [What a selected HVP field sums](qlat-hvp.md) Follow Qlattice from field selection to host reduction and identify a case where forced sites preserve the total but bias the time bins.
-* [When the batch changes the residual](qlat-shifts.md) Separate per-RHS stopping, epsilon retirement, exposed split support and counts of active versus reported staggered applications.
-* [How far can a CG residual move between checks?](cg-excursions.md) A sharp interval bound, its shifted extension and realization on free staggered lattices, including late crossings.
-* [Which Wilson updates actually execute?](quda-shift-worker.md) Follow each deferred shift through the QUDA Dslash worker, a two-step free-field example, the process counter and optional repair.
-* [Which source enters the action?](quda-bilinear.md) Two QUDA bilinear normalization counterexamples that survive exact inversion and their scope for trajectory drivers.
 * [Which rational function decides acceptance?](rhmc-endpoints.md) Refresh and endpoint consistency, a two-state stationary-law calculation and the difference between 37 and 47 pole outputs.
-* [Which field does a fused HISQ force differentiate?](hisq-fusion.md) Two hidden ordering conditions traced through PyQUDA, MILC and QUDA, with a flat-link residual witness.
-* [Charm mass and Naik conventions](naik-mass.md) Resolve two historical ensemble coefficients and construct commuting operators for which the first Krylov space misses the second inverse.
 * [Global energies and local draws](rank-acceptance.md) A pure-gauge HMC example across revisions and a two-slab Wilson proof of stationarity loss under partial acceptance.
-* [A one-layer rectangle and a two-layer failure](rectangle-support.md) Exact minimum raw halo for translated rectangle sums, a wrong-plane example, global averaging and boundary staples.
-* [Information across a planar gauge-action cut](gauge-cut.md) Axial transport, nondegenerate mixed derivatives and exact continuous counts with interactive communication for values and forces.
-* [Gauge communication at fixed error](gauge-bits.md) Sharp leading bit costs at fixed geometry for worst inputs, including protocols allowed to fail with bounded probability.
-* [Linearized gauge forces with one layer of data](gauge-response.md) A local polynomial attains the minimax two-layer response error on a class of curved backgrounds. Includes the Chroma anisotropy switch.
 * [What is saved by deferring shifted updates?](shift-replay.md) Single and double passes, Qlattice history and an exact vector traffic comparison with changes of active RHS.
 * [Rank of a delayed multi-shift CG update](shift-history.md) Exact linear storage for continued searches and separate solutions. Accounts for current seed fields and old shifted states.
 * [What does omitting the Metropolis step buy?](rhmd.md) Matched HISQ observables, equation-of-state exceptions, SMD evidence and the endpoint work retained by MILC.
@@ -174,6 +199,80 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Which HISQ filter runs?](hisq-filter-path.md) Force constants at the kernel, unpopulated host diagnostic sums and a host buffer with no returned increment under QUDA momentum residency.
 * [Is a filtered force a gradient?](hisq-filter-geometry.md) From nHYP and HISQ evidence to an explicit SU(3) Fat7 example with circulation across a cutoff and in its interior.
 * [Does refreshing the fermions restore stationarity?](filter-stationarity.md) Short-trajectory limit of a force switch under a refreshed pseudofermion measure and the scope of a distributional obstruction.
+
+### Determinant corrections and spectral tests
+
+* [Which weight count?](reweight-counts.md) Trace a normalization through JLQCD references and bound concentration and block influence.
+* [Three low-mode corrections](determinant-corrections.md) Separate exact subspace updates, truncated spectra and stochastic determinants, with error bounds for weighted observables.
+* [Wilson corrections in production](wilson-reweighting.md) Follow variance and sign effects through openQCD, measurement papers and field-level CLS metadata.
+* [Can more noise samples rescue a singular correlator?](noise-tail.md) Compare the integrability of repeated draws, fitted weights, frequency splitting and spectral projection.
+* [A spectral condition behind the RHMC tolerance](rational-guard.md) Count shifted calls, derive an in-interval remainder bound and isolate a failure outside the interval.
+* [Which sign does a contour establish?](sign-projection.md) Polynomial Arnoldi, spectral flow, the double-negative CLS case, left-bound estimates and the count actually needed.
+* [Parallel contours in lattice QCD](contour-solves.md) Four numerical targets, measured convergences and the difference between an even shift and a shifted full matrix.
+* [Distributed solves and replicated moments](julia-contours.md) Julia source and tests, a global storage term, an equivalent reduction and a noncircular selection counterexample.
+* [Can a local bound settle a sign?](sign-local-bound.md) Magnetic graph bounds, colour holonomy, local positive lifts, quadratic residuals and a rank obstruction.
+* [Two small matrices for a Wilson sign](paired-moments.md) The role of the indefinite metric, half the quadrature nodes versus paired correction, error bounds and a trace test.
+* [Could the projected space have missed a mode?](moment-rank.md) A sharp independent Gaussian witness, limitations of discrete probes, numerical enclosures and repeated testing.
+
+### Sampling rare sectors and topology
+
+* [Replica exchange, boundary defects and biases](topology-and-replicas.md) Two autocorrelation conventions, full and quenched evidence, which fields move in OpenStaPLE and MetaQCD.jl.
+* [Can a flow measurement screen for nonzero index?](charge-proxy.md) An empirical upper bound on variance reduction from published paired counts, and the difference between correcting measurements and changing the measure.
+* [Buying a rare sector](rare-sectors.md) Direct, constrained and multicanonical determinations, a negative result traced to both original tables, and a work-ranking reversal.
+* [How often to compute the spectrum](spectral-cadence.md) Two different thermal boundary conditions, a general bound for nested measurement strides, and what new sampling evidence resolves.
+* [What is the cost of a mass derivative?](topology-response.md) Chiral response, a parameter ambiguity and where more stochastic solves help.
+* [Which staggered modes are reweighted?](mode-windows.md) Pair counting, the determinant, a source discrepancy and limits on selection uncertainty.
+* [How much independent information is in the θ curve?](theta-information.md) Sharp joint bounds from integer moments, a rounding specification and the different costs of resolving tails and cancellations.
+* [Thermal topology across ensembles](thermal-topology.md) Compare four estimators and matched-temperature counts. The nominal field size and the incidence of a nonzero charge both change.
+* [What does the slab parabola determine?](slab-curvature.md) A correlator identity, an ideal-gas counterexample, adjacent-sector checks and reuse of distributed slice profiles.
+* [Hard-window density of states](llr-windows.md) Replica balance, serialized heat bath, and two implementation caveats in MPI HiRep LLR.
+* [Which replicas exchange?](llr-matching.md) A zero-inflow obstruction for greedy Gaussian-window pairings and an alternative with linear work on a path.
+
+### Flow and differentiated observables
+
+* [When adding an output changes the charge](flow-observables.md) Three analytical fields or output selections distinguish cache reuse across operators, insufficient halo depth and shared scratch storage.
+* [Adaptive and fixed gradient flow](flow-integration.md) Why the preferred integrator changes with the flow horizon, and how five applications handle stage costs, reductions and tolerances.
+* [A three-field adaptive flow schedule](flow-storage.md) Field-copy and halo accounting, a constructive packing bound with rollback, and how the rank of future stage combinations controls reuse.
+* [Gauge history for adjoint flow](adjoint-replay.md) A fixed-slot quadratic family in QUDA, a constructive binomial alternative and a weighted break-even test.
+* [Which discrete adjoint?](discrete-adjoint.md) Anisotropy and order, a transverse Fourier witness, the resident gauge after return, projection and norm sensitivity.
+* [Where to put flow noise](fermion-flow.md) WHOT-QCD, LatticeGPU.jl, endpoint-dependent cost reversal and the variance of forward-only higher-point contractions.
+* [Heavy-meson workflow in Hadrons](hadrons-flow.md) Application and module history, field names, boundary repeats, a reusable Laplacian and the actual stage-history fork.
+* [A traced winding line](polyakov.md) Five library paths, colour normalization, a gauge transformation witness and the choice between ordered segment products and reuse.
+* [Which time did the integrator reach?](flow-clock.md) An adaptive gauge-flow endpoint example and how a global squared norm changes the numerical work in weak scaling.
+
+### Measurements and stochastic estimation
+
+* [Conditional sampling across sublattices](multilevel-measurements.md) Where pair reuse helps HVP or glueballs, biased versus corrected loops, real communication and memory in SIMULATeQCD.
+* [Corrected solves and low modes](corrected-measurements.md) When the correction reverses an estimator ranking, eigenvector storage and executable paths for HVP.
+* [Periodic distance coloring](probing-geometry.md) A counterexample at the seam, a minimum within the linear rule, and variance identities for randomized masks.
+* [Choosing stochastic trace estimators](trace-estimation.md) Costed comparisons, adverse results, displaced masks in code, and allocation at a prescribed error.
+* [Mixed levels in a two-point function](projected-correlators.md) Check transfer dimensions, retain off-diagonal contributions and project time-dependent insertions.
+* [Reusing polynomials across right-hand sides](reused-polynomials.md) A100 trace timings, failed seed solves, an isotropic-noise counterexample and correction paths.
+* [A sign and a basis in disconnected vector loops](one-end-sign.md) Resolve two insertion orders in kaon and HVP equations. A finite SU(3) field separates them from an unrotated contraction.
+* [Sharing stochastic sources across masses](one-end-covariance.md) Conditional covariance, a sharp two-interval bound, a lattice counterexample to further improvement and unbiased products.
+
+### Contractions and spectroscopy
+
+* [Which states survive compression?](distillation.md) LapH, profiles, fixed grids, sparse sampling and a cost boundary for wavelet contractions at fixed precision.
+* [From an eigenvector to an output column](distillation-code.md) QUDA-LapH, EasyDistillation with PyQUDA, Hadrons and Grid. Source packing, staging, collectives and liveness.
+* [Restoring components outside the smooth subspace](blending.md) Weights for repeated noise labels, inversion accounting and a QR alternative to per-pair synchronization.
+* [When a contraction fits only if its path is generated](contraction-planning.md) ConCorD's candidate filters, a triton memory reversal, cache semantics, numerical fallback and batching.
+* [Redstar and the sign of multi-GPU scaling](redstar.md) Counterexamples on the same host, conflicting traffic series, MemHC, MICCO and scheduling a shared DAG.
+* [Nuclear correlators and term selection](nuclear-contractions.md) Exact antisymmetry, recursion, determinants, node-level timings, losses invisible to effective masses and NBS wave functions.
+* [From quark expressions to GPU reductions](contraction-code.md) QCT, Qlattice, bilocal blocks, Halide, harom, PyTorTractor and a pinned Tiramisu GPU generator and wrapper.
+* [Light-by-light scattering and adaptive summation](hlbl.md) Coordinate sampling, contacts, normalization and sampled-point storage in Qlattice.
+* [Thousands of pions at fixed charge](many-pions.md) Generating functions, dynamic range, statistics, finite-time energies and the map to chemical potential.
+* [From transfer-matrix moments to energy levels](spectroscopy.md) Prony, block Lanczos, the noise debate, missing levels and the consequences for sources and sinks.
+* [Open baryon colors under local gauge transformations](open-color.md) A sink transpose can reverse the sign and rescale the gauge average. Derive the orbit mean and a variance floor.
+* [Are those spin-color columns or independent noise vectors?](probe-columns.md) A change in contraction alters the mean and, even after renormalization, inflates conditional loop variance at the same solve count.
+* [Extracting pion and kaon moments](mellin.md) Boosts, positive flow time and nonlocal reanalysis, including statistics, renormalization and a different insertion in LALIBE.
+* [Which covariant derivative product?](moment-order.md) Recover a symmetric traceless table, then separate two time-shift prescriptions with a gauge-field counterexample.
+* [How many fields must travel for a high moment?](moment-transport.md) Derive the exact coefficient space and one-step face ranks while retaining all orderings of the links.
+
+### Vacuum polarization and spectral reconstruction
+
+* [What a selected HVP field sums](qlat-hvp.md) Follow Qlattice from field selection to host reduction and identify a case where forced sites preserve the total but bias the time bins.
+* [When the batch changes the residual](qlat-shifts.md) Separate per-RHS stopping, epsilon retirement, exposed split support and counts of active versus reported staggered applications.
 * [Computational anatomy of BMW HVP](bmw-hvp.md) Distinguish algorithm, ensemble, device and hybrid long-distance data in the QCD+QED error budget.
 * [Distributed staggered meson fields](hvp-meson-fields.md) LL, HL and HH evidence, cancellation of a phase difference, exact parity compression and the support of sampled links.
 * [Two sampled current insertions](hvp-grid-alias.md) Joint sampling criterion and a free staggered example in which identical uniform origins admit nonzero momentum, with either sign of the error.
@@ -183,37 +282,9 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Which operator directions retain the best bound?](two-time-matrix.md) Exact two-time matrix result for one weighted forward observable. A counterexample to direct cubing and a sharp construction using a resolvent.
 * [What does a zero-width spectral interval identify?](spectral-span.md) Read a recent 16-level example after kernel transformation, distinguish the weighted Lorentzian from the polynomial and quantify the worst ambiguity.
 * [Which uncertainty survives positivity?](spectral-noise.md) Published calibration tests, a coverage failure and a sharp robust two-time bound using simultaneous uncertainty in the measured matrices.
-* [Generated observables against released arrays](lqcdmaster.md) Reconcile benchmark counts, task definitions, existing correlators, rank layouts and the separation between preparation and computation.
-* [Open baryon colors under local gauge transformations](open-color.md) A sink transpose can reverse the sign and rescale the gauge average. Derive the orbit mean and a variance floor.
-* [Are those spin-color columns or independent noise vectors?](probe-columns.md) A change in contraction alters the mean and, even after renormalization, inflates conditional loop variance at the same solve count.
-* [Symbolic generation of a Schur solve](qiral.md) Compare QIRAL's early and later rules, isolate a contact defect invisible off source and read full-solve versus iteration rankings.
-* [From instruction scheduling to the strange force](bagel.md) Trace QCDOC simulations, measurements and memory transitions into BAGEL and the changing optimal layout of two Blue Gene/Q trajectories.
-* [IroIro++ storage and site coverage](iroiro.md) Count conversion temporaries, follow backend selection and derive when rational reconstruction projects the heat bath onto a proper subspace.
-* [Probing a four-hop coarse operator](hdcg-phases.md) The measured object, published momenta and Grid implementation. A uniform bound for the full box and an obstruction for arbitrary phase patterns.
-* [A better conditioned two-hop extraction at fixed work count](pv-phases.md) Split 33 probes by reversal symmetry and change a parity character without adding any fine matrix applications.
-* [How many probes for condition number one?](pv-orthogonal.md) An exact result for a small periodic two-hop grid even with arbitrary complex mixing of basis columns, and an explicit attaining construction.
-* [Changing a valence twist](twist-reuse.md) Compare reuse in HDCG, EigCG and a fifth-dimensional implementation, including the phase actually applied.
-* [Which windings need separate projections?](twist-projection.md) Count independent projections from the character table on the requested twists, including coincident neighbors.
-* [Temporary seam phases](seam-probes.md) Extract radius-one offsets with fixed conditioning even on incompatible periodic lengths.
-* [Recover a Hermitian box in 41 waves](hermitian-probes.md) Use reciprocal directed weights and translated adjoints to reach the complete-probe dimension bound.
-* [The distributed price of paired probes](probe-exchange.md) Count extra coefficient transfers, exploit local axes and derive a finite cycle decoder.
-* [Seventeen complete two-hop probes](hermitian-ball.md) Certify a 33-offset collision pattern and its exact condition number on every torus.
-* [A massive regulator product and a singular projection](pv-gap.md) Prove a uniform five-dimensional singular value bound and exhibit an exact coarse null vector at the same parameters.
-* [Eigenvalues versus the quadratic form](pv-form.md) Audit the Pauli–Villars proof, give a free Shamir counterexample to uniform accretivity and an exact test for it.
-* [What spectral location can be proved?](pv-resolvent.md) Reduce the problem to a boundary resolvent, exclude the nonpositive real axis for Shamir and prove the half-plane bound for normal kernels.
-* [Which rows enter a reported rate?](grid-padded.md) Recover a factor of six between padded products and retained rows, then follow the implementation that avoids it.
-* [When a wrap cannot identify a ghost](grid-short-axis.md) Trace a row-count mismatch on a split extent of two and its distinct effect on adjoint construction.
-* [From ILDG and QIO to a different reader grid](io-layout.md) Compare Lemon and parallel HDF5 at application scale and count chunk intersections and file runs exactly.
-* [Two ways to change a plaquette in HDF5](qdp-hdf5.md) Derive the selected slab and pointer stride in QDP++ and contrast a separate coordinate-order discrepancy.
-* [Which sources survive a subspace cache hit?](grid-replay.md) Follow Grid's random fields across reloads and separate an operator cache from HMC restart state.
-* [Four-node tasks at machine scale](campaign-groups.md) Compare METAQ and mpi_jm timelines, Sierra and Summit throughput, productive occupancy and grouping over the remaining workload.
-* [NERSC-10 timers and correctness](n10-score.md) A save outside the timer reverses the sign of I/O in the score. The patched 3G1F loop, trajectory extrapolation and an AWK false pass.
-* [Which ILDG update was read?](ildg-messages.md) Two correctly selected byte ranges can give 1 and 8/9 for the mean plaquette. Open boundaries, site storage and global count limits in two readers.
-* [Scheduler completion and scientific inclusion](task-states.md) METAQ and mpi_jm state transitions, a block placement example approaching a factor of two and a selection bias condition.
-* [17 stored blocks and 33 source offsets](coarse-square.md) An explicit Shamir witness and an exact covariant Laplacian correction when the first-order projection is squared.
-* [Assembling a mixed product from split one-hop tiles](direct-gram.md) Local assembly, mass reuse and a two-stage face exchange with explicit counts for the 33-point domain-wall setup.
-* [From LUMI-G tuning histories to the next tmLQCD call](tm-tuning.md) The retained set, printed optimum, solver output and communicator-wide timing have different roles.
-* [What is another measurement worth?](decision-value.md) Online knowledge gradient, QCD decision examples and sharp upper bounds for two plans and finite scenarios without a fitted prior.
+
+### Gauge fixing and electromagnetism
+
 * [Gauge fixing on many devices](gauge-fixing.md) Separate copy choice, convergence, timing and temporal links in cuLGT, MILC, GLU, QUDA and Grid.
 * [A removed Fourier mode and a long open line](fix-cutoff.md) An exact SU(3) field with positive divergence, zero functional change and a finite open-line error.
 * [How a color permutation changes a Coulomb test](glu-metric.md) The contracted components of GLU's search and stopping metric and their relation to the invariant norm.
@@ -224,7 +295,18 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [A specified Fourier sample versus a specified photon law](photon-draw.md) Exact communication dimensions for two slabs, a periodic recurrence and the joint Feynman–Coulomb draw.
 * [When to add a sea-quark source](sea-noise.md) What scaled variance can identify, the distinct-pair curve and a cost criterion for measurements on further configurations.
 * [Subtracting means at sampled photon vertices](photon-centering.md) Exact correction with and without replacement, coincident sites and the cost of estimating a mean.
-* [Sparse-propagator request ordering in GPT](gpt-cache.md) Source permutation, effective capacity, entry traffic and a family where a correct reorder incurs unbounded extra line loads.
+
+### Storage and campaign scheduling
+
+* [From ILDG and QIO to a different reader grid](io-layout.md) Compare Lemon and parallel HDF5 at application scale and count chunk intersections and file runs exactly.
+* [Two ways to change a plaquette in HDF5](qdp-hdf5.md) Derive the selected slab and pointer stride in QDP++ and contrast a separate coordinate-order discrepancy.
+* [Which sources survive a subspace cache hit?](grid-replay.md) Follow Grid's random fields across reloads and separate an operator cache from HMC restart state.
+* [Four-node tasks at machine scale](campaign-groups.md) Compare METAQ and mpi_jm timelines, Sierra and Summit throughput, productive occupancy and grouping over the remaining workload.
+* [Which ILDG update was read?](ildg-messages.md) Two correctly selected byte ranges can give 1 and 8/9 for the mean plaquette. Open boundaries, site storage and global count limits in two readers.
+* [Scheduler completion and scientific inclusion](task-states.md) METAQ and mpi_jm state transitions, a block placement example approaching a factor of two and a selection bias condition.
+
+### Density derivatives
+
 * [Chemical-potential derivatives on two code paths](taylor-paths.md) Follow the source, inversion, field normalization, branch count and MPI sums through MILC and SIMULATeQCD.
 * [How many inversions does a Taylor series need?](taylor-series.md) Separate the lattice prescription, output combinations and estimator. Construct a mixed-order example using the published HotQCD source counts.
 * [Prescribed MILC samples in fifteen solves](taylor-words.md) A constructive rank calculation preserves all sixth-order log samples and inverse-derivative fields in an exact linear model.
@@ -233,6 +315,9 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [The multiplicity in mixed stochastic products](mixed-noise.md) Resolve differing normalizations in the published recurrence and ordered sums using a generating polynomial and an earlier thesis.
 * [Unequal stochastic source sets](noise-masks.md) Merge coefficients through a target order with arbitrary source overlap or a small state for two nested sets.
 * [Which exponential is unbiased?](noise-exponential.md) Contrast finite-order corrections, an impossibility under a fixed sample cap, randomized products and noisy Monte Carlo experience.
+
+### Canonical and imaginary chemical potentials
+
 * [Center sectors and conditional averaging](center-orbits.md) Use every determinant table row, compare independently sampled configurations and construct an explicit reversal under autocorrelation.
 * [Centering the reduced determinant](fugacity-phase.md) Why the printed phase can be invisible on the production mesh and reappear off grid or in derivatives.
 * [Dense eigenvalue work at finite density](magma-reduction.md) Two masses per configuration, host QR, local GPU matrix distribution and the cost of enlarging the lattice.
@@ -244,13 +329,19 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Imaginary chemical potential through HISQ](imaginary-hisq.md) A common link angle, the Naik determinant in halo storage, both molecular dynamics paths and a partial force test.
 * [Wilson determinants and the canonical cutoff](wilson-fugacity.md) Compare reduced spectra and repeated LU, missed contour modes, precision-dependent zeros and a counterexample to last-term stopping.
 * [Identifiability from exact imaginary-axis data](finite-angle-information.md) A construction preserving charge symmetry, positivity and extensive support with the same derivatives but different real-axis limits.
+* [Geometric rooting after diagonalization](root-matching.md) Global matching, reciprocal spectra, sensitivity to roundoff, and which step was timed.
+* [Triality and the strange quark](light-triality.md) A common twist and a light-only twist impose different selection rules. A projection can create limiting zeros.
+
+### Real density and criticality
+
 * [Lee–Yang inferences and negative controls](density-poles.md) Different observables inside a Padé fit, high-statistics campaigns, pole residues and the noisy hadron-gas comparison.
 * [Entropy contours](entropy-contours.md) Pressure interpolation, proposed crossing tests and how the critical-point inference changed.
-* [Hard-window density of states](llr-windows.md) Replica balance, serialized heat bath, and two implementation caveats in MPI HiRep LLR.
-* [Which replicas exchange?](llr-matching.md) A zero-inflow obstruction for greedy Gaussian-window pairings and an alternative with linear work on a path.
 * [Constraints at baryon density](density-windows.md) Earlier positive and null results, the physical-mass potential and the distinction between fixed and retuned chemical potentials.
 * [Reuse of Gaussian windows](window-transport.md) Transport a density and its chemical-potential derivatives to softer constraints, with an explicit coverage bound.
 * [Width dependence of the reconstructed pressure](window-flow.md) Interpolate between two continuation methods and separate generated from missing eighth-order terms.
+* [Direct sign and phase ensembles](sign-ensembles.md) Mean-sign precision, the real projection, and the different dense kernels used for acceptance and measurement.
+* [Sign nodes and observable variance](sign-observables.md) A conditional divergence of a density estimate and an interpolation with a convex independent-draw objective.
+* [Direct tests of continuation](real-density-tests.md) Same-box comparisons, noisy versus exact derivatives and a low-temperature rooting artifact.
 
 ## How to interpret the evidence
 
