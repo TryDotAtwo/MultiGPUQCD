@@ -35,6 +35,8 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 27. [Plaquette variables and local refinement](#plaquette-variables-and-local-refinement)
 28. [Diffusion and population sampling](#diffusion-and-population-sampling)
 29. [Fourier dynamics and momentum refresh](#fourier-dynamics-and-momentum-refresh)
+30. [Gauge metrics and coordinates](#gauge-metrics-and-coordinates)
+31. [Extended trajectories and measurements](#extended-trajectories-and-measurements)
 
 ### Starting points
 
@@ -47,6 +49,7 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 
 ### Measured campaigns and scaling limits
 
+* [Following a machine overview back to its workloads](machine-crosswalk.md) Separates offload, node scaling, baseline choice and energy across four systems.
 * [A MILC campaign](milc-campaign.md) Build identity, simulation mode, process grids and a reversal under a change of rank placement.
 * [What is timed in the JUPITER Chroma benchmark?](jupiter-hmc.md) Reconstruct the 3+1 warm-up, 24 multishift calls per update, 264 shift checks and live vector storage.
 * [The 2048-GPU JUWELS measurements](jupiter-scale.md) Geometry, reference records, a large per-site cost jump and the difference between generated and recorded solver targets.
@@ -55,6 +58,7 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [Fugaku and QWS](fugaku.md) Issue scheduling, small collectives, rank placement and an audit of the 102 PFLOP/s convention and stopping counters.
 * [Neff scaling and the Schur convention](domain-wall-scaling.md) Separate a physical approximation from a variable change, derive a test for independent layers and bound the condition-number search.
 * [Reconstructing Grid comparisons](grid-records.md) 28 archived records, matched geometries, policy reversals, units and the free-propagator check.
+* [Aurora domain walls from one node to 512](aurora-grid.md) Reconstructs per-node weak scaling and the cost hidden by moving the baseline from one node to two.
 * [Automatic schedules from Sunway to DCUs](sunway.md) A manual win over genetic scheduling, later virtual-machine gains, sender identification and a reversal between QCD modules.
 * [Wilson and smearing in programmable logic](fpga.md) Trace the gap between arithmetic estimates, local routing, placement failures and measured FPGA rates.
 * [What is in an accelerator HPCG result?](hpcg-fpga.md) Read a neighbouring benchmark's initialization, smoothing, halo and timing paths before transferring a claim.
@@ -81,6 +85,8 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [Symbolic generation of a Schur solve](qiral.md) Compare QIRAL's early and later rules, isolate a contact defect invisible off source and read full-solve versus iteration rankings.
 * [From instruction scheduling to the strange force](bagel.md) Trace QCDOC simulations, measurements and memory transitions into BAGEL and the changing optimal layout of two Blue Gene/Q trajectories.
 * [IroIro++ storage and site coverage](iroiro.md) Count conversion temporaries, follow backend selection and derive when rational reconstruction projects the heat bath onto a proper subspace.
+* [A halo in JuliaQCD has separate wire and storage geometries](julia-halos.md) Traces device selection, staged copies, allocated capacity and an exact axis-order rule for compact slabs.
+* [When half a Wilson spinor is sufficient in JuliaQCD](julia-wilson.md) Relates projected communication, public results, private scratch, seam phases and available interior work.
 
 ### Communication and placement
 
@@ -105,6 +111,8 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [Linearized gauge forces with one layer of data](gauge-response.md) A local polynomial attains the minimax two-layer response error on a class of curved backgrounds. Includes the Chroma anisotropy switch.
 * [Which rows enter a reported rate?](grid-padded.md) Recover a factor of six between padded products and retained rows, then follow the implementation that avoids it.
 * [When a wrap cannot identify a ghost](grid-short-axis.md) Trace a row-count mismatch on a split extent of two and its distinct effect on adjoint construction.
+* [What Grid's DWF communication counter can tell us](grid-counters.md) Follows byte counting, local MPI routes and overlap windows to the reported rate.
+* [Two conditions for a legal Grid halo schedule](grid-face-contract.md) Constructs a directed Dirichlet mismatch and a separate shared-barrier participation counterexample.
 
 ### Execution policies and local kernels
 
@@ -452,6 +460,26 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [Balance in a Fourier frame](refresh-frame.md) Derives the path correction and tests the representative assumption with a pure gauge pair.
 * [The order of momentum updates](refresh-order.md) Locates the reflected boundary and gives an explicit failure of stationarity for an asymmetric protocol.
 * [Sparse mode refresh across ranks](sparse-refresh.md) Combines both inputs before a single reduction and gives a conditional cut-rank lower bound.
+
+### Gauge metrics and coordinates
+
+* [Which derivative reaches the Grid momentum update?](grid-metric-force.md) Traces the rational metric force to the returned matrix and gives a nonzero SU(3) test with the opposite sign.
+* [A minimal bilinear expansion for a rational metric force](metric-contraction.md) Finds a four-pair representation and bounds what a contraction change can save.
+* [Two rational square roots and the intended joint measure](metric-measure.md) Propagates approximation errors through the momentum draw, its covariance and the joint density.
+* [What the Riemannian HMC measurements establish](riemannian-hmc.md) Separates equilibrium sampling, finite-step issues and response per fermion step.
+* [Soft gauge fixing, center tunneling and the baseline trajectory](soft-gauge.md) Follows the center observable through a boundary change and a longer control trajectory.
+* [Gauge fixing on a forest without an inner Markov chain](forest-gauge.md) Derives an exact quotient and a lifted reversible update for a rooted forest.
+* [One free-field spectrum for every spanning forest](forest-modes.md) Factors the free Wilson Hessian under arbitrary rooted forest coordinates and treats the zero modes.
+* [Which forest projections can run without a new halo?](forest-exchange.md) Derives a directed cut rank and the vertex-cover condition for local projections.
+* [A strong Fourier result in a different symmetry class](chiral-fourier.md) Identifies the transferable cost terms and the limits of a principal chiral model comparison.
+
+### Extended trajectories and measurements
+
+* [Nambu dynamics and the cost of an auxiliary observable](nambu-hmc.md) Follows an auxiliary Wilson loop through the dynamics, acceptance and sampling comparison.
+* [An auxiliary rotation that respects color transformations](auxiliary-rotation.md) Constructs an exactly solvable color-covariant mixing block with explicit assumptions.
+* [Partial momentum refresh, Kramers dynamics and a disagreement resolved](kramers-hmc.md) Distinguishes cost per decorrelated observable from trajectory count and follows later comparisons back to the original data.
+* [Trajectory length can reverse a comparison](trajectory-length.md) Connects acceptance, autocorrelations, polarization and competing trajectory selection rules.
+* [Recycling intermediate gauge fields without changing the chain](recycling-hmc.md) Distinguishes a valid prefix estimator from an endpoint acceptance argument with an explicit counterexample.
 
 ## How to interpret the evidence
 
