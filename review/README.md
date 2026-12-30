@@ -34,6 +34,7 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 26. [Learned solvers and inverse approximations](#learned-solvers-and-inverse-approximations)
 27. [Plaquette variables and local refinement](#plaquette-variables-and-local-refinement)
 28. [Diffusion and population sampling](#diffusion-and-population-sampling)
+29. [Fourier dynamics and momentum refresh](#fourier-dynamics-and-momentum-refresh)
 
 ### Starting points
 
@@ -439,6 +440,18 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [Four-dimensional diffusion and correction](diffusion-cost.md) Identify the work in an SU(3) predictor and HMD callback and the limits of a thermalization comparison.
 * [Path weights across a population](transport-population.md) Inspect periodic displacements, shared ancestors, independent run errors and one-device batching in ASTRA.
 * [Communication after population resampling](resampling-traffic.md) Keep systematic order fixed and distinguish transmitting children from importing a parent once.
+
+### Fourier dynamics and momentum refresh
+
+* [Fourier acceleration in the gauge code and in the paper](fourier-hmc.md) Connects autocorrelations, mass conventions, the input reader and a periodic U(1) obstruction.
+* [Where the harmonic approximation stops](harmonic-cubic.md) Exhibits a cubic term of the real traced non-Abelian action on a periodic lattice.
+* [Harmonic updates without a moving basis](fourier-updates.md) Reduces three spectral operations to one projector and accounts for endpoint FFTs.
+* [The non-Abelian kinetic equation](fourier-kinetic.md) Derives the commutator and separates symplecticity from the volume condition for Metropolis.
+* [Commuting color blocks](color-splitting.md) Constructs exact subflows for a fixed color-scalar inverse mass and counts the dependent transforms.
+* [Collective agreement in Qlat](qlat-refresh.md) Constructs even two-rank inputs that lead to incompatible refresh paths.
+* [Balance in a Fourier frame](refresh-frame.md) Derives the path correction and tests the representative assumption with a pure gauge pair.
+* [The order of momentum updates](refresh-order.md) Locates the reflected boundary and gives an explicit failure of stationarity for an asymmetric protocol.
+* [Sparse mode refresh across ranks](sparse-refresh.md) Combines both inputs before a single reduction and gives a conditional cut-rank lower bound.
 
 ## How to interpret the evidence
 
