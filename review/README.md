@@ -245,6 +245,12 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Wilson determinants and the canonical cutoff](wilson-fugacity.md) Compare reduced spectra and repeated LU, missed contour modes, precision-dependent zeros and a counterexample to last-term stopping.
 * [Identifiability from exact imaginary-axis data](finite-angle-information.md) A construction preserving charge symmetry, positivity and extensive support with the same derivatives but different real-axis limits.
 * [Lee–Yang inferences and negative controls](density-poles.md) Different observables inside a Padé fit, high-statistics campaigns, pole residues and the noisy hadron-gas comparison.
+* [Entropy contours](entropy-contours.md) Pressure interpolation, proposed crossing tests and how the critical-point inference changed.
+* [Hard-window density of states](llr-windows.md) Replica balance, serialized heat bath, and two implementation caveats in MPI HiRep LLR.
+* [Which replicas exchange?](llr-matching.md) A zero-inflow obstruction for greedy Gaussian-window pairings and an alternative with linear work on a path.
+* [Constraints at baryon density](density-windows.md) Earlier positive and null results, the physical-mass potential and the distinction between fixed and retuned chemical potentials.
+* [Reuse of Gaussian windows](window-transport.md) Transport a density and its chemical-potential derivatives to softer constraints, with an explicit coverage bound.
+* [Width dependence of the reconstructed pressure](window-flow.md) Interpolate between two continuation methods and separate generated from missing eighth-order terms.
 
 ## How to interpret the evidence
 
