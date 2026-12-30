@@ -14,6 +14,8 @@ $$
 
 The sign is part of the Euclidean pseudoscalar convention. With dimensionless lattice density, the paper's $G_E/T^5$ includes $N_t^5/N_s^3$ multiplying a product of spatially summed slice charges with the appropriate translation average. Do not subtract the contact term as if it were an arbitrary data offset, or use the susceptibility as another estimate of $\Gamma$.
 
+For dynamical quarks the [axial Ward identity and time window](axial-window.md) qualify the interpretation of the strict limit. In a closed equilibrium system with even one exactly massless dynamical flavor and bounded axial variance per volume, long-time diffusion of the integrated density vanishes under the stated assumptions. Shorter-time transitions can remain appreciable. The physical-mass measurements below do not take that chiral limit. [Effective classical trajectories](classical-rate.md) require their own matching of time and dynamics.
+
 ## Why some apparently precise estimates disagree
 
 * [Kotov's lattice gluodynamics report](https://pos.sissa.it/336/147/pdf) describes a gradient-flow and Backus–Gilbert route. [Bonanno et al., discussion of Eq. (30)](https://arxiv.org/pdf/2305.17120#page=11) quote the earlier result $\Gamma/T^4=0.12(3)$ at about $1.24T_c$. They find compatible extrapolated correlators, with differences at the stage of extracting a rate.
