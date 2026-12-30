@@ -150,6 +150,10 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [When Cartesian blocks lose](torus-hosts.md) A periodic family with exact best peak and total sends. Disconnected rank sets can be required.
 * [When Cartesian blocks suffice](nested-cuts.md) Product bounds and an exact assignment across nested groups for processes arranged in cycles of lengths two and four.
 * [When link prices change the optimum](price-torus.md) Four placements solve the nested 3 by 4n case over all positive face and tier weights. Conditions for learning the prices.
+* [When the accessible peer is the wrong neighbor](peer-identity.md) MPI rank order, NVSHMEM bootstrap, application subgroups and a four-rank Wilson witness.
+* [Multi-node NVLink from handle to usable halo](mnnvl.md) Measured scope on NVL72, implementation history, conditional exchanges and the memory cost of retaining GDR.
+* [A sign and a basis in disconnected vector loops](one-end-sign.md) Resolve two insertion orders in kaon and HVP equations. A finite SU(3) field separates them from an unrotated contraction.
+* [Sharing stochastic sources across masses](one-end-covariance.md) Conditional covariance, a sharp two-interval bound, a lattice counterexample to further improvement and unbiased products.
 
 ## How to interpret the evidence
 
