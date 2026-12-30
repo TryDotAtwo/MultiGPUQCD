@@ -32,6 +32,7 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 24. [Transformed dynamics and defect flows](#transformed-dynamics-and-defect-flows)
 25. [Learned actions and sector proposals](#learned-actions-and-sector-proposals)
 26. [Learned solvers and inverse approximations](#learned-solvers-and-inverse-approximations)
+27. [Plaquette variables and local refinement](#plaquette-variables-and-local-refinement)
 
 ### Starting points
 
@@ -416,6 +417,17 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [An exact one-hop baseline](one-hop-fit.md) Compute a shared optimum from oriented plaquette moments. Relate published spin weights to the message size.
 * [Optimality at half-spin traffic](projector-optimum.md) A sufficient condition over arbitrary rank-two hop matrices and an extension to anisotropic moments.
 * [Reach and missing propagator weight](transport-reach.md) A recursive circulant distance, two reported geometries and a lower bound from pseudoscalar contractions.
+
+### Plaquette variables and local refinement
+
+* [Open plaquettes on a periodic torus](holonomy-corner.md) Two corrections in the SU(3) notebook, conditional sampling and dependencies between fields.
+* [How noisy is the corner weight?](corner-weight.md) Compute a large-area SU(3) benchmark and distinguish a finite second moment from an infinite fourth moment.
+* [Integrating exterior plaquettes](integrating-plaquettes.md) One omitted factor can bound the weight for a restricted observable. Character tails control approximation error.
+* [An obstruction at higher rank](corner-rank.md) Continuity of the Weyl numerator rules out the direct Vandermonde formula for SU(N) from N = 4 onward.
+* [Solving constraints during generation](plaquette-levels.md) Exact geometry, comparison with link models and how the coordinates in training differ from the short stencil.
+* [How the refinement spectrum depends on shape](plaquette-spectrum.md) An exact transverse momentum calculation including odd extents.
+* [A sharp bound for noncommuting fields](plaquette-unitary.md) The finite difference of completed 4D plaquettes stays between two fixed multiples of the input difference at fixed coarse links.
+* [Communication in directional refinement](plaquette-traffic.md) Derive the payload and show why reordering axis doublings cannot lower its sum on a fixed process grid.
 
 ## How to interpret the evidence
 
