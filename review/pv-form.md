@@ -6,7 +6,7 @@
 
 ## The step that matters
 
-[Brower et al., Phys. Rev. D 102, 094517, Eq. 28 and Appendix B](https://doi.org/10.1103/PhysRevD.102.094517) discuss $D_1^\dagger D_m$. See the [journal text, B1–B5](https://scoap3-prod-backend.s3.cern.ch/media/files/58344/10.1103/PhysRevD.102.094517.pdf) and [preprint, Appendix B](https://arxiv.org/pdf/2004.07732#page=38). [Boyle and Yamaguchi, §III on Pauli–Villars preconditioning](https://arxiv.org/pdf/2103.05034#page=4) also use the half-plane property. The distinction affects what can be certified when replacing the exact inverse by an adjoint.
+[Brower et al., Phys. Rev. D 102, 094517, Eqs. 28–29 and Appendix B](https://doi.org/10.1103/PhysRevD.102.094517) discuss $D_1^\dagger D_m$. See the [journal text, B1–B5](https://scoap3-prod-backend.s3.cern.ch/media/files/58344/10.1103/PhysRevD.102.094517.pdf) and [preprint, Appendix B](https://arxiv.org/pdf/2004.07732#page=38). [Boyle and Yamaguchi, §II.A.1 on Pauli–Villars preconditioning](https://arxiv.org/pdf/2103.05034#page=4) also use the half-plane property. The distinction affects what can be certified when replacing the exact inverse by an adjoint.
 
 Put $N=D_1^\dagger D_1$ and $K=D_1^{-1}D_m$. The spectral disk for the effective overlap operator gives the spectrum of $K$ together with extra ones. In B2 the first equality for arbitrary unit vectors should be a Cauchy–Schwarz inequality. That edit preserves the disk bound. The more consequential step is B5. If $NKv=\lambda v$ then
 
