@@ -47,6 +47,18 @@ $$
 
 Expand the cumulant generating function of $z^2\ell_1+z^4\ell_2+z^6\ell_3$ to obtain the factors. The middle mixed cumulant is the expectation of the three centered factors. This formula exposes information available from correlations between the retained coefficients across windows. Add $\langle\ell_4\rangle_0$ to get the true coefficient. An existing independent eighth-order measurement on the same ensemble and chemical-potential path could resolve this difference without computing the eighth derivative at every center.
 
+### Can the missing term already be read from a published ensemble?
+
+For the [three constrained points](density-windows.md) the closest records leave concrete mismatches.
+
+| Needed | Candidate for reuse | Remaining difference |
+|---|---|---|
+| $24^3\times12$, 80 MeV | [4HEX statistics, Table I](https://arxiv.org/pdf/2312.07528#page=7) | Same geometry, but temperatures begin at 130 MeV and the eighth-order entry there for this geometry is at 145 MeV. |
+| $24^3\times10$, 96 MeV | [Same table](https://arxiv.org/pdf/2312.07528#page=7) and [the later analysis](https://arxiv.org/pdf/2510.26455#page=6) | The temporal extent 10 uses $20^3$ spatial sites at higher temperatures. An additional $24^3\times8$ is a different thermal lattice. |
+| $20^3\times8$, 120 MeV | [Higher-order measurements, Table I](https://arxiv.org/pdf/2507.13254#page=12) and [the canonical comparison, Fig. 9](https://arxiv.org/pdf/2604.14117v1#page=16) | The former has $16^3\times8$ at 120 MeV. The latter includes $20^3\times8$ at 130 MeV and plots a reconstructed chemical potential. |
+
+There is also a path condition. [The higher-order study](https://arxiv.org/pdf/2507.13254#page=2) discusses $\mu_S=0$. [The constrained prescription, Eq. (11)](https://arxiv.org/pdf/2611.37783#page=3) specifies a baryon derivative. The sentence about switching on only light-quark chemical potentials concerns the admissibility of a different constraint. It does not by itself fix the strange and charge path of the Polyakov-loop runs. I found no direct match establishing the missing coefficient on any of the three ensembles. An extrapolation across these differences would require independent assumptions.
+
 ## What controls the width dependence?
 
 The density obeys the heat equation $\partial_t\rho=\partial_c^2\rho/2$. Therefore $\partial_t L=(\partial_c^2 L+(\partial_c L)^2)/2$. Truncating this last identity and differentiating $e^{L_K}$ gives
