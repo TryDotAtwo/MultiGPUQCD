@@ -1,6 +1,6 @@
 # Can exact cumulants on a finite set of imaginary angles determine a transition?
 
-[Review](README.md) · [Finite angle grids](replica-alias.md) · [Multi-angle HISQ](imaginary-hisq.md) · [Information in a finite moment set](moment-order.md)
+[Review](README.md) · [Finite angle grids](replica-alias.md) · [Multi-angle HISQ](imaginary-hisq.md) · [Density poles and mock data](density-poles.md)
 
 High statistics and exact determinant algebra can still leave a continuation problem. [The 4HEX analysis](https://arxiv.org/abs/2507.13254) uses cumulants through order ten at zero and four at eight imaginary chemical potentials. [The 108 MeV HISQ study](https://arxiv.org/abs/2612.03935) has 24 imaginary angles and compares with analytic hadron-gas mock data. What do finitely many such measurements identify without a choice of functional form?
 
