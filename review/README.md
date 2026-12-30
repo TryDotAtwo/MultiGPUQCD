@@ -219,6 +219,12 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [How a color permutation changes a Coulomb test](glu-metric.md) The contracted components of GLU's search and stopping metric and their relation to the invariant norm.
 * [Which Fourier operations cross ranks?](temporal-fft.md) Grid packing to MPI, the QUDA transform count and the linearized effect of mixing time in Coulomb gauge.
 * [A periodic Poisson step across time slabs](time-slab-poisson.md) Exact communication dimensions, zero modes, band removal and the boundary conditions of GPU tridiagonal solvers.
+* [When does a different QCD+QED treatment pay?](qed-cost.md) Fixed inversions, fixed configurations and equal core-hours rank valence, sea and photon estimators differently.
+* [Which photon field does the code make?](photon-paths.md) Reweighting a shell, deterministic argument order and a distinct path in Hadrons.
+* [A specified Fourier sample versus a specified photon law](photon-draw.md) Exact communication dimensions for two slabs, a periodic recurrence and the joint Feynman–Coulomb draw.
+* [When to add a sea-quark source](sea-noise.md) What scaled variance can identify, the distinct-pair curve and a cost criterion for measurements on further configurations.
+* [Subtracting means at sampled photon vertices](photon-centering.md) Exact correction with and without replacement, coincident sites and the cost of estimating a mean.
+* [Sparse-propagator request ordering in GPT](gpt-cache.md) Source permutation, effective capacity, entry traffic and a family where a correct reorder incurs unbounded extra line loads.
 
 ## How to interpret the evidence
 
