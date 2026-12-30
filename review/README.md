@@ -4,7 +4,7 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 
 ## Reading routes
 
-For the project direction, see [what MultiGPUQCD should derive from a calculation](library.md). For numerical comparisons, start with [scaling units](scaling-units.md) and [physics](physics.md). For an implementation, start with [the path from an operator to a distributed launch](execution-paths.md) and [the cost of choosing a plan](decision-value.md). For a simulation campaign, connect [trajectory correctness](trajectory-code.md), [statistical error](statistics-and-master-fields.md) and [scheduling](campaign-groups.md). The [evidence conventions](#how-to-interpret-the-evidence) apply across sections.
+Start with [the library design](library.md), [matched measurements](measured-comparisons.md) or [how the software divides the work](software-map.md). For a specific calculation identify [the fixed physics](physics.md) and [the scaling unit](scaling-units.md). Follow [the path to a distributed launch](execution-paths.md) and [the cost of choosing a plan](decision-value.md). For a simulation campaign connect [trajectory correctness](trajectory-code.md), [statistical error](statistics-and-master-fields.md) and [scheduling](campaign-groups.md). The [evidence conventions](#how-to-interpret-the-evidence) apply across sections.
 
 1. [Starting points](#starting-points)
 2. [Deriving plans from the problem](#deriving-plans-from-the-problem)
@@ -46,6 +46,8 @@ For the project direction, see [what MultiGPUQCD should derive from a calculatio
 ### Starting points
 
 * [What MultiGPUQCD should derive from a calculation](library.md) A proposed design connecting physical inputs, provable transformations and automatic choices over the work left on a machine.
+* [What changed the cost of a lattice calculation?](measured-comparisons.md) Matches trajectory, application, allocation and throughput results to their physical denominator.
+* [Where the choice is made in lattice software](software-map.md) Compares applications, solvers, generators, contractions and workflows by the decisions they expose.
 * [What does “scales” mean?](scaling-units.md) Worked strong, weak and campaign comparisons, including a change of ranking and the effect of the reference allocation.
 * [From a lattice operator to a distributed launch](execution-paths.md) Call sites, control flow, eligibility, tuning and measurement boundaries in QUDA, Grid and SIMULATeQCD.
 * [Which physical problem is being solved?](physics.md) Actions, symmetries, boundary conditions, thermal and precision observables, and the meaning of an accuracy claim.
@@ -61,6 +63,7 @@ For the project direction, see [what MultiGPUQCD should derive from a calculatio
 * [Where to differentiate a distributed calculation](action-compiler.md) What GPT, Gaugefields.jl, Enzyme and xDSL derive, and why a change to the forward kernel changes reverse communication.
 * [Which plans can reach selection?](plan-generation.md) Compare algebra generation, scheduling and cache behavior. A shared materialization can defeat every single-consumer improvement.
 * [A common layout question from registers to nodes](layout-owners.md) Exact logical arrivals with replication, a regular-layout count and the limits of reducing movement to time.
+* [Choosing a process grid and vector layout together](joint-geometry.md) QEX and NISSA illustrate two obstructions. An integral flow solves a hierarchical model, with a separate bound for uncertain prices.
 * [When can a slower prefix be removed?](continuation-value.md) Physical state and information both affect replacement. A weighted deficiency bound prices a missing observation over future decisions.
 
 ### Measured campaigns and scaling limits
