@@ -233,6 +233,9 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [The multiplicity in mixed stochastic products](mixed-noise.md) Resolve differing normalizations in the published recurrence and ordered sums using a generating polynomial and an earlier thesis.
 * [Unequal stochastic source sets](noise-masks.md) Merge coefficients through a target order with arbitrary source overlap or a small state for two nested sets.
 * [Which exponential is unbiased?](noise-exponential.md) Contrast finite-order corrections, an impossibility under a fixed sample cap, randomized products and noisy Monte Carlo experience.
+* [Center sectors and conditional averaging](center-orbits.md) Use every determinant table row, compare independently sampled configurations and construct an explicit reversal under autocorrelation.
+* [Centering the reduced determinant](fugacity-phase.md) Why the printed phase can be invisible on the production mesh and reappear off grid or in derivatives.
+* [Dense eigenvalue work at finite density](magma-reduction.md) Two masses per configuration, host QR, local GPU matrix distribution and the cost of enlarging the lattice.
 
 ## How to interpret the evidence
 
