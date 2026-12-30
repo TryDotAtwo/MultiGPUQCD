@@ -51,3 +51,13 @@ $$
 in $C_d,P_d$, keeping the global $T$ unchanged. Singletons reproduce the diagonal estimator and one group gives the full average. If groups are successively merged from devices to hosts to nodes, the old rotation group is a subgroup of the new one. Averaging first over the smaller and then the larger gives exactly the larger average by Haar invariance. Jensen therefore gives monotone covariance reduction for the consistently averaged estimator at every merge. This is different from uniformly weighting an arbitrary partial basis.
 
 A merge needs previously absent cross-group contractions, or the solution and probe data to construct them. The old within-group sums can be reused. For spatial domain decomposition inner products have to be globally reduced before their multiplication. For independent noise groups with full fields available within a device, the partial average needs only small summaries across groups. Retain a merge only if the prospective reduction in uncertainty on the remaining workload pays for those transfers, contractions and live storage. The monotonicity result is statistical and supplies no lower bound on the size of that reduction.
+
+## A directly observable value of a merge
+
+For a fixed real projection let $F$ and $G$ denote the results before and after a merge on the same probes. The larger group leaves $G$ fixed and averages $F$ to $G$. Consequently $\mathbb E[(F-G)G\mid U_{\rm gauge}]=0$ and
+$$
+\operatorname{Var}(F)-\operatorname{Var}(G)=\mathbb E[(F-G)^2].
+$$
+The matrix analogue uses the outer product of the paired difference. Already computed merged contractions can thus estimate the gain directly without subtracting two large variance estimates. With fresh independent probes at each field and gauge evolution independent of the measurements, all nonzero Markov-lag covariances are unchanged by the merge, so the identity also gives the change in long-run variance. Reused noise across configurations or adaptation from the same observations needs a new argument.
+
+For equal independent units let $V$ be the old total variance, $c$ the old time per unit including acquisition, $\delta$ the extra recurring time and $g$ the variance saving. At fixed target squared error $\epsilon^2$ the large-sample time saving before one-off costs is $[(c+\delta)g-\delta V]/\epsilon^2$. If units are already measured, count only the actual remaining work, including which fine estimates can be reused, and compare with doing nothing. This is a [decision variable for further probes](decision-value.md), not a requirement to pay for every potential merge.
