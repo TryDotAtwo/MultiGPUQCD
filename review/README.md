@@ -164,6 +164,11 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Charm mass and Naik conventions](naik-mass.md) Resolve two historical ensemble coefficients and construct commuting operators for which the first Krylov space misses the second inverse.
 * [Global energies and local draws](rank-acceptance.md) A pure-gauge HMC example across revisions and a two-slab Wilson proof of stationarity loss under partial acceptance.
 * [A one-layer rectangle and a two-layer failure](rectangle-support.md) Exact minimum raw halo for translated rectangle sums, a wrong-plane example, global averaging and boundary staples.
+* [Information across a planar gauge-action cut](gauge-cut.md) Axial transport, nondegenerate mixed derivatives and exact continuous counts with interactive communication for values and forces.
+* [Gauge communication at fixed error](gauge-bits.md) Sharp leading bit costs at fixed geometry for worst inputs, including protocols allowed to fail with bounded probability.
+* [Linearized gauge forces with one layer of data](gauge-response.md) A local polynomial attains the minimax two-layer response error on a class of curved backgrounds. Includes the Chroma anisotropy switch.
+* [What is saved by deferring shifted updates?](shift-replay.md) Single and double passes, Qlattice history and an exact vector traffic comparison with changes of active RHS.
+* [Rank of a delayed multi-shift CG update](shift-history.md) Exact linear storage for continued searches and separate solutions. Accounts for current seed fields and old shifted states.
 
 ## How to interpret the evidence
 
