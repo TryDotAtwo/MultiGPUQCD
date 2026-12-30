@@ -1,0 +1,34 @@
+# Which distribution does a diffusion correction target?
+
+[Review](README.md) · [Annealed gauge sampling](annealing-controls.md) · [Stochastic transport](transport-population.md) · [Noisy exponentials](noise-exponential.md)
+
+The [conference review by Aarts et al.](https://arxiv.org/pdf/2611.23399#page=2) connects stochastic quantization, finite denoising paths and learned energy functions. Their correction mechanisms cannot be ranked by a common acceptance or ESS column. They have different targets, serial work and failure modes.
+
+## Gauge tests
+
+* [Zhu et al., Table 5 and Appendix E](https://arxiv.org/pdf/2502.05504#page=22) compare 2D compact U(1) at $L=16$. With $\beta=11$, the annealed, Metropolis-adjusted diffusion model gives a plaquette $0.953(4)$ against $0.953$, but charge susceptibility $0.0058(3)$ against $0.0024$. The single HMC chain gives zero for the latter. Parallel hot-start HMC gives $0.0148(6)$ and cold-start HMC gives zero. The diffusion result averages the last eight training checkpoints evaluated on 128 fields each. These are related models. The [discussion](https://arxiv.org/pdf/2502.05504#page=17) acknowledges residual sector bias. Exploring sectors earlier in a path does not ensure their correct terminal probabilities.
+* [Vega et al., Figs. 10–12 and Table 4](https://arxiv.org/pdf/2510.26081#page=26) use invariant plaquette phases as input to the link score. In 2D U(1) at $\beta=5$, their reweighted ESS fraction falls from 41% at $8^2$ to 14% at $16^2$. At the larger size their charge susceptibility is $0.0059(3)$ versus HMC $0.0057(1)$. Table 4 uses 8,192 fields per ensemble. The integrated times in Fig. 11 refer to a different protocol, with a thinned HMC history and resampled diffusion proposals. The two studies probe different couplings and correction schemes. Agreement at $\beta=5$ leaves the higher-coupling discrepancy unresolved.
+* [Kanwar and Vega, Table 1](https://arxiv.org/pdf/2512.19877#page=7) obtain ESS fractions of 93.7–99.2% for the SU(3) entries in a spectral diffusion test on **one matrix**. The group score and heat kernel are useful building blocks. Even for $m$ independent identical factors with normalized ratios, the product ESS fraction would be $e^m$ for one-factor fraction $e$, by factorization of second moments. Coupled links require a separate analysis.
+
+### A sign check before using the U(1) training target
+
+With [Eqs. (5.1)–(5.2)](https://arxiv.org/pdf/2510.26081#page=25), $S=-\beta\sum_{x,\mu<\nu}\cos\phi_{\mu\nu}(x)$ and $\phi_{\mu\nu}(x)=\theta_\mu(x)+\theta_\nu(x+\hat\mu)-\theta_\mu(x+\hat\nu)-\theta_\nu(x)$. The score is
+
+$$
+ -\partial_{\theta_\mu(x)} S=-\beta\sum_{\nu\ne\mu}
+ [\sin\phi_{\mu\nu}(x)-\sin\phi_{\mu\nu}(x-\hat\nu)].
+$$
+
+This follows by differentiating the two incident plaquettes per plane and using antisymmetry. [Eq. (A.17)](https://arxiv.org/html/2510.26081v2#A2.E17) gives this result when its two half sums are combined. In (A.18) the indices of the sine have been exchanged while the sign stays negative. Eq. (5.3) has a plus with the original order. Both give the opposite of $-\nabla S$. For a single nonzero link angle $t$ in 2D with distinct neighboring plaquettes, the variable action is $-2\beta\cos t$ and the score is $-2\beta\sin t$. This is a discrepancy between displayed expressions. The [tutorial repository](https://gitlab.com/ovega14/diffusion_for_lqft) was not readable in this review, and the paper describes simplified examples only. No sign error in the measurements is inferred.
+
+## What the scalar examples establish
+
+In [Vega et al., Sec. 4.2](https://arxiv.org/pdf/2510.26081#page=21), the scalar model uses a single GH200 with a batch of 1,000. The quoted U-Net cost per evaluation is 0.009–0.013 seconds for $L=8,16$ and the stochastic trace costs about 0.302 seconds. The paper's illustrative **200-step** accounting gives about 62 seconds against about 66 for 1,000 stored samples along one HMC chain separated by 20 trajectories. The [inference prescription](https://arxiv.org/pdf/2510.26081#page=18) also describes **500 RK4 steps**, with ten Rademacher trace vectors. Step count, number of network evaluations and a timed batch are separate units. Moreover multiple HMC chains can also run in parallel. The 62/66 comparison does not give an equal-error gauge-theory speedup.
+
+[Equations (2.23)–(2.25)](https://arxiv.org/pdf/2510.26081#page=11) estimate a divergence in a continuous log density. An unbiased trace is insufficient to certify the weight. Even with an ideal integrator, suppose the estimated log proposal is $\log q(x)+\epsilon_x$ and $E(\epsilon_x\mid x)=0$. Weighting by the reciprocal estimate gives a limiting density proportional to $p(x)E[e^{-\epsilon_x}\mid x]$. If the conditional noise is a symmetric sign times $a(x)$ this factor is $\cosh a(x)$. It cancels only if constant on the relevant support. The example identifies a possible source of error. It does not estimate the bias in Table 4. At finite step size the Jacobian of the **discrete map** is a further question.
+
+[Tan et al.](https://arxiv.org/pdf/2607.08505#page=1) compare scalar $\phi^4$ generation with Fourier-accelerated HMC plus Wolff updates. Training across sizes transfers several observables to larger lattices. The broken-phase zero mode and the 3D action density remain sensitive tests. Their reference-based mean-square-error comparison depends on both the observable and sample count. For iid estimates with variance $v/n$ and bias $b$, matching an iid reference variance $v_0/m$ gives $m/n=v_0/(v+nb^2)$. A fixed nonzero bias can look small at low statistics and dominate later. This quantity differs from either the population weight fraction or a Markov integrated autocorrelation time.
+
+[Sexty, Eqs. (24)–(26) and Sec. 7](https://arxiv.org/pdf/2609.29902#page=6) supplies a useful counterexample to choosing the larger stable step by default. The first-order scalar diffusion SMC update admits a discrete path ratio. The improved update needs a Jacobian determinant. Replacing it with a truncated log and stochastic trace reintroduces the need for step extrapolation. In the [size comparison](https://arxiv.org/pdf/2609.29902#page=11), resampling below a weight fraction of 0.5 occurs 2–3, 10–11 and 16–18 times on $8^2,16^2,32^2$. These are seed- and model-dependent counts. The $16^2$ histogram uses 140 independent runs of 8,192 particles. Pooling all particles as independent would miss shared ancestry.
+
+The [complex-action example](https://arxiv.org/pdf/2611.23399#page=4) takes a different route. A learned energy approximates the positive joint distribution of real and imaginary parts visited by complex Langevin in a quartic toy model. A Metropolis step targeting that energy can sample the fitted distribution. It cannot repair a wrong underlying complex Langevin limit. The validity of that reference and the accuracy of the fit are separate prerequisites.
