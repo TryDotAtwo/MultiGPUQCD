@@ -177,6 +177,12 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Computational anatomy of BMW HVP](bmw-hvp.md) Distinguish algorithm, ensemble, device and hybrid long-distance data in the QCD+QED error budget.
 * [Distributed staggered meson fields](hvp-meson-fields.md) LL, HL and HH evidence, cancellation of a phase difference, exact parity compression and the support of sampled links.
 * [Two sampled current insertions](hvp-grid-alias.md) Joint sampling criterion and a free staggered example in which identical uniform origins admit nonzero momentum, with either sign of the error.
+* [Which long-distance calculation pays?](hvp-tail-record.md) LMA, exclusive states, fits and bounding on shared ensembles, with a case where partial spectroscopy widens the error.
+* [An integrated bound without a pointwise bound](hvp-integral.md) Distinguish a forward HVP target from a folded anchor and derive the sharp role of the tail length.
+* [Shape of the muon time kernel](hvp-kernel.md) Derive a log-concavity inequality, its window conditions and a property of time-weight polynomials.
+* [Which operator directions retain the best bound?](two-time-matrix.md) Exact two-time matrix result for one weighted forward observable. A counterexample to direct cubing and a sharp construction using a resolvent.
+* [What does a zero-width spectral interval identify?](spectral-span.md) Read a recent 16-level example after kernel transformation, distinguish the weighted Lorentzian from the polynomial and quantify the worst ambiguity.
+* [Which uncertainty survives positivity?](spectral-noise.md) Published calibration tests, a coverage failure and a sharp robust two-time bound using simultaneous uncertainty in the measured matrices.
 
 ## How to interpret the evidence
 
