@@ -199,6 +199,14 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [The distributed price of paired probes](probe-exchange.md) Count extra coefficient transfers, exploit local axes and derive a finite cycle decoder.
 * [Seventeen complete two-hop probes](hermitian-ball.md) Certify a 33-offset collision pattern and its exact condition number on every torus.
 * [A massive regulator product and a singular projection](pv-gap.md) Prove a uniform five-dimensional singular value bound and exhibit an exact coarse null vector at the same parameters.
+* [Eigenvalues versus the quadratic form](pv-form.md) Audit the Pauli–Villars proof, give a free Shamir counterexample to uniform accretivity and an exact test for it.
+* [What spectral location can be proved?](pv-resolvent.md) Reduce the problem to a boundary resolvent, exclude the nonpositive real axis for Shamir and prove the half-plane bound for normal kernels.
+* [Which rows enter a reported rate?](grid-padded.md) Recover a factor of six between padded products and retained rows, then follow the implementation that avoids it.
+* [When a wrap cannot identify a ghost](grid-short-axis.md) Trace a row-count mismatch on a split extent of two and its distinct effect on adjoint construction.
+* [From ILDG and QIO to a different reader grid](io-layout.md) Compare Lemon and parallel HDF5 at application scale and count chunk intersections and file runs exactly.
+* [Two ways to change a plaquette in HDF5](qdp-hdf5.md) Derive the selected slab and pointer stride in QDP++ and contrast a separate coordinate-order discrepancy.
+* [Which sources survive a subspace cache hit?](grid-replay.md) Follow Grid's random fields across reloads and separate an operator cache from HMC restart state.
+* [Four-node tasks at machine scale](campaign-groups.md) Compare METAQ and mpi_jm timelines, Sierra and Summit throughput, productive occupancy and grouping over the remaining workload.
 
 ## How to interpret the evidence
 
