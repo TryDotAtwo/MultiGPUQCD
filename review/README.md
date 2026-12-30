@@ -212,6 +212,8 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Scheduler completion and scientific inclusion](task-states.md) METAQ and mpi_jm state transitions, a block placement example approaching a factor of two and a selection bias condition.
 * [17 stored blocks and 33 source offsets](coarse-square.md) An explicit Shamir witness and an exact covariant Laplacian correction when the first-order projection is squared.
 * [Assembling a mixed product from split one-hop tiles](direct-gram.md) Local assembly, mass reuse and a two-stage face exchange with explicit counts for the 33-point domain-wall setup.
+* [From LUMI-G tuning histories to the next tmLQCD call](tm-tuning.md) The retained set, printed optimum, solver output and communicator-wide timing have different roles.
+* [What is another measurement worth?](decision-value.md) Online knowledge gradient, QCD decision examples and sharp upper bounds for two plans and finite scenarios without a fitted prior.
 
 ## How to interpret the evidence
 
