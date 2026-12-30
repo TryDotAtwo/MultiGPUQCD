@@ -169,6 +169,10 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Linearized gauge forces with one layer of data](gauge-response.md) A local polynomial attains the minimax two-layer response error on a class of curved backgrounds. Includes the Chroma anisotropy switch.
 * [What is saved by deferring shifted updates?](shift-replay.md) Single and double passes, Qlattice history and an exact vector traffic comparison with changes of active RHS.
 * [Rank of a delayed multi-shift CG update](shift-history.md) Exact linear storage for continued searches and separate solutions. Accounts for current seed fields and old shifted states.
+* [What does omitting the Metropolis step buy?](rhmd.md) Matched HISQ observables, equation-of-state exceptions, SMD evidence and the endpoint work retained by MILC.
+* [The plaquette can miss integration errors](rhmd-orientation.md) For 3G1F timings on the transverse free field, the mean can be exact while temporal and spatial shifts have opposite signs.
+* [Which HISQ filter runs?](hisq-filter-path.md) Force constants at the kernel, unpopulated host diagnostic sums and a host buffer with no returned increment under QUDA momentum residency.
+* [Is a filtered force a gradient?](hisq-filter-geometry.md) From nHYP and HISQ evidence to an explicit SU(3) Fat7 example with circulation across a cutoff and in its interior.
 
 ## How to interpret the evidence
 
