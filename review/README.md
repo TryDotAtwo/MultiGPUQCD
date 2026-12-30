@@ -236,6 +236,11 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Center sectors and conditional averaging](center-orbits.md) Use every determinant table row, compare independently sampled configurations and construct an explicit reversal under autocorrelation.
 * [Centering the reduced determinant](fugacity-phase.md) Why the printed phase can be invisible on the production mesh and reappear off grid or in derivatives.
 * [Dense eigenvalue work at finite density](magma-reduction.md) Two masses per configuration, host QR, local GPU matrix distribution and the cost of enlarging the lattice.
+* [The distributed complex QR alternative](distributed-schur.md) ScaLAPACK process grids, non-monotone GPU results for real Schur and the missing eigenvalue assignment after realification.
+* [Multiple imaginary-potential ensembles](orbit-bridges.md) Combine center orbits using multistate weights and distinguish overlap of sampled states from accuracy of a signed target.
+* [Projecting baryon number and strangeness together](two-charge.md) Two one-dimensional transforms and the exact three products per charge pair on the stated uniform grid.
+* [Replica normalization and the susceptibility](replica-derivatives.md) Charge step sizes, the printed derivatives, and reuse of pressure sums at fixed integer charge.
+* [Replica limit versus angle count](replica-alias.md) A fixed-mesh failure, a tilted-law error bound and a fractional-power counterexample.
 
 ## How to interpret the evidence
 
