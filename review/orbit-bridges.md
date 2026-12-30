@@ -2,7 +2,9 @@
 
 [Review](README.md) · [Conditioning on the orbit](center-orbits.md) · [Reweighting costs](reweight-counts.md) · [Choosing a measurement](decision-value.md)
 
-[The 4HEX canonical study, conclusions](https://arxiv.org/html/2604.14117) identifies combining imaginary-potential ensembles as an extension. Its actual ensembles are at zero chemical potential. The method below specializes existing multiple-ensemble identities to a center-invariant sampling variable. It is a candidate for testing with retained data, without a claim that it was used in that calculation.
+For the canonical study, the proposed extensions here refer to [arXiv v1](https://arxiv.org/abs/2604.14117v1). See the [version comparison](replica-derivatives.md) before using the journal notation.
+
+[The 4HEX canonical study, conclusions](https://arxiv.org/html/2604.14117v1) identifies combining imaginary-potential ensembles as an extension. Its actual ensembles are at zero chemical potential. The method below specializes existing multiple-ensemble identities to a center-invariant sampling variable. It is a candidate for testing with retained data, without a claim that it was used in that calculation.
 
 ## Relevant evidence, including what was sampled
 
