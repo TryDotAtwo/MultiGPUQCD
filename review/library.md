@@ -38,6 +38,7 @@ A backend should expose what it actually consumes, produces and retains, includi
 
 * **A family of matrices.** [Discover the symmetry](symmetry-discovery.md) from the coefficient matrices, including boundary terms. Then [count solves](symmetry-solves.md) from the whole request, not the operator dimension alone. For stochastic traces an allowed [change of frame](source-frames.md) can change variance even at fixed inversion count. The [kaon campaign](kaon-campaign.md) illustrates how the same symmetry changes both the evolution algorithm and the measurement schedule.
 * **A differentiable action.** [Compare the path, solver and compiler levels](action-compiler.md). Transposing a communication map may permit aggregation on the sender. A locally fused forward computation can also add a stage to the reverse pass. Choose a schedule using both.
+* **A distributed field with several consumers.** [Count required arrivals](layout-owners.md) from actual layouts and existing replicas. [Generate coordinated alternatives](plan-generation.md) when eliminating a shared field or changing its ownership. Compare both [the state and the information left for future work](continuation-value.md) before pruning a slower prefix.
 
 ## How a choice should be made
 
