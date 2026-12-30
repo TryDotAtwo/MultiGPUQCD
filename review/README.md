@@ -241,6 +241,10 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Projecting baryon number and strangeness together](two-charge.md) Two one-dimensional transforms and the exact three products per charge pair on the stated uniform grid.
 * [Replica normalization and the susceptibility](replica-derivatives.md) Charge step sizes, the printed derivatives, and reuse of pressure sums at fixed integer charge.
 * [Replica limit versus angle count](replica-alias.md) A fixed-mesh failure, a tilted-law error bound and a fractional-power counterexample.
+* [Imaginary chemical potential through HISQ](imaginary-hisq.md) A common link angle, the Naik determinant in halo storage, both molecular dynamics paths and a partial force test.
+* [Wilson determinants and the canonical cutoff](wilson-fugacity.md) Compare reduced spectra and repeated LU, missed contour modes, precision-dependent zeros and a counterexample to last-term stopping.
+* [Identifiability from exact imaginary-axis data](finite-angle-information.md) A construction preserving charge symmetry, positivity and extensive support with the same derivatives but different real-axis limits.
+* [Lee–Yang inferences and negative controls](density-poles.md) Different observables inside a Padé fit, high-statistics campaigns, pole residues and the noisy hadron-gas comparison.
 
 ## How to interpret the evidence
 
