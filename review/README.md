@@ -158,6 +158,12 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [When the batch changes the residual](qlat-shifts.md) Separate per-RHS stopping, epsilon retirement, exposed split support and counts of active versus reported staggered applications.
 * [How far can a CG residual move between checks?](cg-excursions.md) A sharp interval bound, its shifted extension and realization on free staggered lattices, including late crossings.
 * [Which Wilson updates actually execute?](quda-shift-worker.md) Follow each deferred shift through the QUDA Dslash worker, a two-step free-field example, the process counter and optional repair.
+* [Which source enters the action?](quda-bilinear.md) Two QUDA bilinear normalization counterexamples that survive exact inversion and their scope for trajectory drivers.
+* [Which rational function decides acceptance?](rhmc-endpoints.md) Refresh and endpoint consistency, a two-state stationary-law calculation and the difference between 37 and 47 pole outputs.
+* [Which field does a fused HISQ force differentiate?](hisq-fusion.md) Two hidden ordering conditions traced through PyQUDA, MILC and QUDA, with a flat-link residual witness.
+* [Charm mass and Naik conventions](naik-mass.md) Resolve two historical ensemble coefficients and construct commuting operators for which the first Krylov space misses the second inverse.
+* [Global energies and local draws](rank-acceptance.md) A pure-gauge HMC example across revisions and a two-slab Wilson proof of stationarity loss under partial acceptance.
+* [A one-layer rectangle and a two-layer failure](rectangle-support.md) Exact minimum raw halo for translated rectangle sums, a wrong-plane example, global averaging and boundary staples.
 
 ## How to interpret the evidence
 
