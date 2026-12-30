@@ -2,7 +2,9 @@
 
 [Review](README.md) · [Center sectors](center-orbits.md) · [Taylor paths](taylor-paths.md)
 
-[The 4HEX canonical calculation, Eqs. (31)–(34)](https://arxiv.org/html/2604.14117) uses the eigenvalues of a reduced staggered matrix to obtain real positive weights at imaginary chemical potentials. There is a transcription issue when using the printed formula as an implementation specification. It is present in the [PDF](https://arxiv.org/pdf/2604.14117) as well as the HTML. The following check separates the formula, the mesh, and what one can infer about the numerical results.
+For the canonical study, the printed determinant in Eq. (31) here refers to [arXiv v1](https://arxiv.org/abs/2604.14117v1). See the [version comparison](replica-derivatives.md) before using the journal notation.
+
+[The 4HEX canonical calculation, Eqs. (31)–(34)](https://arxiv.org/html/2604.14117v1) uses the eigenvalues of a reduced staggered matrix to obtain real positive weights at imaginary chemical potentials. There is a transcription issue when using the printed formula as an implementation specification. It is present in the [PDF](https://arxiv.org/pdf/2604.14117v1) as well as the HTML. The following check separates the formula, the mesh, and what one can infer about the numerical results.
 
 ## Center the Laurent polynomial before rooting
 
