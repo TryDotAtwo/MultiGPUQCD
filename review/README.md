@@ -27,6 +27,7 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 19. [Density derivatives](#density-derivatives)
 20. [Canonical and imaginary chemical potentials](#canonical-and-imaginary-chemical-potentials)
 21. [Real density and criticality](#real-density-and-criticality)
+22. [Thermal rates and real time](#thermal-rates-and-real-time)
 
 ### Starting points
 
@@ -342,6 +343,25 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [Direct sign and phase ensembles](sign-ensembles.md) Mean-sign precision, the real projection, and the different dense kernels used for acceptance and measurement.
 * [Sign nodes and observable variance](sign-observables.md) A conditional divergence of a density estimate and an interpolation with a convex independent-draw objective.
 * [Direct tests of continuation](real-density-tests.md) Same-box comparisons, noisy versus exact derivatives and a low-temperature rooting artifact.
+
+### Thermal rates and real time
+
+* [Sphaleron estimates in pure gauge and full QCD](sphaleron-rate.md) Compare cooling, flow, spectral models, Euclidean crossings and the availability of matched statistical inputs.
+* [Axial feedback and time windows](axial-window.md) A finite-window Ward inequality and a joint flavor constraint distinguish short-time intensity from long-time diffusion.
+* [Classical time and scale matching](classical-rate.md) Langevin refresh, conductivity, high-occupancy evolution and the variance of a global jump count.
+* [Real-time simulations of the Glasma](glasma-dynamics.md) Which transitions strict boost invariance removes, curraun on GPUs, longitudinal MPI and nonmonotone increments.
+* [TempLat and CosmoLattice](templat-scaling.md) Separate SU(2), scalar and matter benchmarks. Equal off-node payload can coexist with unequal rank traffic.
+* [Euclidean topological charge in SIMULATeQCD](charge-blocks.md) Trace slice and block reductions, exact normalization, time ownership and an ambiguity in the sparse output.
+* [Spatial correlations and noisy tails](block-estimation.md) FFT and block precedents, fitted tails and the variance price of exact correction.
+* [A thermal target at the midpoint](thermal-kernel.md) An exact reference at width twice the temperature and sharp single-neighbor inequalities.
+* [Bounds using all consecutive lags](thermal-quadrature.md) Gaussian and Radau quadrature, the last moment at high frequency and simultaneous bounds with errors.
+* [What zero width requires](thermal-resolution.md) Pointwise ambiguity with a fixed ultraviolet tail and a conditional minimax result under bounded curvature.
+* [Real momentum and orientation](topological-momentum.md) Two inversion orders, sufficient planes, block aliasing and sensitivity to cooling order.
+* [Thermal photon measurements](photon-moments.md) From stochastic wall sources to continuum and tail errors, including what two moments resolve about an energy interval.
+* [Light-cone moments at imaginary momentum](axion-moments.md) The MILC study, screening gaps and a projection before spatial FFTs.
+* [A factor in the radial conversion](axion-normalization.md) Compare commutator, retarded and produced number conventions in the axion preprint.
+* [Upper bound on integrated production](axion-bound.md) A sharp envelope for two subtracted moments and the limits of the central-value example.
+* [What an extra frequency could settle](axion-third.md) A lower endpoint from nonstatic modes, its measurable gap and an alternative using ultraviolet information.
 
 ## How to interpret the evidence
 
