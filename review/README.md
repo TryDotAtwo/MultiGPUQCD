@@ -154,6 +154,10 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Multi-node NVLink from handle to usable halo](mnnvl.md) Measured scope on NVL72, implementation history, conditional exchanges and the memory cost of retaining GDR.
 * [A sign and a basis in disconnected vector loops](one-end-sign.md) Resolve two insertion orders in kaon and HVP equations. A finite SU(3) field separates them from an unrotated contraction.
 * [Sharing stochastic sources across masses](one-end-covariance.md) Conditional covariance, a sharp two-interval bound, a lattice counterexample to further improvement and unbiased products.
+* [What a selected HVP field sums](qlat-hvp.md) Follow Qlattice from field selection to host reduction and identify a case where forced sites preserve the total but bias the time bins.
+* [When the batch changes the residual](qlat-shifts.md) Separate per-RHS stopping, epsilon retirement, exposed split support and counts of active versus reported staggered applications.
+* [How far can a CG residual move between checks?](cg-excursions.md) A sharp interval bound, its shifted extension and realization on free staggered lattices, including late crossings.
+* [Which Wilson updates actually execute?](quda-shift-worker.md) Follow each deferred shift through the QUDA Dslash worker, a two-step free-field example, the process counter and optional repair.
 
 ## How to interpret the evidence
 
