@@ -225,6 +225,14 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [When to add a sea-quark source](sea-noise.md) What scaled variance can identify, the distinct-pair curve and a cost criterion for measurements on further configurations.
 * [Subtracting means at sampled photon vertices](photon-centering.md) Exact correction with and without replacement, coincident sites and the cost of estimating a mean.
 * [Sparse-propagator request ordering in GPT](gpt-cache.md) Source permutation, effective capacity, entry traffic and a family where a correct reorder incurs unbounded extra line loads.
+* [Chemical-potential derivatives on two code paths](taylor-paths.md) Follow the source, inversion, field normalization, branch count and MPI sums through MILC and SIMULATeQCD.
+* [How many inversions does a Taylor series need?](taylor-series.md) Separate the lattice prescription, output combinations and estimator. Construct a mixed-order example using the published HotQCD source counts.
+* [Prescribed MILC samples in fifteen solves](taylor-words.md) A constructive rank calculation preserves all sixth-order log samples and inverse-derivative fields in an exact linear model.
+* [Ten solves using both sides of a trace](taylor-cuts.md) Cover 31 cyclic classes with forward and adjoint branches. Compare the sharp pure-word bounds to a historical conference count.
+* [From a trace identifier to a charge susceptibility](dense-columns.md) Historical AnalysisToolbox and SIMULATeQCD conventions, mass-dependent stream positions and shared-source exclusion.
+* [The multiplicity in mixed stochastic products](mixed-noise.md) Resolve differing normalizations in the published recurrence and ordered sums using a generating polynomial and an earlier thesis.
+* [Unequal stochastic source sets](noise-masks.md) Merge coefficients through a target order with arbitrary source overlap or a small state for two nested sets.
+* [Which exponential is unbiased?](noise-exponential.md) Contrast finite-order corrections, an impossibility under a fixed sample cap, randomized products and noisy Monte Carlo experience.
 
 ## How to interpret the evidence
 
