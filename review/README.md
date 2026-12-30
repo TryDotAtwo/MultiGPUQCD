@@ -210,6 +210,8 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [NERSC-10 timers and correctness](n10-score.md) A save outside the timer reverses the sign of I/O in the score. The patched 3G1F loop, trajectory extrapolation and an AWK false pass.
 * [Which ILDG update was read?](ildg-messages.md) Two correctly selected byte ranges can give 1 and 8/9 for the mean plaquette. Open boundaries, site storage and global count limits in two readers.
 * [Scheduler completion and scientific inclusion](task-states.md) METAQ and mpi_jm state transitions, a block placement example approaching a factor of two and a selection bias condition.
+* [17 stored blocks and 33 source offsets](coarse-square.md) An explicit Shamir witness and an exact covariant Laplacian correction when the first-order projection is squared.
+* [Assembling a mixed product from split one-hop tiles](direct-gram.md) Local assembly, mass reuse and a two-stage face exchange with explicit counts for the 33-point domain-wall setup.
 
 ## How to interpret the evidence
 
