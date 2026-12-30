@@ -173,6 +173,10 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [The plaquette can miss integration errors](rhmd-orientation.md) For 3G1F timings on the transverse free field, the mean can be exact while temporal and spatial shifts have opposite signs.
 * [Which HISQ filter runs?](hisq-filter-path.md) Force constants at the kernel, unpopulated host diagnostic sums and a host buffer with no returned increment under QUDA momentum residency.
 * [Is a filtered force a gradient?](hisq-filter-geometry.md) From nHYP and HISQ evidence to an explicit SU(3) Fat7 example with circulation across a cutoff and in its interior.
+* [Does refreshing the fermions restore stationarity?](filter-stationarity.md) Short-trajectory limit of a force switch under a refreshed pseudofermion measure and the scope of a distributional obstruction.
+* [Computational anatomy of BMW HVP](bmw-hvp.md) Distinguish algorithm, ensemble, device and hybrid long-distance data in the QCD+QED error budget.
+* [Distributed staggered meson fields](hvp-meson-fields.md) LL, HL and HH evidence, cancellation of a phase difference, exact parity compression and the support of sampled links.
+* [Two sampled current insertions](hvp-grid-alias.md) Joint sampling criterion and a free staggered example in which identical uniform origins admit nonzero momentum, with either sign of the error.
 
 ## How to interpret the evidence
 
