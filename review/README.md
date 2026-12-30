@@ -4,7 +4,7 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 
 ## Reading routes
 
-For numerical comparisons, start with [scaling units](scaling-units.md) and [physics](physics.md). For an implementation, start with [the path from an operator to a distributed launch](execution-paths.md) and [the cost of choosing a plan](decision-value.md). For a simulation campaign, connect [trajectory correctness](trajectory-code.md), [statistical error](statistics-and-master-fields.md) and [scheduling](campaign-groups.md). The [evidence conventions](#how-to-interpret-the-evidence) apply across sections.
+For the project direction, see [what MultiGPUQCD should derive from a calculation](library.md). For numerical comparisons, start with [scaling units](scaling-units.md) and [physics](physics.md). For an implementation, start with [the path from an operator to a distributed launch](execution-paths.md) and [the cost of choosing a plan](decision-value.md). For a simulation campaign, connect [trajectory correctness](trajectory-code.md), [statistical error](statistics-and-master-fields.md) and [scheduling](campaign-groups.md). The [evidence conventions](#how-to-interpret-the-evidence) apply across sections.
 
 1. [Starting points](#starting-points)
 2. [Measured campaigns and scaling limits](#measured-campaigns-and-scaling-limits)
@@ -17,32 +17,34 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 9. [Twists and coarse operators](#twists-and-coarse-operators)
 10. [Stencil alternatives and analytic bounds](#stencil-alternatives-and-analytic-bounds)
 11. [Evolution and forces](#evolution-and-forces)
-12. [Determinant corrections and spectral tests](#determinant-corrections-and-spectral-tests)
-13. [Sampling rare sectors and topology](#sampling-rare-sectors-and-topology)
-14. [Flow and differentiated observables](#flow-and-differentiated-observables)
-15. [Measurements and stochastic estimation](#measurements-and-stochastic-estimation)
-16. [Contractions and spectroscopy](#contractions-and-spectroscopy)
-17. [Vacuum polarization and spectral reconstruction](#vacuum-polarization-and-spectral-reconstruction)
-18. [Gauge fixing and electromagnetism](#gauge-fixing-and-electromagnetism)
-19. [Storage and campaign scheduling](#storage-and-campaign-scheduling)
-20. [Reliability and energy](#reliability-and-energy)
-21. [Density derivatives](#density-derivatives)
-22. [Canonical and imaginary chemical potentials](#canonical-and-imaginary-chemical-potentials)
-23. [Real density and criticality](#real-density-and-criticality)
-24. [Complex Langevin and finite volume pairing](#complex-langevin-and-finite-volume-pairing)
-25. [Thermal rates and real time](#thermal-rates-and-real-time)
-26. [Learned estimators and local controls](#learned-estimators-and-local-controls)
-27. [Transformed dynamics and defect flows](#transformed-dynamics-and-defect-flows)
-28. [Learned actions and sector proposals](#learned-actions-and-sector-proposals)
-29. [Learned solvers and inverse approximations](#learned-solvers-and-inverse-approximations)
-30. [Plaquette variables and local refinement](#plaquette-variables-and-local-refinement)
-31. [Diffusion and population sampling](#diffusion-and-population-sampling)
-32. [Fourier dynamics and momentum refresh](#fourier-dynamics-and-momentum-refresh)
-33. [Gauge metrics and coordinates](#gauge-metrics-and-coordinates)
-34. [Extended trajectories and measurements](#extended-trajectories-and-measurements)
+12. [Clover formulations and external fields](#clover-formulations-and-external-fields)
+13. [Determinant corrections and spectral tests](#determinant-corrections-and-spectral-tests)
+14. [Sampling rare sectors and topology](#sampling-rare-sectors-and-topology)
+15. [Flow and differentiated observables](#flow-and-differentiated-observables)
+16. [Measurements and stochastic estimation](#measurements-and-stochastic-estimation)
+17. [Contractions and spectroscopy](#contractions-and-spectroscopy)
+18. [Vacuum polarization and spectral reconstruction](#vacuum-polarization-and-spectral-reconstruction)
+19. [Gauge fixing and electromagnetism](#gauge-fixing-and-electromagnetism)
+20. [Storage and campaign scheduling](#storage-and-campaign-scheduling)
+21. [Reliability and energy](#reliability-and-energy)
+22. [Density derivatives](#density-derivatives)
+23. [Canonical and imaginary chemical potentials](#canonical-and-imaginary-chemical-potentials)
+24. [Real density and criticality](#real-density-and-criticality)
+25. [Complex Langevin and finite volume pairing](#complex-langevin-and-finite-volume-pairing)
+26. [Thermal rates and real time](#thermal-rates-and-real-time)
+27. [Learned estimators and local controls](#learned-estimators-and-local-controls)
+28. [Transformed dynamics and defect flows](#transformed-dynamics-and-defect-flows)
+29. [Learned actions and sector proposals](#learned-actions-and-sector-proposals)
+30. [Learned solvers and inverse approximations](#learned-solvers-and-inverse-approximations)
+31. [Plaquette variables and local refinement](#plaquette-variables-and-local-refinement)
+32. [Diffusion and population sampling](#diffusion-and-population-sampling)
+33. [Fourier dynamics and momentum refresh](#fourier-dynamics-and-momentum-refresh)
+34. [Gauge metrics and coordinates](#gauge-metrics-and-coordinates)
+35. [Extended trajectories and measurements](#extended-trajectories-and-measurements)
 
 ### Starting points
 
+* [What MultiGPUQCD should derive from a calculation](library.md) A proposed design connecting physical inputs, provable transformations and automatic choices over the work left on a machine.
 * [What does “scales” mean?](scaling-units.md) Worked strong, weak and campaign comparisons, including a change of ranking and the effect of the reference allocation.
 * [From a lattice operator to a distributed launch](execution-paths.md) Call sites, control flow, eligibility, tuning and measurement boundaries in QUDA, Grid and SIMULATeQCD.
 * [Which physical problem is being solved?](physics.md) Actions, symmetries, boundary conditions, thermal and precision observables, and the meaning of an accuracy claim.
@@ -229,6 +231,15 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [Is a filtered force a gradient?](hisq-filter-geometry.md) From nHYP and HISQ evidence to an explicit SU(3) Fat7 example with circulation across a cutoff and in its interior.
 * [Does refreshing the fermions restore stationarity?](filter-stationarity.md) Short-trajectory limit of a force switch under a refreshed pseudofermion measure and the scope of a distributional obstruction.
 
+### Clover formulations and external fields
+
+* [Exponential clover on large volumes](stabilized-wilson.md) Separate spectral and stability arguments, trajectory cost and autocorrelations in ensemble comparisons.
+* [From the Fréchet derivative to a force](clover-differential.md) How a local adjoint permits reuse across force bilinears, with evidence from openQCD and HiRep.
+* [A bound for exponential truncation](grid-clover-radius.md) A periodic SU(3) example distinguishes the radius in a Taylor selector from a uniform bound.
+* [Which clover force is available in Grid?](grid-clover-force.md) Separate construction, missing derivative paths and the effect of direction indexing in an anisotropic force.
+* [Two gauge fields in a single solve](slinc-bridge.md) What Chroma sends to QUDA for SLiNC, how the full residual follows and which time is reported.
+* [Keeping a response through a change of solver](field-response.md) Derive the perturbation of both Schur operator and source. Trace the seed to the consuming column solve.
+
 ### Determinant corrections and spectral tests
 
 * [Which weight count?](reweight-counts.md) Trace a normalization through JLQCD references and bound concentration and block influence.
@@ -297,6 +308,7 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [Extracting pion and kaon moments](mellin.md) Boosts, positive flow time and nonlocal reanalysis, including statistics, renormalization and a different insertion in LALIBE.
 * [Which covariant derivative product?](moment-order.md) Recover a symmetric traceless table, then separate two time-shift prescriptions with a gauge-field counterexample.
 * [How many fields must travel for a high moment?](moment-transport.md) Derive the exact coefficient space and one-step face ranks while retaining all orderings of the links.
+* [Directional evaluation of high moments](moment-directions.md) Compare live fields, halo traffic and contractions with a symmetric recurrence, including the role of derivative order.
 
 ### Vacuum polarization and spectral reconstruction
 
@@ -324,6 +336,9 @@ For numerical comparisons, start with [scaling units](scaling-units.md) and [phy
 * [A specified Fourier sample versus a specified photon law](photon-draw.md) Exact communication dimensions for two slabs, a periodic recurrence and the joint Feynman–Coulomb draw.
 * [When to add a sea-quark source](sea-noise.md) What scaled variance can identify, the distinct-pair curve and a cost criterion for measurements on further configurations.
 * [Subtracting means at sampled photon vertices](photon-centering.md) Exact correction with and without replacement, coincident sites and the cost of estimating a mean.
+* [A shifted boundary changes the peer graph](cstar-placement.md) Exact placement cost on a split network for spatial charge-conjugating boundaries.
+* [Which charge is on the device?](openqxd-charge.md) Returning to a solver handle after a different charged field can bypass a necessary update.
+* [Which HMC factor reaches QUDA?](openqxd-hmc.md) Trace the mass used in a public openQxD action and force, including the workspace and status paths.
 
 ### Storage and campaign scheduling
 
