@@ -192,6 +192,13 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 * [Probing a four-hop coarse operator](hdcg-phases.md) The measured object, published momenta and Grid implementation. A uniform bound for the full box and an obstruction for arbitrary phase patterns.
 * [A better conditioned two-hop extraction at fixed work count](pv-phases.md) Split 33 probes by reversal symmetry and change a parity character without adding any fine matrix applications.
 * [How many probes for condition number one?](pv-orthogonal.md) An exact result for a small periodic two-hop grid even with arbitrary complex mixing of basis columns, and an explicit attaining construction.
+* [Changing a valence twist](twist-reuse.md) Compare reuse in HDCG, EigCG and a fifth-dimensional implementation, including the phase actually applied.
+* [Which windings need separate projections?](twist-projection.md) Count independent projections from the character table on the requested twists, including coincident neighbors.
+* [Temporary seam phases](seam-probes.md) Extract radius-one offsets with fixed conditioning even on incompatible periodic lengths.
+* [Recover a Hermitian box in 41 waves](hermitian-probes.md) Use reciprocal directed weights and translated adjoints to reach the complete-probe dimension bound.
+* [The distributed price of paired probes](probe-exchange.md) Count extra coefficient transfers, exploit local axes and derive a finite cycle decoder.
+* [Seventeen complete two-hop probes](hermitian-ball.md) Certify a 33-offset collision pattern and its exact condition number on every torus.
+* [A massive regulator product and a singular projection](pv-gap.md) Prove a uniform five-dimensional singular value bound and exhibit an exact coarse null vector at the same parameters.
 
 ## How to interpret the evidence
 
