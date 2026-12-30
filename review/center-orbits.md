@@ -2,7 +2,9 @@
 
 [Review](README.md) · [Autocorrelation and effective statistics](statistics-and-master-fields.md) · [Rare sectors](rare-sectors.md) · [Noise and reweighting](noise-exponential.md)
 
-A useful test case is [the physical-mass canonical study, Sec. III, Fig. 3 and Table I](https://arxiv.org/html/2604.14117). It starts with zero-density grand canonical RHMC streams on $16^3\times8$ with the 4HEX staggered action at 110–200 MeV. It solves both reduced eigenproblems for each configuration. The published sector restriction in Eqs. (46)–(47) has a precise advantage. Once the determinant tables exist there is also a way to use **every** row, with no additional eigenproblems. The comparison below is a derivation, without a new simulation or a claim of priority.
+For the canonical study, the numerical entries in Table I here refer to [arXiv v1](https://arxiv.org/abs/2604.14117v1). See the [version comparison](replica-derivatives.md) before using the journal notation.
+
+A useful test case is [the physical-mass canonical study, Sec. III, Fig. 3 and Table I](https://arxiv.org/html/2604.14117v1). It starts with zero-density grand canonical RHMC streams on $16^3\times8$ with the 4HEX staggered action at 110–200 MeV. It solves both reduced eigenproblems for each configuration. The published sector restriction in Eqs. (46)–(47) has a precise advantage. Once the determinant tables exist there is also a way to use **every** row, with no additional eigenproblems. The comparison below is a derivation, without a new simulation or a claim of priority.
 
 ## Which weight rotates?
 
@@ -40,7 +42,7 @@ $$
 
 The upper bound uses $p_*\ge1/3$ for the most probable representative. Pointwise maximization minimizes the covariance in this class of single-representative estimators. The raw unconditioned mean also has covariance at least $\Sigma_g$ by total covariance. These comparisons survive any fixed linear projection. For a differentiable function of the means they apply locally via its derivative when the usual limit exists. No ordering between the raw and the one-sector mean follows.
 
-At 110 MeV the paper retains 87.7%, at 160 MeV 99.9%. A small discarded fraction alone gives no small **relative** gain bound if large residuals concentrate on ambiguous orbits. With a known projected bound $|r|\le B$, the absolute gap is at most $3B^2 E(1-p_*)$. The 155 MeV row in [Table I](https://arxiv.org/pdf/2604.14117) prints 99.8, 0.93 and 0.94 percent. Those numbers cannot be a partition at the stated precision. Do not infer corrected counts from a guessed decimal point.
+At 110 MeV the paper retains 87.7%, at 160 MeV 99.9%. A small discarded fraction alone gives no small **relative** gain bound if large residuals concentrate on ambiguous orbits. With a known projected bound $|r|\le B$, the absolute gap is at most $3B^2 E(1-p_*)$. The 155 MeV row in [Table I](https://arxiv.org/pdf/2604.14117v1) prints 99.8, 0.93 and 0.94 percent. Those numbers cannot be a partition at the stated precision. Do not infer corrected counts from a guessed decimal point.
 
 ## A reversible chain can reverse the comparison
 
