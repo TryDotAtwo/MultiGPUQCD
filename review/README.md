@@ -58,6 +58,8 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 ### Measured campaigns and scaling limits
 
 * [Following a machine overview back to its workloads](machine-crosswalk.md) Separates offload, node scaling, baseline choice and energy across four systems.
+* [The APE and QCDSP/QCDOC families](dedicated-machines.md) Separate design simulations, pipeline occupancy, solver measurements, superlinear scaling and changing RHMC samples.
+* [From PetaQCD through four QPACE generations](qpace.md) Trace a fivefold claim to Stampede, compare equal-device times, and follow reversals in storage precision and scale.
 * [From allocations to time per trajectory](resources-and-use.md) Compare EuroHPC, Aurora and Fugaku records. Reconstruct the two factors of ten in a review of physical-point tmLQCD.
 * [Commodity clusters and cloud measurements](commodity-clusters.md) Direct links, variable EC2 placement, participating GPU subsets and incompatible L-CSC power figures.
 * [A MILC campaign](milc-campaign.md) Build identity, simulation mode, process grids and a reversal under a change of rank placement.
@@ -98,6 +100,8 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 ### Software and portable implementations
 
 * [Native openQCD, openQxD and tmLQCD](openqcd-and-tuning.md) Solver port versus dynamical use, Bayesian optimization, and a trace of the residual check from CUDA to the log parser.
+* [Qlua in the stack and in proton structure](qlua.md) Layout callbacks, solver return values and shared correlators in two distinct measurements.
+* [From Python to a distributed HMC step](quda-interfaces.md) Lyncs profiles, MPI versus Dask, collective energies and acceptance, and which PyQUDA grid policy actually runs.
 * [Kokkos and OpenMP](portable-kernels.md) Team coverage, effective bandwidth, compiler behavior and the transfer limits of miniature applications.
 * [SYCL and representation](sycl-and-representation.md) Changing the data representation changes backend comparisons. Separate experimental ports from defaults.
 * [Accelerator ports](accelerator-ports.md) AMD, Intel and other runtime paths, with a study of what an HMC comparison includes.
