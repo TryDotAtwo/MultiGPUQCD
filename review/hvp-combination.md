@@ -1,6 +1,6 @@
 # What was combined in the leading HVP average?
 
-[Review](README.md) · [BMW and hybrid tails](bmw-hvp.md) · [HISQ volume and cost](milc-hvp-scope.md) · [Correlator precision](hvp-tail-record.md) · [Corrected estimators](corrected-measurements.md) · [Smeared cross sections](smeared-ratio.md)
+[Review](README.md) · [BMW and hybrid tails](bmw-hvp.md) · [HISQ volume and cost](milc-hvp-scope.md) · [Correlator precision](hvp-tail-record.md) · [Corrected estimators](corrected-measurements.md) · [Smeared cross sections](smeared-ratio.md) · [Cross sections and decay data](hvp-references.md) · [96I measurements in GPT](gpt-96i.md) · [Higher orders](hvp-nlo.md)
 
 All numerical contributions on this page are to the muon magnetic anomaly in units of $10^{-10}$. The [Theory Initiative summary](https://muon-gm2-theory.illinois.edu/white-paper-25/) prints $10^{-11}$. Its recommended **leading-order** lattice hadronic vacuum polarization (HVP) is therefore **713.2(6.1)**. The summary's **704.5(6.1)** includes higher orders evaluated by dispersion relations. The distinction matters when comparing a new lattice calculation.
 
