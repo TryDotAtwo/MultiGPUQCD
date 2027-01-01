@@ -467,6 +467,9 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 ### Thermal rates and real time
 
 * [Sphaleron estimates in pure gauge and full QCD](sphaleron-rate.md) Compare cooling, flow, spectral models, Euclidean crossings and the availability of matched statistical inputs.
+* [Heavy-quark diffusion](heavy-diffusion.md) Compare currents with force insertions, magnetic matching, shared dynamical fields and the limits taken at each temperature.
+* [Bulk viscosity and sum rules](bulk-sum-rules.md) The sound pole, high-frequency cancellation and reanalysis of near-transition data.
+* [Viscosity from multilevel and GPU studies](viscosity.md) Temperature, spectral width and entropy normalization, with an implementation trace and full-QCD status.
 * [Axial feedback and time windows](axial-window.md) A finite-window Ward inequality and a joint flavor constraint distinguish short-time intensity from long-time diffusion.
 * [Classical time and scale matching](classical-rate.md) Langevin refresh, conductivity, high-occupancy evolution and the variance of a global jump count.
 * [Real-time simulations of the Glasma](glasma-dynamics.md) Which transitions strict boost invariance removes, curraun on GPUs, longitudinal MPI and nonmonotone increments.
