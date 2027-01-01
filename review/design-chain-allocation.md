@@ -39,12 +39,12 @@ For two methods let $d=pb+(1-p)a$. Subtraction gives
 
 $$
 L_p(a,b)+H-L_p(a+H,b+H)
-=\frac{H p(1-p)(a-b)^2}{d(d+H)}.
+=-\frac{H p(1-p)(a-b)^2}{d(d+H)}.
 $$
 
-For a positive summed tail random interleaving has a penalty relative to long segments whenever the zero-lag variances differ. Negative tails reverse it, subject to positive long-run variances. The effect vanishes for equal variances or pure plans. This is a comparison of two schedules and a restricted class of weights. It makes no optimality claim over arbitrary assignments or full covariance fits.
+For a positive summed tail random interleaving has a lower variance coefficient than long segments whenever the zero-lag variances differ. Negative tails reverse it, subject to positive long-run variances. The effect vanishes for equal variances or pure plans. This is a comparison of two schedules and a restricted class of weights. It makes no optimality claim over arbitrary assignments or full covariance fits.
 
-A useful adverse limit holds the two pure long-run variances $A,B$ fixed. For $0\le H<\min(A,B)$ the random coefficient is
+A useful limiting case holds the two pure long-run variances $A,B$ fixed. For $0\le H<\min(A,B)$ the random coefficient is
 
 $$
 L_p(A-H,B-H)+H.
