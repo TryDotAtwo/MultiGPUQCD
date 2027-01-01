@@ -11,7 +11,7 @@ $$G(\tau)=\int_0^\infty\frac{d\omega}{\pi}\,
 \eta=\lim_{\omega\to0}\frac{\rho_{\rm shear}(\omega)}{\omega},\qquad
 \zeta=\frac19\lim_{\omega\to0}\frac{\rho_{\rm bulk}(\omega)}{\omega}.$$
 
-Factors of $\pi$ can instead be absorbed into the spectral density. The thermal kernel behaves as $2T/\omega$ near zero. Over a sufficiently narrow low-frequency region its leading contribution to the correlator measures an area under $\rho/\omega$, nearly independent of $\tau$. Area does not fix the limiting height. [Meyer's review](https://arxiv.org/pdf/1104.3708) discusses the spectral representation and the role of conserved densities. [Moore's comparison, Fig. 7 and discussion](https://arxiv.org/pdf/2010.15704#page=9) illustrates how different real-time behaviours can give very similar imaginary-time data.
+Factors of $\pi$ can instead be absorbed into the spectral density. The thermal kernel behaves as $2T/\omega$ near zero. Over a sufficiently narrow low-frequency region its leading contribution to the correlator measures an area under $\rho/\omega$, nearly independent of $\tau$. Area does not fix the limiting height. [Meyer's review](https://arxiv.org/pdf/1104.3708) discusses the spectral representation and the role of conserved densities. [Moore's comparison, Fig. 9 and discussion](https://arxiv.org/pdf/2010.15704#page=9) illustrates how different real-time behaviours can give very similar imaginary-time data.
 
 ## Which early null results are comparable?
 
