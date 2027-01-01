@@ -1,6 +1,6 @@
 # Two-baryon workloads from the correlation function to the potential
 
-[Contractions and cancellations](nuclear-contractions.md) · [Distillation](distillation.md) · [Software map](software-map.md) · [Scaling units](scaling-units.md)
+[Binding and spectral evidence](two-baryon-spectrum.md) · [Contractions and cancellations](nuclear-contractions.md) · [Distillation](distillation.md) · [Software map](software-map.md) · [Scaling units](scaling-units.md)
 
 Two routes to scattering information appear in the performance literature. One measures a matrix of correlation functions in finite volume and infers a spectrum. The other resolves the relative separation of two baryons and infers an interaction from the space-time dependence of Nambu–Bethe–Salpeter (NBS) correlators. They can use the same gauge fields. Their outputs, exposed parallelism and dominant systematic uncertainties differ.
 
@@ -14,7 +14,7 @@ Two routes to scattering information appear in the performance literature. One m
 | [HPCI hp220174, §§C.3–5, Fig. 3](https://www.hpci-office.jp/output/hp220174/outcome.pdf#page=6) | Fugaku, 576 nodes, MPI and OpenMP. The report includes the physical-mass coupled $\Lambda\Lambda$–$N\Xi$ interaction in the $I=0$, $^1S_0$ channel. | Computational efficiency 13–15%, parallel efficiency 82–84%. Without an explicit reference allocation and stage split, neither number determines a contraction-only speedup. |
 | [Clark et al., Figs. 4–6](https://arxiv.org/pdf/2510.26313) | Laplacian Heaviside (LapH) scattering workflow. El Capitan subtask scaling spans 6–128 nodes. The concurrent calculation uses groups of 8 nodes up to 10,752 nodes. | Time for one subtask includes I/O. The queue of subtasks and launch overhead constitute a second comparison. The often quoted factor of about 240 uses different machines and a changed workflow on one of 192 source times. [The detailed comparison](machine-crosswalk.md) separates these baselines. |
 
-[Nemura, §3](https://arxiv.org/pdf/1604.07983#page=4) also reports no clear advantage of placing the FFT on either host or device. The paper attributes the bottleneck to MPI all-to-all communication. Its CPU-side classification of diagrams and transfers of the resulting tables are distinct from the GPU multiplication timed in the kernel plots.
+[Nemura, §4](https://arxiv.org/pdf/1604.07983#page=4) also reports no clear advantage of placing the FFT on either host or device. The paper attributes the bottleneck to MPI all-to-all communication. Its CPU-side classification of diagrams and transfers of the resulting tables are distinct from the GPU multiplication timed in the kernel plots.
 
 The large K and Fugaku calculations are CPU evidence for the scope of the physics jobs. The HA-PACS experiment isolates a GPU kernel. Clark et al. report several stages on accelerators and a separate campaign scheduling study. These papers provide no common baseline at a fixed uncertainty in a phase shift.
 
