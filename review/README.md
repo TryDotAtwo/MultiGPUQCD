@@ -69,6 +69,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [One clover trajectory from Titan to NVL72](chroma-ecp.md) Changes to the determinant split and integrator, dated measurements, active and reserved devices and changing ECP score definitions.
 * [NERSC-10 timers and correctness](n10-score.md) A save outside the timer reverses the sign of I/O in the score. The patched 3G1F loop, trajectory extrapolation and an AWK false pass.
 * [Fugaku and QWS](fugaku.md) Issue scheduling, small collectives, rank placement and an audit of the 102 PFLOP/s convention and stopping counters.
+* [Fugaku project records for inclusive decays](inclusive-fugaku.md) Three project allocations, one reported process layout and conflicting time extents and thread counts.
 * [Neff scaling and the Schur convention](domain-wall-scaling.md) Separate a physical approximation from a variable change, derive a test for independent layers and bound the condition-number search.
 * [Reconstructing Grid comparisons](grid-records.md) 28 archived records, matched geometries, policy reversals, units and the free-propagator check.
 * [Aurora domain walls from one node to 512](aurora-grid.md) Reconstructs per-node weak scaling and the cost hidden by moving the baseline from one node to two.
@@ -101,6 +102,8 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Rare decays and neutral-kaon mixing](rare-weak.md) Compare error reduction before fitting, evidence for the sign of a form factor, reuse across observables and a missing counterterm calculation.
 * [Heavy quarks with an initial time](heavy-evolution.md) FASTNRQCD, Chroma and thermal B mesons. Separate source parallelism, wall identity, gauge copies and time dependence.
 * [Heavy-meson form factors](heavy-recoil.md) Recoil and mass coverage across three actions, disputed continuum fits for scalar currents and two overlapping blinded programs.
+* [Inclusive charm widths and moments](inclusive-charm.md) Matched flavor coefficients, disconnected diagrams, finite-volume evidence, Chebyshev bounds and released bootstrap samples.
+* [Inclusive bottom decay from four-point functions](inclusive-bottom.md) Source placement and signal loss, changing heavy masses, static interpolation and the uncertainties on the CKM element.
 * [Currents with a two-hadron final state](multihadron-decays.md) Two opposing factors of two in a radiative transition, partial-wave mixing and the dipion mass dependence of a weak decay.
 
 ### Software and portable implementations
