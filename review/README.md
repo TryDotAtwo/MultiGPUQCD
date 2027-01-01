@@ -373,6 +373,11 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Nonlocal nucleon structure from common propagators](nonlocal-partons.md) Quasi- and pseudo-PDF data reuse, momentum-dependent statistics and a PartonKit double ratio.
 * [Does one Wilson-line subtraction transfer?](flowed-lines.md) Order of limits, paired flow radii, hadronic double ratios and a higher central value from the static potential.
 * [Light-cone amplitudes and transverse structure](parton-machines.md) LPC site counts, competing staple renormalizations, Collins–Soper evolution and the difference between signal gain and final uncertainty.
+* [Quark rapidity evolution](tmd-evolution.md) Beam functions, moment ratios and wave functions, alternative analyses and the reach of automated reanalysis.
+* [Joint fits with Drell–Yan data](tmd-joint.md) How seven lattice points recur in the literature, dependence between fit inputs and the effect on inferred uncertainties.
+* [Coulomb-gauge measurements](tmd-coulomb.md) Shared propagators, sloppy and exact solves, soft information and the scope of the public LaMETLat analysis.
+* [Does the kernel level off?](tmd-vacuum.md) Complex directions in vacuum loops, an unresolved denominator, three fine quenched lattices and divergent readings of a common citation.
+* [Gluon rapidity evolution](tmd-gluon.md) Which quark comparison underlies the cost ratio and what the gluon measurement counts.
 * [Two-coordinate baryon amplitudes](baryon-amplitudes.md) Proton and Λ exchange symmetry, which ensembles enter each extrapolation and a source-count discrepancy across companion papers.
 * [Gluon distributions and the price of a normalization](gluon-distributions.md) Which measurements can share sources, how quark mixing entered and when a momentum fraction came from another ensemble.
 * [Which covariant derivative product?](moment-order.md) Recover a symmetric traceless table, then separate two time-shift prescriptions with a gauge-field counterexample.
