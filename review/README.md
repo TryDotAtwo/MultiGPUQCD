@@ -68,6 +68,8 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Reconstructing Grid comparisons](grid-records.md) 28 archived records, matched geometries, policy reversals, units and the free-propagator check.
 * [Aurora domain walls from one node to 512](aurora-grid.md) Reconstructs per-node weak scaling and the cost hidden by moving the baseline from one node to two.
 * [Automatic schedules from Sunway to DCUs](sunway.md) A manual win over genetic scheduling, later virtual-machine gains, sender identification and a reversal between QCD modules.
+* [Distillation on Hygon DCUs](chromaxx-dcu.md) ChromaXX from registration to binary output, eight-card weak scaling and an unrelated 1,024-card validation.
+* [PyQCU and QUDA on NVIDIA and Hygon machines](pyqcu-evidence.md) Trace-off medians, negative scaling, multi-node results on corrected software and the role of independent residuals.
 * [Wilson and smearing in programmable logic](fpga.md) Trace the gap between arithmetic estimates, local routing, placement failures and measured FPGA rates.
 * [What is in an accelerator HPCG result?](hpcg-fpga.md) Read a neighbouring benchmark's initialization, smoothing, halo and timing paths before transferring a claim.
 
@@ -146,6 +148,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Two staggered packing paths](quda-tile-pack.md) Why the Dslash runtime stride is meaningful on one path and absent on another, despite successful builds.
 * [When an untuned baseline persists](quda-cache.md) A temporary change to a C++ flag can replace measured entries and suppress later searches.
 * [What an occupancy sweep selects](quda-sweep.md) From Kepler HISQ to QUDA's proposed joint sweep, with a feasibility proof, exclusions, first-call effects and decision value.
+* [Solver selection and batched arithmetic in PyQCU](pyqcu-code.md) Differences between the shipped residual checks, staged search, setup reuse and fused multi-RHS kernels.
 * [Which field does a fused HISQ force differentiate?](hisq-fusion.md) Two hidden ordering conditions traced through PyQUDA, MILC and QUDA, with a flat-link residual witness.
 * [Charm mass and Naik conventions](naik-mass.md) Resolve two historical ensemble coefficients and construct commuting operators for which the first Krylov space misses the second inverse.
 * [From LUMI-G tuning histories to the next tmLQCD call](tm-tuning.md) The retained set, printed optimum, solver output and communicator-wide timing have different roles.
@@ -315,6 +318,8 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Open baryon colors under local gauge transformations](open-color.md) A sink transpose can reverse the sign and rescale the gauge average. Derive the orbit mean and a variance floor.
 * [Are those spin-color columns or independent noise vectors?](probe-columns.md) A change in contraction alters the mean and, even after renormalization, inflates conditional loop variance at the same solve count.
 * [Extracting pion and kaon moments](mellin.md) Boosts, positive flow time and nonlocal reanalysis, including statistics, renormalization and a different insertion in LALIBE.
+* [Nonlocal nucleon structure from common propagators](nonlocal-partons.md) Quasi- and pseudo-PDF data reuse, momentum-dependent statistics and a PartonKit double ratio.
+* [Gluon distributions and the price of a normalization](gluon-distributions.md) Which measurements can share sources, how quark mixing entered and when a momentum fraction came from another ensemble.
 * [Which covariant derivative product?](moment-order.md) Recover a symmetric traceless table, then separate two time-shift prescriptions with a gauge-field counterexample.
 * [How many fields must travel for a high moment?](moment-transport.md) Derive the exact coefficient space and one-step face ranks while retaining all orderings of the links.
 * [Directional evaluation of high moments](moment-directions.md) Compare live fields, halo traffic and contractions with a symmetric recurrence, including the role of derivative order.
