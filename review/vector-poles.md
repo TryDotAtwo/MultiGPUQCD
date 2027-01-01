@@ -14,8 +14,9 @@ The eigenvalues of a finite box are real. A width arises through the energy depe
 | Same parameters, second-sheet pole | 768.1(10.0) | $2\times70.5(4.9)$ |
 | Hamiltonian effective field theory pole, scheme A | 787.0(15.0) | $2\times59.0(6.0)$ |
 | Same framework, scheme B with the additional $\omega\pi$ channel | 777.0(15.0) | $2\times60.0(6.0)$ |
+| Scheme B at the real-axis $90^\circ$ crossing, [Eq. 31](https://arxiv.org/pdf/2502.03700#page=10) | 782.0(13.5) | 155.0(12.0) |
 
-The first two rows differ by 13.5 MeV in mass without any new gauge data. A real-axis $90^\circ$ phase crossing and the real part of a pole need not coincide for an energy-dependent width. The later rows also change what is extrapolated. The Hamiltonian treatment fits levels and extrapolates a bare mass with hadron loops. Its channel variation tests a model choice. These results are correlated and the differences are descriptive.
+The first two rows differ by 13.5 MeV in mass without any new gauge data. A real-axis $90^\circ$ phase crossing and the real part of a pole need not coincide for an energy-dependent width. The last two rows exhibit the same distinction within a second description of the data. Between frameworks, what is extrapolated also changes. The Hamiltonian treatment fits levels and extrapolates a bare mass with hadron loops. Its channel variation tests a model choice. These results are correlated and the differences are descriptive.
 
 ## Why the width varies across reports
 
