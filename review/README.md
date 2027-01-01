@@ -90,6 +90,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [SIMULATeQCD campaigns](simulate-production.md) Separate RHMC scaling from dynamical static potentials and quenched magnetic measurements.
 * [The thermal equation of state](thermal-eos.md) Which HISQ and stout discrepancies remained after extrapolation, what adding charm changes and what Wilson flow revealed about the equation of motion.
 * [The strong coupling from step scaling, decoupling and static energy](running-coupling.md) A shared low-energy scale, the ALPHA campaign cost, twisted Yang–Mills flow, four-flavour QEX and reanalysis of HISQ fields.
+* [Finite-volume evolution of operators](operator-running.md) Shared gauge ensembles, scheme-dependent denominators, matrix running and the distinct work of an MPI perturbative code.
 * [Moving-frame thermodynamics to 165 GeV](shifted-eos.md) Follow a changed temporal boundary through mass integration, the 130 million core-hour account, statistics allocation and the continuum pressure.
 * [Thermal spectroscopy on anisotropic lattices](fastsum.md) Distinguish changes of solver, instruction set, pion mass and temporal resolution in FASTSUM and inspect the truncated cold-correlator controls.
 * [Do the Wilson lines imply screening?](static-screening.md) Raw and vacuum-subtracted correlators on the same ensembles can give opposite answers. An exact two-dimensional counterexample tests the inference.
@@ -353,6 +354,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Which ensemble paid for deflation?](nucleon-loops.md) Separate B96 from D96, memory forecasts from the E112 light-loop counts, and two different subsets of shared fields.
 * [When satisfying PCAC is insufficient](axial-form-factors.md) Projection, pion–nucleon states, explicit reanalysis, the role of current components and what changes between axial-radius averages.
 * [Nonlocal nucleon structure from common propagators](nonlocal-partons.md) Quasi- and pseudo-PDF data reuse, momentum-dependent statistics and a PartonKit double ratio.
+* [Does one Wilson-line subtraction transfer?](flowed-lines.md) Order of limits, paired flow radii, hadronic double ratios and a higher central value from the static potential.
 * [Light-cone amplitudes and transverse structure](parton-machines.md) LPC site counts, competing staple renormalizations, Collins–Soper evolution and the difference between signal gain and final uncertainty.
 * [Gluon distributions and the price of a normalization](gluon-distributions.md) Which measurements can share sources, how quark mixing entered and when a momentum fraction came from another ensemble.
 * [Which covariant derivative product?](moment-order.md) Recover a symmetric traceless table, then separate two time-shift prescriptions with a gauge-field counterexample.
@@ -384,6 +386,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Gauge fixing in momentum subtraction](npr-gauge.md) Separate tests of copy selection, residual gauge error and inversion tolerance explain a changed interpretation of long Wilson lines.
 * [The smaller conversion with the larger total error](npr-bilinears.md) Overlap, domain-wall and HISQ calculations expose different infrared, perturbative and extrapolation errors for scalar and tensor bilinears.
 * [Momentum sources and open-index vertex reductions](npr-code.md) Chroma and Hadrons follow different external kinematics, path, gamma, phase and tensor-product conventions down to Grid reductions.
+* [Renormalization from separated gauge-invariant correlators](gauge-invariant-renormalization.md) Coordinate directions, stochastic measurements of singlet mixing and which sets of four-quark conditions have a unique solution.
 * [A removed Fourier mode and a long open line](fix-cutoff.md) An exact SU(3) field with positive divergence, zero functional change and a finite open-line error.
 * [How a color permutation changes a Coulomb test](glu-metric.md) The contracted components of GLU's search and stopping metric and their relation to the invariant norm.
 * [Which Fourier operations cross ranks?](temporal-fft.md) Grid packing to MPI, the QUDA transform count and the linearized effect of mixing time in Coulomb gauge.
