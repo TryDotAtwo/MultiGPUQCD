@@ -12,6 +12,8 @@ The programme above is provisional. [Exact contraction demands](design-observabl
 
 [Joint precision requirements](design-joint-precision.md) reconstruct a two-observable comparison from measured charm loops and derive when a mixture of estimators can outperform either uniform choice. The mixture is a conditional prediction.
 
+[Markov-time allocation](design-chain-allocation.md) derives how field assignment changes the variance of a mixture. [Adaptive transitions and clock-time sampling](design-transition-selection.md) distinguish changes to the measured sequence, the transition law and its distributed execution.
+
 ## Reading routes
 
 Start with [matched measurements](measured-comparisons.md) or [the software map](software-map.md). Identify [the physics](physics.md), [the scaling unit](scaling-units.md) and [the path to a distributed launch](execution-paths.md). For a simulation campaign connect [trajectory correctness](trajectory-code.md), [statistical error](statistics-and-master-fields.md) and [scheduling](campaign-groups.md).
