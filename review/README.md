@@ -78,6 +78,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [PyQCU and QUDA on NVIDIA and Hygon machines](pyqcu-evidence.md) Trace-off medians, negative scaling, multi-node results on corrected software and the role of independent residuals.
 * [Wilson and smearing in programmable logic](fpga.md) Trace the gap between arithmetic estimates, local routing, placement failures and measured FPGA rates.
 * [What is in an accelerator HPCG result?](hpcg-fpga.md) Read a neighbouring benchmark's initialization, smoothing, halo and timing paths before transferring a claim.
+* [Spin models and tensor-network accelerators](spin-accelerators.md) Successive TPU and V100 baselines, a unit discrepancy in an FPGA comparison and fixed and growing spin slabs on up to 64 GPUs.
 
 ### Production ensembles and measurements
 
@@ -392,6 +393,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [From ILDG and QIO to a different reader grid](io-layout.md) Compare Lemon and parallel HDF5 at application scale and count chunk intersections and file runs exactly.
 * [Which ensembles can be reused?](ensemble-release.md) Contrast the ILDG 2.0 service and published archive records with physical weights, missing trajectories, source counts and release plans.
 * [What survives compression?](field-compression.md) Trace link reconstruction, mixed-precision eigensystems, sparse propagators and lossy storage of measured correlators.
+* [Digitizing group elements](link-digitization.md) Reconstruction, projection after sampling, freezing of local updates and changes of action have distinct physical tests.
 * [Two ways to change a plaquette in HDF5](qdp-hdf5.md) Derive the selected slab and pointer stride in QDP++ and contrast a separate coordinate-order discrepancy.
 * [Which sources survive a subspace cache hit?](grid-replay.md) Follow Grid's random fields across reloads and separate an operator cache from HMC restart state.
 * [Four-node tasks at machine scale](campaign-groups.md) Compare METAQ and mpi_jm timelines, Sierra and Summit throughput, productive occupancy and grouping over the remaining workload.
@@ -401,6 +403,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 ### Reliability and energy
 
 * [Trajectory replay](trajectory-reproduction.md) Separate fault detection, retry policy, continuation and selection of accepted output.
+* [Step control, stability and roundoff](trajectory-roundoff.md) A negative adaptive-step result, arithmetic in the force and endpoint, and the sensitivity of return errors and ensemble tests.
 * [Reproducible QUDA sums](quda-reproducible.md) Trace accumulator transport through MPI and distinguish reproducibility from sorting rank partials.
 * [Solver faults](solver-faults.md) Compare detector coverage, conditional miss bounds and the price of checking an application.
 * [Energy and allocation](energy-work.md) Relate device power, resident jobs and node utilization to energy per physical work unit.
@@ -500,6 +503,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Learned molecular dynamics](learned-md.md) Distributed training over chains and an SU(3) closure criterion for masked updates.
 * [Changing variables](neural-variables.md) Different cost denominators in CP models, U(1), and an SU(3) neural force on A100.
 * [Range and batch size](trivializing-cost.md) Physical footprint versus stencil width, and an O(3) example where sampling slower modes faster costs more.
+* [Bijx and the target density](bijx.md) The paper and the tagged single-matrix example specify different weights. Two- and four-dimensional results change the task.
 * [Field transformation with 2+1 domain-wall fermions](field-transformed-hmc.md) The measured overhead, which autocorrelation improved and the Grid path through the Jacobian force.
 * [Closing a defect](defect-flow.md) Periodic topology from weighted trajectories, the training transfer rule and its fine-lattice follow-up.
 * [Two switching implementations](defect-code.md) Why local action increments match global heat subtraction, and which fields PyTorch distributes.
