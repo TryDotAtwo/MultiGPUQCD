@@ -1,0 +1,45 @@
+# One-site reduction, two different ways of using several GPUs
+
+A one-site lattice still gives a distributed workload. In the twisted Eguchi–Kawai (TEK) literature one GPU study assigns independent directions of an update to different devices. Another assigns independent Wilson–Dirac equations to different devices. The first times a node. The second computes a spectrum. Reducing space-time to one site changes the role of colour, boundary flux and the order of limits.
+
+## Where reduction failed, and what changed
+
+The reduction concerns the planar sector at large colour number $N$ under symmetry and factorization conditions. With symmetric twist in four dimensions, $N=\widehat L^2$ and the effective linear size is proportional to $\sqrt N$. The large matrices carry information that was spatial in the unreduced formulation. At finite $N$ there are both effective volume effects and twist-dependent nonplanar corrections.
+
+* [Teper and Vairinhos](https://arxiv.org/pdf/hep-th/0612097) found spontaneous symmetry breaking over an extended coupling range for $N\ge100$ in the studied symmetric twists. In the cases investigated in detail through $N=144$, the expected physical window was missing. [Azeyanagi et al.](https://arxiv.org/pdf/0711.1925) approached the transition from weak coupling and reached a negative conclusion about a continuum limit for their prescriptions. These are substantive failures of a prerequisite of reduction.
+* [González-Arroyo and Okawa, §§2–4](https://arxiv.org/pdf/1005.1981) varied the integer flux $k$ with $\widehat L$, keeping them coprime. They reported no breaking in their tests at $\widehat L/k<9$ and discussed the stability of commuting configurations for $\widehat L/k<4$. The former is an empirical region and the latter a stability argument for a particular class of configurations. Neither is a universal proof of symmetry preservation. [Ünsal and Yaffe](https://arxiv.org/pdf/0803.0344) considered a different construction, adding a double-trace deformation to stabilize the center.
+* [García Pérez et al.](https://arxiv.org/pdf/1412.0941) defined a finite-volume gradient-flow coupling with effective size $l\sqrt N$. A scale factor $s$ changes $N$ to $s^2N$ at fixed physical box parameter $l$. They computed the step-scaling function and found agreement with two-loop running at weak coupling. This is a change in the physical scale and in the matrix dimension. It cannot be read as a strong-scaling curve.
+
+## Direction parallelism in high-order perturbation theory
+
+[González-Arroyo et al., 2019, §2.2.1](https://arxiv.org/pdf/1902.09847) used generalized hybrid molecular dynamics with momentum refreshment. For square Wilson loops through $g^8$ the lowest two coefficients agreed with known results. The higher two were accessible to extrapolation. Memory for a series through order $p$ scales as $O(pN^2)$ in their counting. Their original analysis separates a direct coefficient convolution, matrix functions, reunitarization and steps per trajectory. The assumed step-count dependence on $N$ is tied to the integrator and energy-error criterion. It is separate from the cubic cost in $N$ of a dense matrix product.
+
+[Ishikawa and collaborators, §§2–3, Tables 1–3 and Figs. 1–3](https://arxiv.org/pdf/2001.02835) later transformed the **order** index. A series of $p+1$ matrix coefficients is padded to twice its length to avoid cyclic wraparound. The independent modes use ordered matrix products, followed by an inverse transform and truncation. The study takes $p+1$ to be a power of two and includes permutations of the order and group indices. This FFT is not the [space-time free-fermion inverse](nspt.md).
+
+| Comparison | Fixed conditions | Observation |
+|---|---|---|
+| Direct versus FFT convolution on CPU | ITO A, two 18-core Xeon Gold 6154, $N=225$, $p=31$ | About 7 times faster for FFT convolution in the reported trajectory timing. |
+| CPU versus four-GPU FFT version | ITO A versus ITO B with two Xeon Gold 6140 and four Tesla P100. Same $N,p$. Each version uses one node. | A further factor of about 9 in time for ten trajectories. Work independent across the four directions is assigned to cards, with each matrix convolution local to a card. |
+| Dependence on $N$ and $p$ | 40 MD steps, GPU $N=121,169,225,289$ and $p=15,31,63$. CPU ranges differ by algorithm. | At $p=31$ the GPU breakdown is dominated by complex double matrix products. At smaller orders the CPU transpose contribution behaved irregularly. The authors attribute this tentatively to the narrow shape and memory hierarchy. |
+
+The CPU and GPU versions use different processors, transform and BLAS implementations. The GPU code uses cuFFT, cuBLAS matrix multiplication with streams and matrix transposes. The factor of nine is a comparison of **node implementations at fixed work**, with no one-to-four-GPU efficiency identified. Holding the MD step count fixed in the timing scan is also different from holding the integration error fixed as $N$ grows.
+
+## A fast trajectory and a precise coupling are separate results
+
+[Takei, Ishikawa and Okawa, Lattice 2024, Table 1](https://arxiv.org/pdf/2501.18175#page=4) report 5,931, 3,790 and 2,600 samples at $N=289,441,529$ respectively, separated by four trajectory lengths. They use 32 steps per unit trajectory, partial refreshment and a separate flow-integration step of 0.01. These are different runs from the ten-trajectory comparison.
+
+The [full analysis by Ishikawa, Okawa and Takei, §§4–5 and Appendix B](https://arxiv.org/pdf/2410.15668#page=17) obtains one-loop quantities to about 10% but finds large errors at higher order. A simple fit linear in $1/N^2$ appeared to give nonzero limiting variance at dimensionless flow time 6. Their tree-level analysis identifies significant higher finite-size terms at the available $N$. At small flow time the same type of fit was consistent with vanishing variance. A failed extrapolation is insufficient evidence against factorization.
+
+At the authors' projected $N=800$ and flow time 6, Table 5 gives 814–1,253 samples for 1% error on $r_1$ and 24,010–38,894 for $r_2$. The range comes from different variance fits. The authors use 2,050 s per configuration for the flow to estimate 570–920 single-node days for $r_2$. The very rough estimate for $r_3$ is at least 280,000 samples and about 6,600 days. Even a 1% determination of $r_2$ leaves a cancellation in the quantity used to extract the two-loop running. They estimate that this requires about 0.1% on $r_2$. The study lists ITO B, Cygnus and SQUID. The projected durations are neither a completed allocation nor a measurement of many-node scaling.
+
+## Right-hand-side parallelism in spectroscopy
+
+[Bonanno et al., 2025, §2.2, Eqs. 2.27–2.29](https://arxiv.org/pdf/2508.05446#page=11) describe mixed-precision Richardson defect correction with double-precision outer steps, single-precision BiCGStab inside, and temporal gauge fixing in the solver. On nodes with several GPUs they distribute independent equations for different spin components and $Z_4$ sources across cards. This establishes concurrent execution. The passage specifies neither a per-equation speedup nor a residual-based comparison of GPU counts.
+
+Their [conference account, Figs. 1–2](https://arxiv.org/pdf/2603.01583) covers $N=289$ to 841, five lattice spacings and multiple quark masses. The cuts on effective length, $m_\pi l\gtrsim5$ and $\sqrt{\sigma}l\gtrsim4$, target finite-volume effects below the statistical errors of this study. Finisterrae III, Drago and Hydra are named. The conference account and the underlying spectrum study are one line of evidence.
+
+A subsequent [charged two-pion scattering calculation, §§3–4](https://arxiv.org/pdf/2610.35176#page=13) reaches $N=1156$. Equations 3.39–3.42 use products of smeared solutions with $4T N_{\rm src}=8\sqrt N N_{\rm src}$ inversions for the stated set of spins, momenta and sources. Equal stochastic indices also supply the single-pion trace. The calculation names Finisterrae III, Hydra, Ciclope and Miyabi-G. The inversion count is an algorithmic work count. The paper's estimate of genuine subleading $1/N$ effects combines the large-$N$ result with ordinary finite-colour lattice data at $3\le N\le6$. Its finite-$N$ reduced data alone would mix different corrections.
+
+## Limits of the physical claim
+
+In the preceding meson work $N_f/N\to0$. [González-Arroyo, December 2026, §6 and Appendix B](https://arxiv.org/pdf/2612.14785) treats the Veneziano limit with $N_f/N$ fixed, where sea loops contribute at leading order. For the specified background the determinant identity relates quarks in a $(\sqrt N)^4$ box to a power of a reduced determinant. For $N_f=mN$ the author also gives a combined colour–flavour twist. The algebraic identity, the large-$N$ assumptions for reduction, and a measured cost of dynamical ensembles are three different claims. This extension does not turn the earlier quenched spectroscopy or the four-P100 benchmark into dynamical three-colour QCD measurements.
