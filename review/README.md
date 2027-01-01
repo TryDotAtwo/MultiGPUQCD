@@ -332,6 +332,9 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Open baryon colors under local gauge transformations](open-color.md) A sink transpose can reverse the sign and rescale the gauge average. Derive the orbit mean and a variance floor.
 * [Are those spin-color columns or independent noise vectors?](probe-columns.md) A change in contraction alters the mean and, even after renormalization, inflates conditional loop variance at the same solve count.
 * [Extracting pion and kaon moments](mellin.md) Boosts, positive flow time and nonlocal reanalysis, including statistics, renormalization and a different insertion in LALIBE.
+* [Measuring the nucleon axial charge](axial-charge.md) Titan and Sierra, fixed sinks and summed insertions, LALIBE and CalLat source, and why thirteen measurement sets describe eleven MILC ensembles.
+* [Which ensemble paid for deflation?](nucleon-loops.md) Separate B96 from D96, memory forecasts from the E112 light-loop counts, and two different subsets of shared fields.
+* [When satisfying PCAC is insufficient](axial-form-factors.md) Projection, pion–nucleon states, explicit reanalysis, the role of current components and what changes between axial-radius averages.
 * [Nonlocal nucleon structure from common propagators](nonlocal-partons.md) Quasi- and pseudo-PDF data reuse, momentum-dependent statistics and a PartonKit double ratio.
 * [Gluon distributions and the price of a normalization](gluon-distributions.md) Which measurements can share sources, how quark mixing entered and when a momentum fraction came from another ensemble.
 * [Which covariant derivative product?](moment-order.md) Recover a symmetric traceless table, then separate two time-shift prescriptions with a gauge-field counterexample.
