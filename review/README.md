@@ -58,6 +58,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 ### Measured campaigns and scaling limits
 
 * [Following a machine overview back to its workloads](machine-crosswalk.md) Separates offload, node scaling, baseline choice and energy across four systems.
+* [Commodity clusters and cloud measurements](commodity-clusters.md) Direct links, variable EC2 placement, participating GPU subsets and incompatible L-CSC power figures.
 * [A MILC campaign](milc-campaign.md) Build identity, simulation mode, process grids and a reversal under a change of rank placement.
 * [What is timed in the JUPITER Chroma benchmark?](jupiter-hmc.md) Reconstruct the 3+1 warm-up, 24 multishift calls per update, 264 shift checks and live vector storage.
 * [The 2048-GPU JUWELS measurements](jupiter-scale.md) Geometry, reference records, a large per-site cost jump and the difference between generated and recorded solver targets.
@@ -84,7 +85,9 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Magnetic insertions](magnetic-lines.md) Reuse ordered products or contract all separations by transforms while retaining temporal winding.
 * [HISQ solver reuse and HVP](milc-hvp-scope.md) Derive two multigrid crossovers and distinguish propagator tasks from wall sources and eigenpairs.
 * [Kaon kinematics and a change in resource cost](kaon-campaign.md) Separate periodic and G-parity calculations, trajectory time and node-hours, and the split-grid measurement stage.
+* [Rare decays and neutral-kaon mixing](rare-weak.md) Compare error reduction before fitting, evidence for the sign of a form factor, reuse across observables and a missing counterterm calculation.
 * [Heavy quarks with an initial time](heavy-evolution.md) FASTNRQCD, Chroma and thermal B mesons. Separate source parallelism, wall identity, gauge copies and time dependence.
+* [Heavy-meson form factors](heavy-recoil.md) Recoil and mass coverage across three actions, disputed continuum fits for scalar currents and two overlapping blinded programs.
 
 ### Software and portable implementations
 
