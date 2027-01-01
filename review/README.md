@@ -60,6 +60,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Following a machine overview back to its workloads](machine-crosswalk.md) Separates offload, node scaling, baseline choice and energy across four systems.
 * [Commodity clusters and cloud measurements](commodity-clusters.md) Direct links, variable EC2 placement, participating GPU subsets and incompatible L-CSC power figures.
 * [A MILC campaign](milc-campaign.md) Build identity, simulation mode, process grids and a reversal under a change of rank placement.
+* [MILC, serial copies and a resident matrix loop](milc-proxies.md) Compare SPEC and SU3_Bench, including distinct timer boundaries, transfer penalties, memory accounting and simulation.
 * [What is timed in the JUPITER Chroma benchmark?](jupiter-hmc.md) Reconstruct the 3+1 warm-up, 24 multishift calls per update, 264 shift checks and live vector storage.
 * [The 2048-GPU JUWELS measurements](jupiter-scale.md) Geometry, reference records, a large per-site cost jump and the difference between generated and recorded solver targets.
 * [One clover trajectory from Titan to NVL72](chroma-ecp.md) Changes to the determinant split and integrator, dated measurements, active and reserved devices and changing ECP score definitions.
@@ -161,6 +162,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 ### Solvers and multigrid
 
 * [How Wilson multigrid changes the work](wilson-multigrid.md) Construction, setup, many right-hand sides, and competing coarse operators with source traces.
+* [Multigrid and NUMA placement in qc](qc-multigrid.md) Separate partial CPU nodes, hierarchy memory, a collective error path, Schur stopping and a pion test.
 * [Staggered and domain-wall solvers](hisq-domain-wall.md) Kähler–Dirac blocking, rational shifts, alternative 5D coarsenings, split grids and convergence checks.
 * [What many sources share](krylov-and-eigenvectors.md) Separate batched, block, shifted and split-grid approaches, deflation and spectral measurements.
 * [Accuracy and synchronization](precision-and-reductions.md) Residual definitions, local errors, lower precision, mixed arithmetic and collective wait times.
@@ -225,6 +227,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 
 * [What an accepted trajectory costs](hmc.md) Determinant factorization, rational corrections, parallel force work, tuning, stability and production evidence.
 * [The full trajectory in application code](trajectory-code.md) Follow solver choices, cache state, refresh, force, rejection, failure and checkpoint paths from application to device.
+* [Ensemble scans and acceptance control in hmcdj](hmcdj.md) Separate compiled theories, ensemble identity, job resumption, monitored acceptance and the actual termination path.
 * [Domain-decomposed HMC](domain-hmc.md) Boundary determinants, production choices in PACS, an operator-cost bound, mask coverage, and precision confounders in Grid.
 * [Bridge++ from solver papers to trajectory records](bridge-trajectories.md) Contrast clover scaling and the scope of six public domain-wall logs, including the acceptance switch and timing boundaries.
 * [Communication and capacity in the same run](bridge-buffers.md) Reconstruct padded buffers and show why minimizing transmitted bytes and allocated space selects different process grids.
@@ -318,6 +321,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Light-by-light scattering and adaptive summation](hlbl.md) Coordinate sampling, contacts, normalization and sampled-point storage in Qlattice.
 * [Thousands of pions at fixed charge](many-pions.md) Generating functions, dynamic range, statistics, finite-time energies and the map to chemical potential.
 * [From transfer-matrix moments to energy levels](spectroscopy.md) Prony, block Lanczos, the noise debate, missing levels and the consequences for sources and sinks.
+* [Which space does the operator basis span?](operator-bases.md) Compare opbasis, MHI and OpTion in source and trace projection coefficients to a Kπ resonance.
 * [Which two-baryon levels were resolved?](two-baryon-spectrum.md) The binding controversy across correlated data, competing spectral assumptions, physical channels and pole types.
 * [Neutrinoless double beta decay](double-beta.md) Distinguish a one-GPU convolution, full CPU configuration times, a failed thinning test and conflicting matrix-element normalizations.
 * [Open baryon colors under local gauge transformations](open-color.md) A sink transpose can reverse the sign and rescale the gauge average. Derive the orbit mean and a variance floor.
