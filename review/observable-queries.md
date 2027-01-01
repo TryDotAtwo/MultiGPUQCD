@@ -1,5 +1,7 @@
 # How many inversions does the observable require?
 
+**Exploratory mathematical appendix.** These deductions use a specified information model. They are separate from the published benchmarks in the review.
+
 [Library design](library.md) · [Full source recovery](symmetry-solves.md) · [Distillation](distillation.md) · [Two-sided trace chains](taylor-cuts.md)
 
 A request for matrix elements can be much smaller than a request for columns. The difference can survive batching, change the preferred direction of an inversion, or disappear when a single output is added. Here are exact counts in a specified information model. They suggest candidates for MultiGPUQCD. They are **not bounds on every algorithm for an explicit sparse Dirac matrix**.
@@ -57,7 +59,7 @@ For one Hermitian coefficient with inertia $(p,q,z)$ the optimum is $\max(p,q)$.
 The exact column count in this model is the minimum weight of a vertex cover. For an edge $(s,t)$, every matrix unit $uv^\dagger$ for $u$ at $s$ and $v$ at $t$ must be recoverable. Vanishing of both Hermitian parts means $(Ru)(Rv)^\dagger=0$. If any direction at $s$ remains, *all* directions at $t$ must have been queried. Thus a whole endpoint is needed on every edge, including self-loops. Conversely those endpoints recover every requested block. Orthogonality adds their costs. Mixing columns across many time slices cannot beat this bound under the stated assumptions.
 
 * All origins and one nonzero cyclic separation $\delta$ on $T$ equal-weight slices give $g=\gcd(T,\delta)$ disjoint cycles of length $L=T/g$. The count is $m g\lceil L/2\rceil$. Every second vertex covers an even cycle. An odd cycle needs one more than its floor half, since at most $\lfloor L/2\rfloor$ vertices can be left pairwise nonadjacent. The two-vertex case is one edge. The cyclic labels specify a request, with no assumption that a fixed gauge configuration is translation invariant.
-* Every equal-time block forces all $mT$ directions. Disconnected **scalar outputs** on those blocks can be cheaper. [Spin-projected loops](loop-queries.md) give examples in both directions.
+* Every equal-time block forces all $mT$ directions. For a different problem, the [published dilution studies](loop-queries.md) compare stochastic estimates of disconnected scalar quantities.
 * In a rectangular problem with distinct orthogonal source and sink labels, use a bipartite cover. Asking for the first row and first column of an $n\times n$ projected propagator requires only two queries for $n\ge2$, one forward and one adjoint. A rank-two coefficient on the two cross entries proves the lower bound. Either one-sided plan needs $n$. This is a separable task example, not a claim about a complete spectroscopy campaign.
 
 ## When the final contraction is polynomial
