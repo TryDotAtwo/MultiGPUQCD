@@ -58,6 +58,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 ### Measured campaigns and scaling limits
 
 * [Following a machine overview back to its workloads](machine-crosswalk.md) Separates offload, node scaling, baseline choice and energy across four systems.
+* [From allocations to time per trajectory](resources-and-use.md) Compare EuroHPC, Aurora and Fugaku records. Reconstruct the two factors of ten in a review of physical-point tmLQCD.
 * [Commodity clusters and cloud measurements](commodity-clusters.md) Direct links, variable EC2 placement, participating GPU subsets and incompatible L-CSC power figures.
 * [A MILC campaign](milc-campaign.md) Build identity, simulation mode, process grids and a reversal under a change of rank placement.
 * [MILC, serial copies and a resident matrix loop](milc-proxies.md) Compare SPEC and SU3_Bench, including distinct timer boundaries, transfer penalties, memory accounting and simulation.
@@ -83,6 +84,10 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [EOFA force buffers](cps-eofa-force.md) Trace a left solution overwritten by a right source and show why reversibility can miss the changed force.
 * [Electric charge fluctuations](wb-charge.md) Connect discretization effects to source work, continuum checks and finite-volume controls.
 * [SIMULATeQCD campaigns](simulate-production.md) Separate RHMC scaling from dynamical static potentials and quenched magnetic measurements.
+* [The thermal equation of state](thermal-eos.md) Which HISQ and stout discrepancies remained after extrapolation, what adding charm changes and what Wilson flow revealed about the equation of motion.
+* [Moving-frame thermodynamics to 165 GeV](shifted-eos.md) Follow a changed temporal boundary through mass integration, the 130 million core-hour account, statistics allocation and the continuum pressure.
+* [Thermal spectroscopy on anisotropic lattices](fastsum.md) Distinguish changes of solver, instruction set, pion mass and temporal resolution in FASTSUM and inspect the truncated cold-correlator controls.
+* [Do the Wilson lines imply screening?](static-screening.md) Raw and vacuum-subtracted correlators on the same ensembles can give opposite answers. An exact two-dimensional counterexample tests the inference.
 * [Magnetic insertions](magnetic-lines.md) Reuse ordered products or contract all separations by transforms while retaining temporal winding.
 * [HISQ solver reuse and HVP](milc-hvp-scope.md) Derive two multigrid crossovers and distinguish propagator tasks from wall sources and eigenpairs.
 * [Kaon kinematics and a change in resource cost](kaon-campaign.md) Separate periodic and G-parity calculations, trajectory time and node-hours, and the split-grid measurement stage.
