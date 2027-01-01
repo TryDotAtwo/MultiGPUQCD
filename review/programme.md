@@ -20,7 +20,7 @@ The rows interact. A changed solve can permit a different integrator. A stored b
 
 ## A common test for the first three hypotheses
 
-Consider two requests for the same set of linear outputs $L D^{-1} B$. When $D$ is invertible,
+Consider two ways to obtain the same set of linear outputs $L D^{-1} B$. When $D$ is invertible,
 
 $$
 L D^{-1} B = [(D^\dagger)^{-1}L^\dagger]^\dagger B .
