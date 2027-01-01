@@ -1,0 +1,48 @@
+# Which objective was tuned in Hybrid Monte Carlo?
+
+[Trajectory costs](hmc.md) · [Step-count feedback](hmcdj.md) · [Trajectory length](trajectory-length.md) · [Learned dynamics](learned-md.md) · [Statistics](statistics-and-master-fields.md)
+
+Several papers successfully change the operating point of an integrator, yet rank force-gradient schemes differently. They vary both the physical calculation and the quantity optimized. Here $P$ is the mean Metropolis acceptance probability and $\tau$ the molecular-dynamics length of a trajectory. A force-gradient integrator uses derivatives of the force **inside the evolution**. Differentiating a tuning loss **with respect to parameters** is a separate operation that can be used with several integrators.
+
+## A measured disagreement between predictions and trajectories
+
+[Clark et al., Lattice 2010, §3, Tables 1–3](https://arxiv.org/pdf/1011.0230) used Chroma on 128 Blue Gene/L nodes in Edinburgh, $24^3\times32$, two Wilson flavours at $\beta=5.6,\ \kappa=0.1580$ and two Hasenbusch fields. Their original organization used four levels. B1 placed the Hasenbusch fields together and tuned PQPQP, B2 used a force-gradient scheme with adjustable step counts.
+
+| Scheme | Predicted $P$ | Estimated force time | Measured $P$ | Measured time per trajectory | Time divided by measured $P$ |
+|---|---:|---:|---:|---:|---:|
+| Original | 0.85 | 655 s | 0.89 | 709 s | 797 s |
+| A1 | 0.80 | 541 s | 0.75 | 578 s | 771 s |
+| B1 | 0.82 | 454 s | 0.83 | 554 s | 667 s |
+| A2 | 0.96 | 778 s | 0.91 | 814 s | 895 s |
+| B2 | 0.91 | 565 s | 0.78 | 626 s | 803 s |
+
+The last column is arithmetic on rounded means, with no uncertainty inferred. The estimated numerator covered force work while the measured one covered a trajectory. The original-to-B1 ratio is about 1.28 on elapsed time and 1.19 after dividing by acceptance. B2 offers a useful check against hindsight. From force time and predicted acceptance, $565/0.91$ looks lower than $655/0.85$. With observed trajectory time and acceptance the two are close and the nominal order reverses. The data do not resolve a small difference statistically. The authors found no measurable force-gradient advantage over ordinary PQPQP.
+
+[The 2011 continuation, Eq. 3 and Tables II–V](https://arxiv.org/pdf/1108.1828) writes the objective as trajectory CPU time divided by $P\tau$, usually fixing $\tau=1$. The leading shadow-Hamiltonian terms provide a way to use measured Poisson brackets across integrator choices. At both reported volumes the force-gradient to conventional cost ratios exceed one in the tested schemes. See [the volume comparison](hmc.md). The larger-volume forecast depends on assumptions about error scaling.
+
+[Bussone et al., §§3–5](https://arxiv.org/pdf/1801.06412) instead predict matrix-vector products divided by $P$ from molecular-dynamics force variances and inversion costs. They checked that gauge-force cost was small in selected cases. They assume weak changes in autocorrelation at fixed trajectory length, high acceptance and fixed preconditioner form. The test concerns two-colour dynamics and a specified nested integrator. Its reported prediction accuracy is not a bound for a different gauge group, solver or trajectory length.
+
+## Learning integrator coefficients and then masses
+
+[Osborn, Lattice 2023, Eqs. 6–9 and Figs. 4–6](https://arxiv.org/pdf/2402.04976) models random-walk displacement after momentum refresh as $\tau\sqrt{P N}$ after $N$ updates. This leads to a cost of $N_\mathrm{force}/(P\tau^2)$ per unit squared displacement. For fixed force count the gradient search uses the loss $-P\tau^2$. QEX traverses a record of the update operations in reverse to differentiate the trajectory. The runs used a single desktop, $12^3\times24$, plaquette action at $\beta=5.6$, and either pure gauge or one unrooted staggered field with four tastes at $m=0.04$.
+
+The paper counts only fermion forces in the fermionic comparison and uses one time scale. At matched fermion-force count, the tuned force-gradient cost was slightly lower than for two copies of the two-step method. Without tuning it was much worse. In the pure-gauge example tuning the force-gradient coefficients offered little benefit. This is compatible with the earlier Wilson trajectory timings. Discretization, integrator family, free parameters, numerator and dependence on $\tau$ have all changed.
+
+[The Lattice 2024 follow-up, Eqs. 5–7, Figs. 1–5 and §5](https://lss.fnal.gov/archive/2025/conf/fermilab-conf-25-0048-t.pdf) extends differentiation to Hasenbusch masses. Their effect on the pseudofermion **refresh** enters the gradient as well as their effect on the dynamics. The paper models solve work by $C_S\simeq\sum_s m/m_s$, counting repeated solves, and uses the loss $-P\tau^2/C_S$. The assumed inverse-mass relation for CG counts held to within 15% for the solves studied. That check concerns iteration counts, without implying a 15% wall-time model for multigrid or mixed precision.
+
+Here $\beta=5.4$ at $12^3\times24$, again plain four-flavour staggered at $m=0.04$. The protocol used 200 tuning trajectories followed by 400 measurements starting from a thermalized field. Two mass parameters clearly lowered the modeled cost relative to one in the reported single-step ABABA comparison. A third changed it little. The second direction was shallow. Increasing the number of MD steps shifted the minimum, and at eight steps noise made tuning less effective. Longer trajectories lowered this particular cost, while the authors explicitly left observable autocorrelations and full HMC cost outside the model.
+
+## What the public QEX experiment actually updates
+
+The linked experimental staggered driver is evidence of an implemented route. Its [defaults and options](https://github.com/jcosborn/qex/blob/730d1ed6fa46db56c59799c845cd68d509524cf1/src/experimental/stagag.nim#L16-L41) include $8^4$, mass 0.1, a warm-up control and ten training and ten subsequent trajectories. These are not the paper's production of figures, which used different settings. The links identify one source snapshot without assigning it to a specific run.
+
+1. [The parameter list](https://github.com/jcosborn/qex/blob/730d1ed6fa46db56c59799c845cd68d509524cf1/src/experimental/stagag.nim#L244-L266) starts with a time parameter followed by masses. [Force construction](https://github.com/jcosborn/qex/blob/730d1ed6fa46db56c59799c845cd68d509524cf1/src/experimental/stagag.nim#L318-L362) counts the gauge force for the gauge-only case and assigns separate counters to the fermion forces by mass. The mass-specific solves enter the differentiable tape.
+2. [The cost routines](https://github.com/jcosborn/qex/blob/730d1ed6fa46db56c59799c845cd68d509524cf1/src/experimental/stagag.nim#L1698-L1746) weight those counters by the mass ratio and use the total length given by step count times the time parameter. This is an operation-based surrogate. The training printout uses the current acceptance probability in the denominator. The separate measurement routine uses the running average. Averaging the first printout would generally differ from the second definition.
+3. [Reverse evaluation](https://github.com/jcosborn/qex/blob/730d1ed6fa46db56c59799c845cd68d509524cf1/src/experimental/stagag.nim#L1779-L1807) seeds the two Hamiltonians with opposite signs and traverses several tracks, including the [pseudofermion track](https://github.com/jcosborn/qex/blob/730d1ed6fa46db56c59799c845cd68d509524cf1/src/experimental/stagag.nim#L1461-L1465). The active gradient expression uses the derivative of acceptance only for increasing energy. It includes the derivative of the work proxy with respect to the masses. There is also an override for the time parameter when $\Delta H>10$ and flags to hold parameter groups fixed. This guard is implementation policy. The source does not supply a universal stability theorem for that threshold.
+4. [Decaying moments](https://github.com/jcosborn/qex/blob/730d1ed6fa46db56c59799c845cd68d509524cf1/src/experimental/stagag.nim#L1647-L1663) and [the parameter update](https://github.com/jcosborn/qex/blob/730d1ed6fa46db56c59799c845cd68d509524cf1/src/experimental/stagag.nim#L1809-L1834) normalize by a running root mean square and allow a separate rate for masses. [The training and subsequent measurement loops](https://github.com/jcosborn/qex/blob/730d1ed6fa46db56c59799c845cd68d509524cf1/src/experimental/stagag.nim#L2050-L2096) use a supplied update interval and rate decay, clear statistics and then run the second phase. A user-set training horizon and an Adam-type update do not constitute a probabilistic estimate of the value of another tuning trajectory.
+
+## What the measured dynamics add
+
+[Independent trajectory-length measurements](trajectory-length.md) illustrate why the powers of $\tau$ matter. In [Meyer et al., Tables 1, 3 and 4](https://arxiv.org/pdf/hep-lat/0606004#page=7), two-flavour Schrödinger-functional runs at $24^3\times32$ had similar acceptance near 90% for lengths 0.5 and 2. The midpoint effective decay constant had integrated times of 14(4) and 4.2(8) in MD units. The corresponding mass estimates were 9.5(2.5) and 6.8(1.5). The uncertainties and observable dependence matter. [Later SU(3) measurements](https://arxiv.org/pdf/2604.01287#page=6) also distinguish energy-density and squared-charge histories.
+
+These measurements are external evidence about the limitations of acceptance as a proxy. They do not retime the QEX examples. The count per accepted trajectory, cost per accepted MD unit, modeled random-walk displacement and observed uncertainty of a specified estimator can support different rankings. No universal ordering of integrators follows from these comparisons.
