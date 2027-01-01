@@ -46,6 +46,17 @@ On a GPU, mapping one thread to each site runs out of work as $V_c$ shrinks. The
 
 [The qc parameters](https://github.com/agrebe/qc/blob/cd93e2f8d41c67fcb966008cd122969628bc1668/global_params.h#L42-L88) tie built RHS width and null-space counts to storage, template-like specialization and block constraints. [Hierarchy controls](https://github.com/agrebe/qc/blob/cd93e2f8d41c67fcb966008cd122969628bc1668/mg_params.h#L29-L63) separate runtime choices and compile-time extents. [Driver setup](https://github.com/agrebe/qc/blob/cd93e2f8d41c67fcb966008cd122969628bc1668/driver.c#L38-L82) and [the solve path](https://github.com/agrebe/qc/blob/cd93e2f8d41c67fcb966008cd122969628bc1668/driver.c#L93-L139) distinguish even-odd transformation, reconstruction, normalization and profiling scope. Porting the idea to SIMT requires considering warp tiles, active RHS tails, register spills and compilation cost. Copying an AVX width would have no justification.
 
+## A transfer from reservoir simulation with a change of ranking
+
+[Schauerte and Nieto Castellanos, PASC26 P03](https://pasc-conference.org/pasc26/full-program/pasc-posters/) compare a purely algebraic multiscale construction with DDαAMG. [Schauerte et al., §§4–7, Tables 3–4](https://arxiv.org/pdf/2608.03515#page=12) supply a useful qualification to the preliminary comparison. Their AM-AMG uses local interpolation derived from the matrix and SAMG 2024. DDαAMG builds an adaptive basis using test vectors. Both precondition FGMRES for the **two-flavor Wilson Schwinger model in two dimensions**, with $U(1)$ links. The counts include repeated setup and use ten configurations with ten right-hand sides apiece at relative tolerance $10^{-10}$.
+
+| $\beta=4$, $1024^2$ volume | DDαAMG setup | DDαAMG total | AM-AMG setup | AM-AMG total | CG on normal equations |
+|---|---:|---:|---:|---:|---:|
+| $\lvert m_0-m_c\rvert=0.001$ | 234.0 | 1510.1 ± 83.5 | 17.6 | 1900.5 ± 211.1 | 3431.4 ± 295.6 |
+| $\lvert m_0-m_c\rvert=0.1$ | 216.0 | 403.9 ± 25.7 | 17.6 | 142.2 ± 15.1 | 149.3 ± 23.7 |
+
+The entries are **billions of operations**, with the reported deviations. Setup is a subset of each total. Near the critical mass the smaller AM-AMG setup cost coexists with a larger total. Farther away, AM-AMG has a lower mean total than DDαAMG and overlaps CG within the reported spread. On coarser lattices the authors also observe difficulty capturing low modes. Thus the relative conclusion depends on the mass regime even before amortization or machine performance enters. The paper discusses a complex QCD version as future work. These counts supply neither a four-dimensional QCD demonstration nor GPU timings.
+
 ## Decision that follows
 
 The first fork is whether the required source list and field lifetime can amortize the hierarchy. If so, compare a **joint** choice of ranks per level, block geometry, chiral basis size and precision, coarse solver and number of simultaneous sources. If not, retain unpreconditioned or Schwarz-preconditioned Krylov and other legal baselines. At equal requested output, include coarse time, failed convergence, setup, transfer and memory. Reject a shortcut only on a proved incompatibility or an applicable resource limit. A repeated observation of high cost is evidence about expected utility within that context, not a mathematical exclusion.
