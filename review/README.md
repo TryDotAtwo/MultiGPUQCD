@@ -18,6 +18,8 @@ The programme above is provisional. [Exact contraction demands](design-observabl
 
 [Time-resolved communication limits](design-timed-cut.md) derive an exact single-cut criterion with release times and deadlines and separate it from QUDA and Grid execution dependencies.
 
+[Delivery through intermediate nodes](design-relay-capacity.md) extends the communication analysis to several routes, staged production, finite relay memory and a common deadline. It traces the actual Grid placement and QUDA buffer constraints.
+
 ## Reading routes
 
 Start with [matched measurements](measured-comparisons.md) or [the software map](software-map.md). Identify [the physics](physics.md), [the scaling unit](scaling-units.md) and [the path to a distributed launch](execution-paths.md). For a simulation campaign connect [trajectory correctness](trajectory-code.md), [statistical error](statistics-and-master-fields.md) and [scheduling](campaign-groups.md).
