@@ -6,7 +6,7 @@ A nonlocal gluonic insertion can be contracted separately from the nucleon two-p
 
 ## What is behind a million measurements?
 
-[Alexandrou et al., Tables I–II and Figs. 1–4](https://arxiv.org/pdf/2310.01389#page=6) use a $2+1+1$ twisted-mass clover ensemble, $32^3\times64$, $a=0.0938(2)(3)$ fm and $m_\pi=260$ MeV. For **each** of five proton momenta from 0 to 1.67 GeV they report 1,134 configurations, 200 source positions and six joint orientations of the momentum and Wilson line, giving 1,360,800 measurements. The data share gauge fields, positions and a zero-momentum reference. This count is neither an inversion count nor an independent sample size.
+[Delmar et al., Tables I–II and Figs. 1–4](https://arxiv.org/pdf/2310.01389#page=6) use a $2+1+1$ twisted-mass clover ensemble, $32^3\times64$, $a=0.0938(2)(3)$ fm and $m_\pi=260$ MeV. For **each** of five proton momenta from 0 to 1.67 GeV they report 1,134 configurations, 200 source positions and six joint orientations of the momentum and Wilson line, giving 1,360,800 measurements. The data share gauge fields, positions and a zero-momentum reference. This count is neither an inversion count nor an independent sample size.
 
 The authors report multigrid for the propagators. For the gluonic insertion they study 25 combinations of smoothing of the field-strength tensor and of the Wilson line, including zero smoothing. The distinct roles of the two fields matter when comparing with a calculation using gradient flow for both.
 
