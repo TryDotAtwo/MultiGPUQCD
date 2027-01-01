@@ -1,0 +1,69 @@
+# Isospin density, two spectra and two routes to a sound speed
+
+The computationally demanding low modes in direct simulations are also the signal of charged-pion condensation. A later study measures a different spectrum in search of a pairing gap. A third route uses [thousands of pions at fixed charge](many-pions.md) and a thermodynamic reconstruction. The differences between their observables matter more than the shared use of a Krylov solver or the word *gap*.
+
+## Fix the conserved charge first
+
+Write $\Delta\mu=\mu_u-\mu_d$ with $\mu_u=-\mu_d$ for the light pair. A charged pion carries chemical potential $\Delta\mu$. In the convention of [Kogut and Sinclair, Eq. 1](https://arxiv.org/pdf/hep-lat/0202028#page=3) and [Abbott et al., Eq. 12](https://arxiv.org/pdf/2406.09273#page=5) the symbol $\mu_I$ denotes $\Delta\mu$. In [Brandt, Cuteri and Endrődi, §2.1](https://arxiv.org/pdf/2212.14016#page=4) it denotes $\Delta\mu/2$. The respective zero-temperature onsets at $m_\pi$ and $m_\pi/2$ describe the same condition. A density defined by differentiating pressure with respect to that study's $\mu_I$ also changes normalization. The product of the potential and its conjugate density is invariant under this change.
+
+[Son and Stephanov](https://arxiv.org/pdf/hep-ph/0005225) treat the dilute pion condensate and asymptotic Cooper pairing in different limits and conjecture a smooth connection. Opposite chemical potentials for degenerate light quarks give a positive measure in the setup below. Equal real chemical potentials at baryon density give a different determinant. The two ensembles cannot be substituted.
+
+## Direct simulations and the regulator
+
+On $8^4$ at $am=0.025$, [Kogut and Sinclair, §III and Fig. 1](https://arxiv.org/pdf/hep-lat/0202028#page=6) report 2,000 molecular-dynamics time units for each of 17 potentials from 0 to 2 at each of two sources, 0.0025 and 0.005. Their linear zero-source extrapolation supports a transition. Two source values alone do not test curvature.
+
+[Brandt, Endrődi and Schmalzbauer, Eqs. 5–11 and Fig. 2](https://arxiv.org/pdf/1712.08190#page=4) use physical $2+1$ flavours, twice stout-smeared staggered quarks, a tree-level Symanzik gauge action and a charged-pion source $\lambda$. With $A=D(+\Delta\mu/2)+m_{ud}$, the paired light determinant before the staggered root is
+
+$$
+\det {\cal M}_{ud}=\det(AA^\dagger+\lambda^2 I).
+$$
+
+They approximate the fractional powers with rational functions and split the light determinant using another source $\rho>\lambda$, in the manner of mass preconditioning. The regulator breaks the symmetry explicitly and controls the small singular values in the normal operator. On the $24^3\times6$ example at 113 MeV, the authors report **about an order of magnitude** slower inversion at the smallest source in the condensed phase. Larger force fluctuations required smaller MD steps, costing a further factor of 3–4. Fig. 2 plots mean CG counts. These are different mechanisms, with no device-count change or independent end-to-end speedup inferred. They also report occasional inversion breakdown for an attempted zero source, even at small chemical potential.
+
+### What the low modes buy
+
+* [Eqs. 20–22 and §IV.1](https://arxiv.org/pdf/1712.08190#page=8) use the limiting density of **singular values** of $A$ at zero. With the paper's normalization the pion condensate is $\pi\rho_{\rm sv}(0)/4$. The relation takes the thermodynamic limit before removing the source. Setting the source to zero directly in the finite-volume trace would lose the order parameter.
+* The group computed 50–150 low singular values per configuration by Krylov–Schur, fitting the integrated density divided by the singular-value cutoff. They used correlated fits with small covariance eigenvalues modified for stability, varied fit intervals and orders and weighted the fits by $\exp(-\chi^2_{\rm corr}/N_{\rm dof})$. The median and middle 68% summarize that histogram. This is their operational fit prescription, with no demonstrated Bayesian calibration. Approximately 100 modes sufficed for the reported valence improvement tests. The authors explicitly discuss dependence on observable, volume, spacing and source.
+* Sea reweighting is a separate step. [Fig. 3](https://arxiv.org/pdf/1712.08190#page=8) compares the leading approximation against the full determinant ratio on $8^4$, where the entire spectrum is accessible. They are strongly correlated. Residual source dependence, finite volume and truncation of the valence correction still require an extrapolation.
+* [The later light-mass study, Eqs. 3–6](https://arxiv.org/pdf/2512.05789) reuses 150 singular values to restore their **exact contributions** in the log reweighting factor while retaining an approximation for the rest. Three source values support multihistogram interpolation before a final linear extrapolation. The principal $24^3\times8$ series at $m_\pi=m_{\pi,\mathrm{phys}}/\sqrt{2}$ supports an almost vertical onset boundary through 142 MeV. Persistence at vanishing light mass is an inference.
+
+In the physical-mass paper the [continuum phase diagram, Figs. 9–10 and §VI](https://arxiv.org/pdf/1712.08190#page=12) gives a meeting point near $\Delta\mu/2=70(5)$ MeV. The preferred extrapolation excludes $N_t=6$ and includes $a^2$ effects. A fit including those data and higher powers gave a similar result with less stability. The deconfinement trend from the Polyakov loop was still based on $N_t=6$. The paper explicitly names the Regensburg GPU cluster and FUCHS and LOEWE in Frankfurt. It does not give the number of GPUs per spectrum or a decomposition of one gauge field in this account.
+
+## A similar mode count for a different operator
+
+[Cuteri et al., §§2–4](https://arxiv.org/pdf/2112.11113#page=4) ask whether the Bardeen–Cooper–Schrieffer gap can be inferred from the density of **complex Dirac eigenvalues**. Their study uses rooted physical-mass staggered ensembles, $N_t=6,12$, about 150 eigenvalues of smallest modulus from SLEPc Krylov–Schur and kernel density estimation. The theoretical relation for the squared gap refers to the origin in the massless, zero-temperature high-density limit. They instead evaluate the density at $m_{ud}+i0$ and explicitly acknowledge the extrapolation in interpretation. The observable responded to the Bose-condensation boundary. They could not separate a BEC–BCS crossover from growing cutoff effects.
+
+The Dirac matrix at nonzero potential is generally nonnormal. Eigenvalue moduli of $A$ cannot in general replace the square roots of eigenvalues of $A^\dagger A$. The earlier singular-value paper specifies the method but does not identify its software with the later SLEPc deployment. A source comparison shows why that distinction is consequential.
+
+| Inspected SLEPc path | Computation and limit of the comparison |
+|---|---|
+| [Krylov–Schur factorization](https://github.com/slepc/slepc/blob/e32ed2a502e1a8627f89ea28023dcf2e9fd562d5/src/eps/impls/krylov/krylovschur/krylovschur.c#L241-L273) | The ordinary Hermitian branch uses Lanczos. The non-Hermitian path uses Arnoldi. Harmonic extraction also affects dispatch. |
+| [Projected solve and restart](https://github.com/slepc/slepc/blob/e32ed2a502e1a8627f89ea28023dcf2e9fd562d5/src/eps/impls/krylov/krylovschur/krylovschur.c#L280-L303) and [convergence code](https://github.com/slepc/slepc/blob/e32ed2a502e1a8627f89ea28023dcf2e9fd562d5/src/eps/impls/krylov/epskrylov.c#L198-L227) | Solve and sort the projected problem, request synchronization, apply convergence and stopping callbacks, then determine how many vectors survive restart. Explicit residual calculation depends on the true-residual flag. A target count does not specify the number of matrix products, collective operations or converged pairs. |
+| [Cross-product SVD action](https://github.com/slepc/slepc/blob/e32ed2a502e1a8627f89ea28023dcf2e9fd562d5/src/svd/impls/cross/cross.c#L31-L42), [Hermitian problem setup](https://github.com/slepc/slepc/blob/e32ed2a502e1a8627f89ea28023dcf2e9fd562d5/src/svd/impls/cross/cross.c#L185-L205) and [singular values](https://github.com/slepc/slepc/blob/e32ed2a502e1a8627f89ea28023dcf2e9fd562d5/src/svd/impls/cross/cross.c#L264-L281) | A separate implementation can apply the matrix and its adjoint and extract singular values by square roots for the ordinary problem. This shows a possible code path. It is not evidence that the Regensburg calculation used that implementation. |
+
+These are source observations at a pinned revision. Neither study provides a run manifest connecting that revision to a GPU backend, a Krylov dimension or a communication trace.
+
+## How the pressure and sound speed were obtained
+
+| | Direct source scans | Fixed-charge spectroscopy |
+|---|---|---|
+| Input | [Brandt et al., §§2, 4, Appendix D and Table 3](https://arxiv.org/pdf/2212.14016#page=26). Physical $2+1$ staggered, $N_t=8,10,12$ for the thermal scan. Phase-diagram fields are reused. Up to five $\lambda$ values and three for the low-temperature series. | [Abbott et al., Table I and supplement](https://arxiv.org/pdf/2406.09273#page=5). Four $2+1$ clover ensembles, two spacings near 0.091 and 0.070 fm, pion masses 125–169 MeV, temperatures 14.7–22.8 MeV. |
+| Shared work | 500–2,000 trajectories per parameter set, measurements every fifth configuration, typically two or three chains. Plaquette autocorrelations mostly 5–10 MD units, occasionally around 20. The isospin density decorrelates faster in the reported data. | A family of charge correlators from each matrix decomposition, followed by energies and a low-temperature partition sum. Many chemical potentials share input fields and fitted energies. [Dynamic range and log estimators](many-pions.md) |
+| From data to derivatives | Extrapolate the source, interpolate the density, integrate to obtain pressure and differentiate the resulting thermodynamic functions. The nominal $T=0$ series actually uses 29 and 27 MeV ensembles and matches to chiral perturbation theory near onset. | Continuum and pion-mass fits propagate correlated uncertainties. The supplement omits a separate infinite-volume term after finding little resolved dependence outside the near-onset region, which is excluded from the model input below the stated lower cut. |
+| Machines | The authors report work on the Bielefeld GPU cluster and Goethe-HLR and acknowledge SuperMUC-NG access. | The paper reports use of OLCF and NERSC and acknowledges allocations including Marconi100. |
+
+[Direct Eq. 4.8](https://arxiv.org/pdf/2212.14016#page=14) gives peaks in $c_s^2$ of 0.55(3) and 0.57(3) near $\Delta\mu/(2m_\pi)=0.76(4)$ and 0.78(5) at the two low-temperature spacings. In contrast, at 120 MeV the $N_t=12$ data did not reach $1/3$ over their scanned interval. The authors discuss a possible shift of the peak. The continuum low-temperature fixed-charge analysis also finds a region above $1/3$. It cannot settle the separate finite-temperature question. Neither measurement establishes a universal sound-speed ceiling or the value at equal quark chemical potentials.
+
+## Bounds, model dependence and a second source of information on pairing
+
+[Abbott et al., Fig. 2](https://arxiv.org/pdf/2406.09273#page=4) subtract a perturbative pressure without pairing from the lattice pressure and infer a gap consistent with perturbative estimates for $\Delta\mu=1.5$–3.25 GeV. The inference depends on perturbation theory in that range. The inability to locate a crossover using a finite-temperature complex spectrum addresses a different question.
+
+Their [supplement, Figs. 12–14](https://arxiv.org/pdf/2406.09273#page=15) compares Gaussian-process combinations of chiral, lattice and perturbative information. Without lattice constraints, a prior correlation length of 0.3 in their log coordinate leaves a prior-dominated middle region. Raising it to 0.6 narrows the band but produces a curve inconsistent with the lattice data. A variant without the perturbative gap also creates tension in the matching region. The prior sensitivity test is part of inference of the physical equation of state, separate from runtime parameter selection.
+
+[Cohen's pressure inequality](https://arxiv.org/pdf/hep-ph/0304024) for the degenerate light pair gives $Z_B(\mu_B)\le Z_I(\Delta\mu=2\mu_B/N_c)$ at matched temperature, with extra heavy flavours allowed under the stated restriction on their chemical potentials. The inequality is rigorous. The **numerical position** of the exclusion boundary in [Abbott et al., Fig. 4](https://arxiv.org/pdf/2406.09273#page=6) inherits the data and interpolation uncertainties. A [later chiral-model reproduction of a sound-speed peak](https://arxiv.org/pdf/2612.06786) includes asymptotic and reference-peak constraints. It supplies a possible description of the shape, not a new lattice ensemble.
+
+## A leading QED correction changes what must be measured
+
+[Huang et al., §§3–5](https://arxiv.org/pdf/2611.31087#page=5) reuse pure-QCD $24^3\times6$ configurations at about 113 MeV to estimate the second derivative of the free energy in the electric coupling. A planar stochastic source samples connected current pairs. The point-split current crossing the source plane needs separate bond assignments and a third inversion per noise. Independent noise pairs remove self-contractions from the disconnected estimator. They also include the tadpole. Projected comparisons with point and wall sources agree within errors on the same ensemble.
+
+The available momenta only cover a slice. Two completions of the unmeasured corner of the Brillouin zone give a similar rise near condensation but differ in magnitude. The authors also found comparable signal with point sources. This is a single-spacing, as yet unrenormalized estimate. Neither the projected checks nor the rise establishes the order of a transition in fully dynamical QCD plus QED.
