@@ -478,6 +478,9 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [What fixes the slope at zero frequency?](electric-conductivity.md) Three analyses share a vector correlator. FASTSUM tests the effect of thinning Euclidean times.
 * [Conductivity along and across a magnetic field](magnetoconductivity.md) Weak and strong fields separate a longitudinal signal, failed transverse extractions and cutoff effects in the inferred relaxation time.
 * [Which chiral current is measured?](chiral-currents.md) A conserved insertion changes the equilibrium result. Local profiles, separated-time correlators and the reversed source measure different responses.
+* [What changes when a lattice kernel enters jet evolution?](jet-kernel.md) Soft and hard contributions, shared EQCD data, negative short-distance values and the finite-medium rate code.
+* [Quark broadening and entropy density](jet-normalization.md) Follow a factor of two through three published conventions, from the scattering coefficient to the Euclidean operator.
+* [SIMULATeQCD and the thermal matrix element](jet-flow.md) A GPU campaign, the actual time-slice reduction, discretization choices and the scale uncertainty in the final estimate.
 * [Axial feedback and time windows](axial-window.md) A finite-window Ward inequality and a joint flavor constraint distinguish short-time intensity from long-time diffusion.
 * [Classical time and scale matching](classical-rate.md) Langevin refresh, conductivity, high-occupancy evolution and the variance of a global jump count.
 * [Real-time simulations of the Glasma](glasma-dynamics.md) Which transitions strict boost invariance removes, curraun on GPUs, longitudinal MPI and nonmonotone increments.
