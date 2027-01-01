@@ -167,6 +167,8 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Which field does a fused HISQ force differentiate?](hisq-fusion.md) Two hidden ordering conditions traced through PyQUDA, MILC and QUDA, with a flat-link residual witness.
 * [Charm mass and Naik conventions](naik-mass.md) Resolve two historical ensemble coefficients and construct commuting operators for which the first Krylov space misses the second inverse.
 * [From LUMI-G tuning histories to the next tmLQCD call](tm-tuning.md) The retained set, printed optimum, solver output and communicator-wide timing have different roles.
+* [Search cost, reuse and statistical stopping](search-cost.md) Adjacent measurements from kernel and application search, prior warm starts, failure handling and the assumptions of Bayesian stopping results.
+* [What is automatic in a lattice calculation?](adaptation-evidence.md) Follow candidate eligibility, search, pruning and the state used by the next real call across five lattice studies.
 * [Sparse-propagator request ordering in GPT](gpt-cache.md) Source permutation, effective capacity, entry traffic and a family where a correct reorder incurs unbounded extra line loads.
 
 ### Solvers and multigrid
@@ -299,6 +301,8 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 ### Flow and differentiated observables
 
 * [When adding an output changes the charge](flow-observables.md) Three analytical fields or output selections distinguish cache reuse across operators, insufficient halo depth and shared scratch storage.
+* [Perturbative series with dynamical fermions](nspt.md) APEmille processor-seconds, GridNSPT twisted inverses and stochastic instabilities that limit the retained plaquette order.
+* [Twisted volume reduction at large colour number](volume-reduction.md) Broken symmetries, a four-P100 trajectory test, precision of a flowed coupling and independent GPU solves in one-site spectroscopy.
 * [Adaptive and fixed gradient flow](flow-integration.md) Why the preferred integrator changes with the flow horizon, and how five applications handle stage costs, reductions and tolerances.
 * [A three-field adaptive flow schedule](flow-storage.md) Field-copy and halo accounting, a constructive packing bound with rollback, and how the rank of future stage combinations controls reuse.
 * [Gauge history for adjoint flow](adjoint-replay.md) A fixed-slot quadratic family in QUDA, a constructive binomial alternative and a weighted break-even test.
