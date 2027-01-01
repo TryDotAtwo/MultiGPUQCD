@@ -366,6 +366,8 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 ### Storage and campaign scheduling
 
 * [From ILDG and QIO to a different reader grid](io-layout.md) Compare Lemon and parallel HDF5 at application scale and count chunk intersections and file runs exactly.
+* [Which ensembles can be reused?](ensemble-release.md) Contrast the ILDG 2.0 service and published archive records with physical weights, missing trajectories, source counts and release plans.
+* [What survives compression?](field-compression.md) Trace link reconstruction, mixed-precision eigensystems, sparse propagators and lossy storage of measured correlators.
 * [Two ways to change a plaquette in HDF5](qdp-hdf5.md) Derive the selected slab and pointer stride in QDP++ and contrast a separate coordinate-order discrepancy.
 * [Which sources survive a subspace cache hit?](grid-replay.md) Follow Grid's random fields across reloads and separate an operator cache from HMC restart state.
 * [Four-node tasks at machine scale](campaign-groups.md) Compare METAQ and mpi_jm timelines, Sierra and Summit throughput, productive occupancy and grouping over the remaining workload.
