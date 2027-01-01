@@ -104,6 +104,8 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Native openQCD, openQxD and tmLQCD](openqcd-and-tuning.md) Solver port versus dynamical use, Bayesian optimization, and a trace of the residual check from CUDA to the log parser.
 * [Qlua in the stack and in proton structure](qlua.md) Layout callbacks, solver return values and shared correlators in two distinct measurements.
 * [From Python to a distributed HMC step](quda-interfaces.md) Lyncs profiles, MPI versus Dask, collective energies and acceptance, and which PyQUDA grid policy actually runs.
+* [BQCD through the r399 branch](bqcd.md) Identify actual HMC solver calls, absolute and relative stopping, and CPU scaling from Blue Gene/P to XC40.
+* [NISSA and OpenStaPLE](nissa.md) Separate an early two-GPU comparison, Blue Gene/Q trajectories, later twisted-clover dispatch and production for the chiral line.
 * [Kokkos and OpenMP](portable-kernels.md) Team coverage, effective bandwidth, compiler behavior and the transfer limits of miniature applications.
 * [SYCL and representation](sycl-and-representation.md) Changing the data representation changes backend comparisons. Separate experimental ports from defaults.
 * [Accelerator ports](accelerator-ports.md) AMD, Intel and other runtime paths, with a study of what an HMC comparison includes.
