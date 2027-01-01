@@ -6,6 +6,10 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 
 Read the [comparative synthesis](synthesis.md) for the mathematics, production comparisons, conflicting evidence and limits of coverage. The [ranked research programme](programme.md) connects the findings to five hypotheses and the evidence that would change their priority.
 
+## Reassessing the design hypotheses
+
+The programme above is provisional. [Exact contraction demands](design-observable-bound.md) show when adaptive queries cannot eliminate solves. [LapH archive reuse](design-projected-reuse.md) follows the actual source signs, projections, record layout and batch boundaries that determine whether the mathematical saving reaches execution.
+
 ## Reading routes
 
 Start with [matched measurements](measured-comparisons.md) or [the software map](software-map.md). Identify [the physics](physics.md), [the scaling unit](scaling-units.md) and [the path to a distributed launch](execution-paths.md). For a simulation campaign connect [trajectory correctness](trajectory-code.md), [statistical error](statistics-and-master-fields.md) and [scheduling](campaign-groups.md).
