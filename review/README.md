@@ -92,6 +92,8 @@ Start with [the library design](library.md), [matched measurements](measured-com
 * [Magnetic insertions](magnetic-lines.md) Reuse ordered products or contract all separations by transforms while retaining temporal winding.
 * [HISQ solver reuse and HVP](milc-hvp-scope.md) Derive two multigrid crossovers and distinguish propagator tasks from wall sources and eigenpairs.
 * [Kaon kinematics and a change in resource cost](kaon-campaign.md) Separate periodic and G-parity calculations, trajectory time and node-hours, and the split-grid measurement stage.
+* [Heavy quarks with an initial time](heavy-evolution.md) FASTNRQCD, Chroma and thermal B mesons. Separate source parallelism, wall identity, gauge copies and time dependence.
+* [Eliminating contracted sink fields](sink-bank.md) A common spectral product and finite shell coefficients for a family of widths, including the excited profile.
 
 ### Software and portable implementations
 
@@ -167,6 +169,7 @@ Start with [the library design](library.md), [matched measurements](measured-com
 * [Staggered and domain-wall solvers](hisq-domain-wall.md) Kähler–Dirac blocking, rational shifts, alternative 5D coarsenings, split grids and convergence checks.
 * [What many sources share](krylov-and-eigenvectors.md) Separate batched, block, shifted and split-grid approaches, deflation and spectral measurements.
 * [Accuracy and synchronization](precision-and-reductions.md) Residual definitions, local errors, lower precision, mixed arithmetic and collective wait times.
+* [Which residual protects a distant correlator?](distance-metric.md) A source-dependent bound after unweighting and a free Wilson family separating two adjoints in QUDA.
 * [What did the HMC multigrid refresh save?](quda-tracking.md) Separate setup policies, ordinary and nested GCR counters and four endpoint solves in a comparison of five trajectories.
 * [Tracking after checkerboarding](tracking-geometry.md) A free Wilson counterexample to orthogonality after parity restriction, the odd lift and the role of a forecast rotation.
 * [Which Krylov vectors reach a tracked subspace?](tracking-krylov.md) Derive the CG recording convention, contrast GCR residual histories and count storage that escapes the nominal pool cap.
