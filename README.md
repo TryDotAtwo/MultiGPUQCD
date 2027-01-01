@@ -1,6 +1,6 @@
 # MultiGPUQCD
 
-[Read the literature and software review](review/README.md) · [Compare published measurements](review/measured-comparisons.md) · [Explore the software map](review/software-map.md)
+[Read the synthesis](review/synthesis.md) · [Research priorities](review/programme.md) · [Browse the evidence](review/README.md) · [Compare published measurements](review/measured-comparisons.md) · [Explore the software map](review/software-map.md)
 
 ## Lattice QCD across GPUs and nodes
 
