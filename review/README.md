@@ -6,6 +6,12 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 
 Read the [comparative synthesis](synthesis.md) for the mathematics, production comparisons, conflicting evidence and limits of coverage. The [ranked research programme](programme.md) connects the findings to five hypotheses and the evidence that would change their priority.
 
+## From literature to comparative analysis
+
+The literature collection closes with the [indexed corpus](https://github.com/TryDotAtwo/MultiGPUQCD/tree/85a2739d554b67e45d4d273deb9b424ff120c6b5/review) and the targeted additions linked here. The remaining limitations concern matched evidence. Published measurements rarely hold the estimator, accepted error, machine participation, setup reuse and simultaneous traffic fixed together. Code inspection resolves reachability but cannot recover missing timing or uncertainty records.
+
+[Many sources from the physics request to the matrix instruction](analysis-many-sources.md) compares the strongest available controls for batching, block Krylov methods and dense operations. It gives a necessary rank bound for simultaneous residual targets and identifies when source compression cannot help.
+
 ## Reassessing the design hypotheses
 
 The programme above is provisional. [Exact contraction demands](design-observable-bound.md) show when adaptive queries cannot eliminate solves. [LapH archive reuse](design-projected-reuse.md) follows the actual source signs, projections, record layout and batch boundaries that determine whether the mathematical saving reaches execution.
