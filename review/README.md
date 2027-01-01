@@ -100,6 +100,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Kaon kinematics and a change in resource cost](kaon-campaign.md) Separate periodic and G-parity calculations, trajectory time and node-hours, and the split-grid measurement stage.
 * [Neutral-kaon mixing and the split in the bag parameters](kaon-mixing.md) The same hadronic data, competing intermediate schemes, a revised anomalous dimension and overlapping ensembles change the interpretation of the disagreement.
 * [Rare decays and neutral-kaon mixing](rare-weak.md) Compare error reduction before fitting, evidence for the sign of a form factor, reuse across observables and a missing counterterm calculation.
+* [Long-distance neutral charm mixing](charm-mixing.md) Counted kaon propagators, proposed charm contractions and the ordered limits in a spectral calculation.
 * [Heavy quarks with an initial time](heavy-evolution.md) FASTNRQCD, Chroma and thermal B mesons. Separate source parallelism, wall identity, gauge copies and time dependence.
 * [Heavy-meson form factors](heavy-recoil.md) Recoil and mass coverage across three actions, disputed continuum fits for scalar currents and two overlapping blinded programs.
 * [Inclusive charm widths and moments](inclusive-charm.md) Matched flavor coefficients, disconnected diagrams, finite-volume evidence, Chebyshev bounds and released bootstrap samples.
@@ -399,6 +400,9 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Truncating a spectral reconstruction](spectral-truncation.md) Consecutive and cumulative mode tests, whitening and joint interpretation of mock-data pulls.
 * [How rmsd and pyspec select a reconstruction](spectral-codes.md) Fixed and fitted regulators, time correlations, plateau selection and the error returned to the caller.
 * [Positive spectral measures in LSDensities](spectral-certificates.md) A dual bound, the periodic mass convention, covariance calibration and numerical conditions on the kernel.
+* [Transforming a smeared spectrum](spectral-smearing.md) Fixed centers and fixed widths, modeled noise from 12 to 40 points, and the upper endpoint in transker.
+* [Integral transforms for discrete and incomplete data](spectral-transforms.md) Regular sampling, cutoff improvement and missing late times have different hypotheses.
+* [Smearing and finite spatial volume](spectral-volume.md) Two derivations of a leading vector-channel term and a model where the width controls the exponential scale.
 * [Which uncertainty survives positivity?](spectral-noise.md) Published calibration tests, a coverage failure and a sharp robust two-time bound using simultaneous uncertainty in the measured matrices.
 
 ### Gauge fixing and electromagnetism
