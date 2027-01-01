@@ -101,6 +101,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Rare decays and neutral-kaon mixing](rare-weak.md) Compare error reduction before fitting, evidence for the sign of a form factor, reuse across observables and a missing counterterm calculation.
 * [Heavy quarks with an initial time](heavy-evolution.md) FASTNRQCD, Chroma and thermal B mesons. Separate source parallelism, wall identity, gauge copies and time dependence.
 * [Heavy-meson form factors](heavy-recoil.md) Recoil and mass coverage across three actions, disputed continuum fits for scalar currents and two overlapping blinded programs.
+* [Currents with a two-hadron final state](multihadron-decays.md) Two opposing factors of two in a radiative transition, partial-wave mixing and the dipion mass dependence of a weak decay.
 
 ### Software and portable implementations
 
@@ -334,6 +335,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 
 * [Which states survive compression?](distillation.md) LapH, profiles, fixed grids, sparse sampling and a cost boundary for wavelet contractions at fixed precision.
 * [From an eigenvector to an output column](distillation-code.md) QUDA-LapH, EasyDistillation with PyQUDA, Hadrons and Grid. Source packing, staging, collectives and liveness.
+* [Keeping local currents unsmeared](local-current-fields.md) What 500 TB measures on Tursa, how Hadrons partitions files and where two noise indexing conventions differ.
 * [Restoring components outside the smooth subspace](blending.md) Weights for repeated noise labels, inversion accounting and a QR alternative to per-pair synchronization.
 * [When a contraction fits only if its path is generated](contraction-planning.md) ConCorD's candidate filters, a triton memory reversal, cache semantics, numerical fallback and batching.
 * [Redstar and the sign of multi-GPU scaling](redstar.md) Counterexamples on the same host, conflicting traffic series, MemHC, MICCO and scheduling a shared DAG.
@@ -347,6 +349,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Which space does the operator basis span?](operator-bases.md) Compare opbasis, MHI and OpTion in source and trace projection coefficients to a Kπ resonance.
 * [Two-meson workloads](pion-scattering.md) One-end, stochastic LapH and exact distillation, current construction, the cost of recomputing eigenvectors and what survives in public data.
 * [From levels to the ρ and K*](vector-poles.md) Pole and real-axis definitions on the same samples, window sampling, cutoff estimates and a discrepancy within one version.
+* [Timelike pion and kaon form factors](timelike-forms.md) Reused current insertions, a 160 versus 162 discrepancy, coupled-channel covariance and the order of spectral limits.
 * [Pion scattering near threshold](pion-threshold.md) G-parity and periodic boxes, support of precision corrections and a change of ordering between thermal subtractions.
 * [What resolves a scalar pole?](scalar-poles.md) Crossed channels, quark masses and two different ambiguities in the σ and κ analyses.
 * [From a quantization condition to a numerical root](quantization-software.md) TwoHadronsInBox and AmPyL in source, including compiled spin limits, determinants, kernel selection and root filtering.
