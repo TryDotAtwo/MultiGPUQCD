@@ -475,6 +475,9 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Heavy-quark diffusion](heavy-diffusion.md) Compare currents with force insertions, magnetic matching, shared dynamical fields and the limits taken at each temperature.
 * [Bulk viscosity and sum rules](bulk-sum-rules.md) The sound pole, high-frequency cancellation and reanalysis of near-transition data.
 * [Viscosity from multilevel and GPU studies](viscosity.md) Temperature, spectral width and entropy normalization, with an implementation trace and full-QCD status.
+* [What fixes the slope at zero frequency?](electric-conductivity.md) Three analyses share a vector correlator. FASTSUM tests the effect of thinning Euclidean times.
+* [Conductivity along and across a magnetic field](magnetoconductivity.md) Weak and strong fields separate a longitudinal signal, failed transverse extractions and cutoff effects in the inferred relaxation time.
+* [Which chiral current is measured?](chiral-currents.md) A conserved insertion changes the equilibrium result. Local profiles, separated-time correlators and the reversed source measure different responses.
 * [Axial feedback and time windows](axial-window.md) A finite-window Ward inequality and a joint flavor constraint distinguish short-time intensity from long-time diffusion.
 * [Classical time and scale matching](classical-rate.md) Langevin refresh, conductivity, high-occupancy evolution and the variance of a global jump count.
 * [Real-time simulations of the Glasma](glasma-dynamics.md) Which transitions strict boost invariance removes, curraun on GPUs, longitudinal MPI and nonmonotone increments.
