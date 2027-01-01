@@ -18,6 +18,8 @@ The literature collection closes with the [indexed corpus](https://github.com/Tr
 
 [Learning at fixed physical targets](analysis-learning.md) compares corrected measurements, changes of sampling law and inverse setup, including analytic alternatives and failures of coverage.
 
+[Slow modes and sector information](analysis-dynamics.md) distinguishes rare events, trapped chains and measurement loss, then compares trajectory, metric and refresh choices.
+
 ## Reassessing the design hypotheses
 
 The programme above is provisional. [Exact contraction demands](design-observable-bound.md) show when adaptive queries cannot eliminate solves. [LapH archive reuse](design-projected-reuse.md) follows the actual source signs, projections, record layout and batch boundaries that determine whether the mathematical saving reaches execution.
