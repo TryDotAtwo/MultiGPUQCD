@@ -4,48 +4,49 @@ This is a critical scoping review of calculations with lattice gauge fields. The
 
 ## Reading routes
 
-Start with [the library design](library.md), [matched measurements](measured-comparisons.md) or [how the software divides the work](software-map.md). For a specific calculation identify [the fixed physics](physics.md) and [the scaling unit](scaling-units.md). Follow [the path to a distributed launch](execution-paths.md) and [the cost of choosing a plan](decision-value.md). For a simulation campaign connect [trajectory correctness](trajectory-code.md), [statistical error](statistics-and-master-fields.md) and [scheduling](campaign-groups.md). The [evidence conventions](#how-to-interpret-the-evidence) apply across sections.
+Start with [matched measurements](measured-comparisons.md) or [the software map](software-map.md). Identify [the physics](physics.md), [the scaling unit](scaling-units.md) and [the path to a distributed launch](execution-paths.md). For a simulation campaign connect [trajectory correctness](trajectory-code.md), [statistical error](statistics-and-master-fields.md) and [scheduling](campaign-groups.md).
+
+The [evidence conventions](#how-to-interpret-the-evidence) distinguish measurements, source inspection and interpretation. Some technical notes also derive bounds or discuss hypothetical cases. The [project proposals and exploratory appendices](#supplementary-analysis-and-proposals) are separate from the published findings.
 
 1. [Starting points](#starting-points)
-2. [Deriving plans from the problem](#deriving-plans-from-the-problem)
-3. [Measured campaigns and scaling limits](#measured-campaigns-and-scaling-limits)
-4. [Production ensembles and measurements](#production-ensembles-and-measurements)
-5. [Software and portable implementations](#software-and-portable-implementations)
-6. [Communication and placement](#communication-and-placement)
-7. [Execution policies and local kernels](#execution-policies-and-local-kernels)
-8. [Solvers and multigrid](#solvers-and-multigrid)
-9. [Overlap and domain walls](#overlap-and-domain-walls)
-10. [Twists and coarse operators](#twists-and-coarse-operators)
-11. [Stencil alternatives and analytic bounds](#stencil-alternatives-and-analytic-bounds)
-12. [Evolution and forces](#evolution-and-forces)
-13. [Clover formulations and external fields](#clover-formulations-and-external-fields)
-14. [Determinant corrections and spectral tests](#determinant-corrections-and-spectral-tests)
-15. [Sampling rare sectors and topology](#sampling-rare-sectors-and-topology)
-16. [Flow and differentiated observables](#flow-and-differentiated-observables)
-17. [Measurements and stochastic estimation](#measurements-and-stochastic-estimation)
-18. [Contractions and spectroscopy](#contractions-and-spectroscopy)
-19. [Vacuum polarization and spectral reconstruction](#vacuum-polarization-and-spectral-reconstruction)
-20. [Gauge fixing and electromagnetism](#gauge-fixing-and-electromagnetism)
-21. [Storage and campaign scheduling](#storage-and-campaign-scheduling)
-22. [Reliability and energy](#reliability-and-energy)
-23. [Density derivatives](#density-derivatives)
-24. [Canonical and imaginary chemical potentials](#canonical-and-imaginary-chemical-potentials)
-25. [Real density and criticality](#real-density-and-criticality)
-26. [Complex Langevin and finite volume pairing](#complex-langevin-and-finite-volume-pairing)
-27. [Thermal rates and real time](#thermal-rates-and-real-time)
-28. [Learned estimators and local controls](#learned-estimators-and-local-controls)
-29. [Transformed dynamics and defect flows](#transformed-dynamics-and-defect-flows)
-30. [Learned actions and sector proposals](#learned-actions-and-sector-proposals)
-31. [Learned solvers and inverse approximations](#learned-solvers-and-inverse-approximations)
-32. [Plaquette variables and local refinement](#plaquette-variables-and-local-refinement)
-33. [Diffusion and population sampling](#diffusion-and-population-sampling)
-34. [Fourier dynamics and momentum refresh](#fourier-dynamics-and-momentum-refresh)
-35. [Gauge metrics and coordinates](#gauge-metrics-and-coordinates)
-36. [Extended trajectories and measurements](#extended-trajectories-and-measurements)
+2. [Measured campaigns and scaling limits](#measured-campaigns-and-scaling-limits)
+3. [Production ensembles and measurements](#production-ensembles-and-measurements)
+4. [Software and portable implementations](#software-and-portable-implementations)
+5. [Communication and placement](#communication-and-placement)
+6. [Execution policies and local kernels](#execution-policies-and-local-kernels)
+7. [Solvers and multigrid](#solvers-and-multigrid)
+8. [Overlap and domain walls](#overlap-and-domain-walls)
+9. [Twists and coarse operators](#twists-and-coarse-operators)
+10. [Stencil alternatives and analytic bounds](#stencil-alternatives-and-analytic-bounds)
+11. [Evolution and forces](#evolution-and-forces)
+12. [Clover formulations and external fields](#clover-formulations-and-external-fields)
+13. [Determinant corrections and spectral tests](#determinant-corrections-and-spectral-tests)
+14. [Sampling rare sectors and topology](#sampling-rare-sectors-and-topology)
+15. [Flow and differentiated observables](#flow-and-differentiated-observables)
+16. [Measurements and stochastic estimation](#measurements-and-stochastic-estimation)
+17. [Contractions and spectroscopy](#contractions-and-spectroscopy)
+18. [Vacuum polarization and spectral reconstruction](#vacuum-polarization-and-spectral-reconstruction)
+19. [Gauge fixing and electromagnetism](#gauge-fixing-and-electromagnetism)
+20. [Storage and campaign scheduling](#storage-and-campaign-scheduling)
+21. [Reliability and energy](#reliability-and-energy)
+22. [Density derivatives](#density-derivatives)
+23. [Canonical and imaginary chemical potentials](#canonical-and-imaginary-chemical-potentials)
+24. [Real density and criticality](#real-density-and-criticality)
+25. [Complex Langevin and finite volume pairing](#complex-langevin-and-finite-volume-pairing)
+26. [Thermal rates and real time](#thermal-rates-and-real-time)
+27. [Learned estimators and local controls](#learned-estimators-and-local-controls)
+28. [Transformed dynamics and defect flows](#transformed-dynamics-and-defect-flows)
+29. [Learned actions and sector proposals](#learned-actions-and-sector-proposals)
+30. [Learned solvers and inverse approximations](#learned-solvers-and-inverse-approximations)
+31. [Plaquette variables and local refinement](#plaquette-variables-and-local-refinement)
+32. [Diffusion and population sampling](#diffusion-and-population-sampling)
+33. [Fourier dynamics and momentum refresh](#fourier-dynamics-and-momentum-refresh)
+34. [Gauge metrics and coordinates](#gauge-metrics-and-coordinates)
+35. [Extended trajectories and measurements](#extended-trajectories-and-measurements)
+36. [Supplementary analysis and proposals](#supplementary-analysis-and-proposals)
 
 ### Starting points
 
-* [What MultiGPUQCD should derive from a calculation](library.md) A proposed design connecting physical inputs, provable transformations and automatic choices over the work left on a machine.
 * [What changed the cost of a lattice calculation?](measured-comparisons.md) Matches trajectory, application, allocation and throughput results to their physical denominator.
 * [Where the choice is made in lattice software](software-map.md) Compares applications, solvers, generators, contractions and workflows by the decisions they expose.
 * [What does “scales” mean?](scaling-units.md) Worked strong, weak and campaign comparisons, including a change of ranking and the effect of the reference allocation.
@@ -53,18 +54,6 @@ Start with [the library design](library.md), [matched measurements](measured-com
 * [Which physical problem is being solved?](physics.md) Actions, symmetries, boundary conditions, thermal and precision observables, and the meaning of an accuracy claim.
 * [How the main paths diverged](history.md) Original multi-GPU experiments, adverse results and how later work followed them.
 * [From device time to an error bar](statistics-and-master-fields.md) Statistical and numerical stability, covariance windows, fixed topology and the volume needed for a master field.
-* [What is another measurement worth?](decision-value.md) Online knowledge gradient, QCD decision examples and sharp upper bounds for two plans and finite scenarios without a fitted prior.
-
-### Deriving plans from the problem
-
-* [Finding a real or quaternionic form](symmetry-discovery.md) A constructive linear test with a maximum-rank proof under explicit constraints, including reducible and nonnormal operators.
-* [Counting solves for a whole source space](symmetry-solves.md) Exact counts with an antiunitary symmetry, the real adjoint and the two reduction paths in Grid_meas.
-* [Changing a basis of stochastic sources](source-frames.md) An exact conditional variance for fixed-column frames and a signed graph for two signatures with the same inversion count.
-* [Where to differentiate a distributed calculation](action-compiler.md) What GPT, Gaugefields.jl, Enzyme and xDSL derive, and why a change to the forward kernel changes reverse communication.
-* [Which plans can reach selection?](plan-generation.md) Compare algebra generation, scheduling and cache behavior. A shared materialization can defeat every single-consumer improvement.
-* [A common layout question from registers to nodes](layout-owners.md) Exact logical arrivals with replication, a regular-layout count and the limits of reducing movement to time.
-* [Choosing a process grid and vector layout together](joint-geometry.md) QEX and NISSA illustrate two obstructions. An integral flow solves a hierarchical model, with a separate bound for uncertain prices.
-* [When can a slower prefix be removed?](continuation-value.md) Physical state and information both affect replacement. A weighted deficiency bound prices a missing observation over future decisions.
 
 ### Measured campaigns and scaling limits
 
@@ -93,7 +82,6 @@ Start with [the library design](library.md), [matched measurements](measured-com
 * [HISQ solver reuse and HVP](milc-hvp-scope.md) Derive two multigrid crossovers and distinguish propagator tasks from wall sources and eigenpairs.
 * [Kaon kinematics and a change in resource cost](kaon-campaign.md) Separate periodic and G-parity calculations, trajectory time and node-hours, and the split-grid measurement stage.
 * [Heavy quarks with an initial time](heavy-evolution.md) FASTNRQCD, Chroma and thermal B mesons. Separate source parallelism, wall identity, gauge copies and time dependence.
-* [Eliminating contracted sink fields](sink-bank.md) A common spectral product and finite shell coefficients for a family of widths, including the excited profile.
 
 ### Software and portable implementations
 
@@ -304,6 +292,7 @@ Start with [the library design](library.md), [matched measurements](measured-com
 * [Corrected solves and low modes](corrected-measurements.md) When the correction reverses an estimator ranking, eigenvector storage and executable paths for HVP.
 * [Periodic distance coloring](probing-geometry.md) A counterexample at the seam, a minimum within the linear rule, and variance identities for randomized masks.
 * [Choosing stochastic trace estimators](trace-estimation.md) Costed comparisons, adverse results, displaced masks in code, and allocation at a prescribed error.
+* [Does dilution pay for disconnected loops?](loop-queries.md) Fixed-field variance, gauge noise and GPU-node cost for scalar and axial charges, with the Hadrons source path.
 * [Mixed levels in a two-point function](projected-correlators.md) Check transfer dimensions, retain off-diagonal contributions and project time-dependent insertions.
 * [Reusing polynomials across right-hand sides](reused-polynomials.md) A100 trace timings, failed seed solves, an isotropic-noise counterexample and correction paths.
 * [A sign and a basis in disconnected vector loops](one-end-sign.md) Resolve two insertion orders in kaon and HVP equations. A finite SU(3) field separates them from an unrotated contraction.
@@ -549,6 +538,21 @@ Start with [the library design](library.md), [matched measurements](measured-com
 * [Partial momentum refresh, Kramers dynamics and a disagreement resolved](kramers-hmc.md) Distinguishes cost per decorrelated observable from trajectory count and follows later comparisons back to the original data.
 * [Trajectory length can reverse a comparison](trajectory-length.md) Connects acceptance, autocorrelations, polarization and competing trajectory selection rules.
 * [Recycling intermediate gauge fields without changing the chain](recycling-hmc.md) Distinguishes a valid prefix estimator from an endpoint acceptance argument with an explicit counterexample.
+
+### Supplementary analysis and proposals
+
+* [What MultiGPUQCD should derive from a calculation](library.md) A proposed design connecting physical inputs, provable transformations and automatic choices over the work left on a machine.
+* [What is another measurement worth?](decision-value.md) Online knowledge gradient, QCD decision examples and sharp upper bounds for two plans and finite scenarios without a fitted prior.
+* [Finding a real or quaternionic form](symmetry-discovery.md) A constructive linear test with a maximum-rank proof under explicit constraints, including reducible and nonnormal operators.
+* [Counting solves for a whole source space](symmetry-solves.md) Exact counts with an antiunitary symmetry, the real adjoint and the two reduction paths in Grid_meas.
+* [Changing a basis of stochastic sources](source-frames.md) An exact conditional variance for fixed-column frames and a signed graph for two signatures with the same inversion count.
+* [Where to differentiate a distributed calculation](action-compiler.md) What GPT, Gaugefields.jl, Enzyme and xDSL derive, and why a change to the forward kernel changes reverse communication.
+* [Which plans can reach selection?](plan-generation.md) Compare algebra generation, scheduling and cache behavior. A shared materialization can defeat every single-consumer improvement.
+* [A common layout question from registers to nodes](layout-owners.md) Exact logical arrivals with replication, a regular-layout count and the limits of reducing movement to time.
+* [Choosing a process grid and vector layout together](joint-geometry.md) QEX and NISSA illustrate two obstructions. An integral flow solves a hierarchical model, with a separate bound for uncertain prices.
+* [When can a slower prefix be removed?](continuation-value.md) Physical state and information both affect replacement. A weighted deficiency bound prices a missing observation over future decisions.
+* [Eliminating contracted sink fields](sink-bank.md) A common spectral product and finite shell coefficients for a family of widths, including the excited profile.
+* [Observable queries in an information model](observable-queries.md) An exploratory analysis of exact inversion counts under restricted access to an inverse.
 
 ## How to interpret the evidence
 
