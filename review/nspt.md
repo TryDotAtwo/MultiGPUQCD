@@ -1,0 +1,50 @@
+# Numerical stochastic perturbation theory with sea quarks
+
+Numerical stochastic perturbation theory (NSPT) evolves the coefficients of a series. In the full-QCD applications below, the coefficients of the gauge links, the fermion drift and the measured plaquette depend on the expansion in the bare coupling. The over-time mean of each plaquette coefficient and the extrapolation in Langevin step size are central. This differs both from sampling an unexpanded QCD ensemble by HMC and from [Taylor expansion in chemical potential](taylor-series.md) on such an ensemble.
+
+## Which operation needs a transform?
+
+[Di Renzo and Scorzato, §§5–6](https://arxiv.org/pdf/hep-lat/0410010#page=21) include a stochastic estimate of the derivative of the fermion log determinant. With an order-independent noise source $\xi$ and $M=\sum_j g^j M_j$, their triangular inverse can be written
+
+$$
+\psi_0=M_0^{-1}\xi,\qquad
+\psi_n=-M_0^{-1}\sum_{j=0}^{n-1} M_{n-j}\psi_j .
+$$
+
+The order-zero operator is free. Fourier transformation is useful for **that inverse in space-time**. A different transform occurs in [twisted reduced models](https://arxiv.org/pdf/2001.02835#page=3), where the authors transform **the perturbation index** for a polynomial product of large matrices. Evidence that one transform is cheap on an accelerator says little about the other.
+
+## Three implementations and their units
+
+| Source | What ran | What the numbers cover |
+|---|---|---|
+| [Di Renzo and Scorzato, Tables 1–2](https://arxiv.org/pdf/hep-lat/0410010#page=24) | APEmille, one-dimensional FFTs and transpositions. $8^4,16^4,32^4$ on 8, 32 and 128 floating-point units respectively. | At order $g^6$ on $32^4$ the quenched and unquenched entries are 7,168 and 12,979 **seconds per iteration multiplied by processor count**. At $8^4$ the unquenched entries rise from 48.0 through 81.6 to 128.7 for $g^6,g^8,g^{10}$. Both volume and machine size change across the first comparison of volumes. |
+| [Brambilla, Hesse and Di Renzo, parmalgt, Figs. 3–4 and §7](https://inspirehep.net/files/34fd7b8469a873e143566dc0295612c2) | Shared-memory scaling. A dual Sandy Bridge system gives 13.5 times the one-thread rate at 16 threads on $24^4$. The MIC test reaches 240 threads. | The communication abstraction includes send and receive buffers. Multiprocess execution and fermions were still being developed in this report. The speedup measures threads. |
+| [Del Debbio et al., §§6.1–6.2, Table 2 and Appendix F](https://www.research.ed.ac.uk/files/77111013/gluonc.pdf) | SU(3), two massless fundamental staggered flavours, twist on a plane. GridNSPT ran on CSD3 KNL and Skylake, with the smallest lattice on Marconi Skylake. The implementation combines MPI domains, threads and SIMD virtual nodes, e.g. $1.1.2.2$ for four double-complex lanes. | This is evidence for physics production with a distributed implementation. These passages give no per-volume rank count or time curve. A four-lane SIMD decomposition is internal to the representation. It cannot identify four nodes or four GPUs. |
+
+The APEmille authors characterize the extra arithmetic per iteration as roughly a factor of $5/3$ over their tests. For a comparable stochastic time they also use half the Euler step, 0.005 versus 0.01. Their $32^4$ plaquette autocorrelations in **iterations** are approximately 50, 70, 100 without quarks and 100, 120, 150 with two flavours for the first three powers of $\beta^{-1}$. Autocorrelation in iterations already reflects the changed step. Multiplying the iteration ratio, the step ratio and the raw iteration-autocorrelation ratio together would count part of the change twice. Equal errors would also require the variances at the order of interest.
+
+## What can be verified in GridNSPT?
+
+The paper links the repository. The following trace is on its [staggered development branch at a fixed revision](https://github.com/gfilaci/GridNSPT/tree/e7ca7cafc084532a1216d468ff90a0b5e27dda5b/tests/nspt). The publication does not establish that this exact revision produced its tables.
+
+1. [The staggered driver](https://github.com/gfilaci/GridNSPT/blob/e7ca7cafc084532a1216d468ff90a0b5e27dda5b/tests/nspt/Test_runstaggered.cc#L38-L80) takes Grid lattice, SIMD and MPI layouts, constructs full and red-black grids, and installs a Wilson gauge action with a massless two-flavour stochastic staggered action. The fermion boundary-phase vector has a minus sign in its first component. The paper explains [the extra “smell” index and the massless zero-mode issue](https://arxiv.org/pdf/1807.09518#page=10). The [drift normalization](https://github.com/gfilaci/GridNSPT/blob/e7ca7cafc084532a1216d468ff90a0b5e27dda5b/lib/qcd/action/pseudofermion/StochasticFermion.h#L233-L255) includes both the smell multiplicity and the staggered taste factor, giving $N_f/(4N_c)$, [applied to the derivative](https://github.com/gfilaci/GridNSPT/blob/e7ca7cafc084532a1216d468ff90a0b5e27dda5b/lib/qcd/action/pseudofermion/StochasticFermion.h#L305-L326).
+2. [Series multiplication](https://github.com/gfilaci/GridNSPT/blob/e7ca7cafc084532a1216d468ff90a0b5e27dda5b/lib/tensors/Tensor_arith_mul_pt.h#L56-L65) accumulates the Cauchy product in order space. [The inverse recurrence](https://github.com/gfilaci/GridNSPT/blob/e7ca7cafc084532a1216d468ff90a0b5e27dda5b/lib/qcd/action/pseudofermion/StochasticFermion.h#L330-L349) imports each perturbative link coefficient, accumulates lower orders of the solution and calls the free staggered inverse at every order. The [twisted transform and propagator](https://github.com/gfilaci/GridNSPT/blob/e7ca7cafc084532a1216d468ff90a0b5e27dda5b/lib/qcd/utils/TwistedFFT.h#L612-L651) include projections and half-extent momentum shifts. This is more than applying a scalar periodic FFT to each colour.
+3. In this fork the [all-dimensional transform](https://github.com/gfilaci/GridNSPT/blob/e7ca7cafc084532a1216d468ff90a0b5e27dda5b/lib/algorithms/FFT.h#L160-L191) dispatches by axis. [The FFTW path](https://github.com/gfilaci/GridNSPT/blob/e7ca7cafc084532a1216d468ff90a0b5e27dda5b/lib/algorithms/FFT.h#L221-L276) collects a global pencil using circular shifts by a local extent. The loop contains one such shift for each additional process position on that axis. Its internal stopwatch starts **after** collection, just before the local transform loop, and stops before copying results back. A rate from [that accumulator](https://github.com/gfilaci/GridNSPT/blob/e7ca7cafc084532a1216d468ff90a0b5e27dda5b/lib/algorithms/FFT.h#L275-L300) would omit communication and packing outside the interval. This observation is specific to this source, with no claim about a current upstream Grid build.
+4. The run class supports a [start from lower-order fields](https://github.com/gfilaci/GridNSPT/blob/e7ca7cafc084532a1216d468ff90a0b5e27dda5b/lib/qcd/langevin/LangevinStaggeredRun.h#L243-L260). A [sweep](https://github.com/gfilaci/GridNSPT/blob/e7ca7cafc084532a1216d468ff90a0b5e27dda5b/lib/qcd/langevin/LangevinStaggeredRun.h#L450-L467) chooses Euler or Runge–Kutta, performs stochastic gauge fixing and records the average plaquette order by order. [The PRlgt drift comparison](https://github.com/gfilaci/GridNSPT/blob/e7ca7cafc084532a1216d468ff90a0b5e27dda5b/tests/nspt/Test_fermiondrift_PRlgt.cc#L196-L225) documents a basis relation, twist, critical masses, $4^4$ test volume and sixth-order allocation. The authors say their two codes agreed on overlapping tests and explicitly restrict staggered support to GridNSPT. Their comparison cannot validate the staggered production series through an independent PRlgt run.
+
+PRlgt keeps coefficients of a perturbative matrix together, exploits the known zeroth-order term and updates one link at a time. The authors justify that update ordering for their first-order integrator by higher-order differences in the time step. GridNSPT instead moves whole lattice objects and represents a series as a tensor element. Appendix F credits the latter with greater flexibility and distributed reach, but gives no matched wall-time test that would rank the two across volumes and expansion orders.
+
+## The order in memory can exceed the order supported by the signal
+
+The [2018 calculation](https://link.springer.com/article/10.1140/epjc/s10052-018-6458-9) measured the plaquette after each update, progressively activated orders after lower orders thermalized, and expanded links as far as $\beta^{-40}$. Each volume had three independent step sizes. The authors report at least 5,000 measurements at the highest retained order at the smallest step. Table 2 shows why the retained order matters.
+
+| $L$ for $L^4$ | Maximum plaquette order at step 0.005 | At the intermediate step | At 0.01 |
+|---|---:|---:|---:|
+| 24 | 35 | 35 at 0.0075 | 35 |
+| 28 | 29 | 35 at 0.008 | 35 |
+| 32 | 33 | 35 at 0.008 | 35 |
+| 48 | 35 | 35 at 0.008 | 35 |
+
+Large fluctuations can propagate to higher orders and swamp their means. The authors report that larger volumes generally helped and spikes appeared more often at smaller step sizes. The table precludes a simple monotone rule in $L$ for the achieved order. There are more sweeps at a smaller step for comparable Langevin duration. This changes exposure to excursions as well as discretization error. The [conclusions of the study](https://arxiv.org/pdf/1807.09518#page=35) discuss seeing the minimal term of the asymptotic series and an infrared renormalon, with residual finite-size uncertainty in the gluon-condensate analysis.
+
+A later [two-dimensional $O(N)$ sigma-model study, Fig. 2](https://arxiv.org/pdf/2412.02624#page=5) sees large spikes at order 11 for $O(5)$ and a much more stable history for $O(45)$. Changing the number of components in that model differs from changing volume in QCD. Neither observation ensures a stable estimate at every higher order. The full-QCD papers above document parallel CPU execution. The [four-GPU TEK experiment](https://arxiv.org/pdf/2001.02835#page=5) addresses a different theory and a different distribution of work.
