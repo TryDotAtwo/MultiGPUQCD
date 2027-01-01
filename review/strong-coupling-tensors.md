@@ -1,6 +1,6 @@
 # Dense lattice QCD by parallel Grassmann tensor contraction
 
-[Review](README.md) · [Direct tests at real density](real-density-tests.md) · [Sign ensembles](sign-ensembles.md) · [Resource accounting](resources-and-use.md)
+[Review](README.md) · [Direct tests at real density](real-density-tests.md) · [Sign ensembles](sign-ensembles.md) · [Distributed tensor algorithms](tensor-distribution.md) · [Resource accounting](resources-and-use.md)
 
 A multi-GPU calculation can have no distributed Dirac solve at all. [Sugimoto, Akiyama and Kuramashi, §§II–IV, Ref. 60](https://arxiv.org/html/2601.20690v2) apply a multi-GPU anisotropic tensor renormalization group (ATRG) to **three-colour lattice QCD in 3+1 dimensions in the strong-coupling limit**. It is important to retain all three qualifications. The finite-density result concerns a different theory limit from the continuum-extrapolated QCD equation of state.
 
