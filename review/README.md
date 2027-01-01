@@ -76,6 +76,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 ### Production ensembles and measurements
 
 * [96I on Summit](summit-96i.md) Compare trajectory costs, occupancy and restart evidence across successive reports.
+* [Four-flavor domain walls and decay constants](four-flavor-dwf.md) Tie a campaign-wide Perlmutter estimate to a physical observable, ensemble dependence and the public fit code.
 * [One CPS trajectory](cps-integrator.md) Derive the embedded step count, force work and resident field requirements from a public input.
 * [EOFA force buffers](cps-eofa-force.md) Trace a left solution overwritten by a right source and show why reversibility can miss the changed force.
 * [Electric charge fluctuations](wb-charge.md) Connect discretization effects to source work, continuum checks and finite-volume controls.
@@ -315,6 +316,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Thousands of pions at fixed charge](many-pions.md) Generating functions, dynamic range, statistics, finite-time energies and the map to chemical potential.
 * [From transfer-matrix moments to energy levels](spectroscopy.md) Prony, block Lanczos, the noise debate, missing levels and the consequences for sources and sinks.
 * [Which two-baryon levels were resolved?](two-baryon-spectrum.md) The binding controversy across correlated data, competing spectral assumptions, physical channels and pole types.
+* [Neutrinoless double beta decay](double-beta.md) Distinguish a one-GPU convolution, full CPU configuration times, a failed thinning test and conflicting matrix-element normalizations.
 * [Open baryon colors under local gauge transformations](open-color.md) A sink transpose can reverse the sign and rescale the gauge average. Derive the orbit mean and a variance floor.
 * [Are those spin-color columns or independent noise vectors?](probe-columns.md) A change in contraction alters the mean and, even after renormalization, inflates conditional loop variance at the same solve count.
 * [Extracting pion and kaon moments](mellin.md) Boosts, positive flow time and nonlocal reanalysis, including statistics, renormalization and a different insertion in LALIBE.
