@@ -10,6 +10,8 @@ Read the [comparative synthesis](synthesis.md) for the mathematics, production c
 
 The programme above is provisional. [Exact contraction demands](design-observable-bound.md) show when adaptive queries cannot eliminate solves. [LapH archive reuse](design-projected-reuse.md) follows the actual source signs, projections, record layout and batch boundaries that determine whether the mathematical saving reaches execution.
 
+[Joint precision requirements](design-joint-precision.md) reconstruct a two-observable comparison from measured charm loops and derive when a mixture of estimators can outperform either uniform choice. The mixture is a conditional prediction.
+
 ## Reading routes
 
 Start with [matched measurements](measured-comparisons.md) or [the software map](software-map.md). Identify [the physics](physics.md), [the scaling unit](scaling-units.md) and [the path to a distributed launch](execution-paths.md). For a simulation campaign connect [trajectory correctness](trajectory-code.md), [statistical error](statistics-and-master-fields.md) and [scheduling](campaign-groups.md).
