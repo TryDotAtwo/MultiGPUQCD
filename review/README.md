@@ -364,10 +364,12 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [When the batch changes the residual](qlat-shifts.md) Separate per-RHS stopping, epsilon retirement, exposed split support and counts of active versus reported staggered applications.
 * [Computational anatomy of BMW HVP](bmw-hvp.md) Distinguish algorithm, ensemble, device and hybrid long-distance data in the QCD+QED error budget.
 * [How leading HVP was combined](hvp-combination.md) What the white paper averaged, uncertainty shared by different totals and the ETMC comparison at two definitions of isosymmetric QCD.
+* [RBC/UKQCD measurements and GPT on 96I](gpt-96i.md) Separate physical states from basis vectors, scheduled work from optional code, and file counts from processor counts.
 * [Distributed staggered meson fields](hvp-meson-fields.md) LL, HL and HH evidence, cancellation of a phase difference, exact parity compression and the support of sampled links.
 * [Two sampled current insertions](hvp-grid-alias.md) Joint sampling criterion and a free staggered example in which identical uniform origins admit nonzero momentum, with either sign of the error.
 * [Which long-distance calculation pays?](hvp-tail-record.md) LMA, exclusive states, fits and bounding on shared ensembles, with a case where partial spectroscopy widens the error.
 * [Smeared hadronic cross sections](smeared-ratio.md) Lattice results with similar nominal resolution and different conclusions near the rho resonance.
+* [Experimental inputs to the HVP comparisons](hvp-references.md) Two-pion data, spacelike running and hadronic tau decays with their distinct kernels, integration ranges and correlations.
 * [An integrated bound without a pointwise bound](hvp-integral.md) Distinguish a forward HVP target from a folded anchor and derive the sharp role of the tail length.
 * [Higher-order HVP](hvp-nlo.md) Two time kernels cancel in the tail. A double insertion changes the volume correction.
 * [Shape of the muon time kernel](hvp-kernel.md) Derive a log-concavity inequality, its window conditions and a property of time-weight polynomials.
