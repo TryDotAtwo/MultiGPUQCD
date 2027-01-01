@@ -16,6 +16,8 @@ The literature collection closes with the [indexed corpus](https://github.com/Tr
 
 [Thermal rates, HVP and spectral information](analysis-spectral-targets.md) compares exact reductions, conditional spectral bounds, real-time simulations and inference limits, from spatial ownership to final uncertainties.
 
+[Learning at fixed physical targets](analysis-learning.md) compares corrected measurements, changes of sampling law and inverse setup, including analytic alternatives and failures of coverage.
+
 ## Reassessing the design hypotheses
 
 The programme above is provisional. [Exact contraction demands](design-observable-bound.md) show when adaptive queries cannot eliminate solves. [LapH archive reuse](design-projected-reuse.md) follows the actual source signs, projections, record layout and batch boundaries that determine whether the mathematical saving reaches execution.
