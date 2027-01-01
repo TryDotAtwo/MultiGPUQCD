@@ -345,10 +345,13 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Isospin density and the speed of sound](isospin.md) Direct pion-source scans, singular values versus complex eigenvalues, SLEPc, charge reconstruction, pressure bounds and a leading QED correction.
 * [From transfer-matrix moments to energy levels](spectroscopy.md) Prony, block Lanczos, the noise debate, missing levels and the consequences for sources and sinks.
 * [Which space does the operator basis span?](operator-bases.md) Compare opbasis, MHI and OpTion in source and trace projection coefficients to a Kπ resonance.
-* [Two-meson workloads](pion-scattering.md) One-end, stochastic LapH and exact distillation, current construction, charge for recomputed modes and what survives in public data.
+* [Two-meson workloads](pion-scattering.md) One-end, stochastic LapH and exact distillation, current construction, the cost of recomputing eigenvectors and what survives in public data.
 * [From levels to the ρ and K*](vector-poles.md) Pole and real-axis definitions on the same samples, window sampling, cutoff estimates and a discrepancy within one version.
 * [Pion scattering near threshold](pion-threshold.md) G-parity and periodic boxes, support of precision corrections and a change of ordering between thermal subtractions.
 * [What resolves a scalar pole?](scalar-poles.md) Crossed channels, quark masses and two different ambiguities in the σ and κ analyses.
+* [From a quantization condition to a numerical root](quantization-software.md) TwoHadronsInBox and AmPyL in source, including compiled spin limits, determinants, kernel selection and root filtering.
+* [Three mesons at maximal isospin](three-meson.md) From the contraction count to the amplitudes. Joint and sequential fits, kernel significance versus goodness of fit on E250.
+* [Resonances in three-pion systems](three-resonances.md) QUDA perambulators, available levels, poles and resonant pairs. What changes when the three-body parametrization varies.
 * [Which two-baryon levels were resolved?](two-baryon-spectrum.md) The binding controversy across correlated data, competing spectral assumptions, physical channels and pole types.
 * [Neutrinoless double beta decay](double-beta.md) Distinguish a one-GPU convolution, full CPU configuration times, a failed thinning test and conflicting matrix-element normalizations.
 * [Open baryon colors under local gauge transformations](open-color.md) A sink transpose can reverse the sign and rescale the gauge average. Derive the orbit mean and a variance floor.
