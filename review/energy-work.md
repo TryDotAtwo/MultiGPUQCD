@@ -31,6 +31,12 @@ The last two rows refer to [slides 18–22](https://indico.fnal.gov/event/57249/
 
 The [12-node MILC procurement point](machine-crosswalk.md) measures 0.56 kWh over 178 s. That supplies an integrated performance point at another scope. Without the matched alternate setting it cannot estimate the response of MILC to the same frequency change.
 
+## Multiple sources and the energy of one solve
+
+[Li, Gruber and Krstić Marinković, PASC26 P01](https://pasc-conference.org/pasc26/full-program/pasc-posters/) report two results for multiple right-hand sides. Their openQxD GCR work uses matrix products and bundles MPI boundary exchanges. They report a factor of four for **Dirac operator applications**. Bundling concerns exchange startups. The abstract supplies no measurement of a constant byte count as the number of right-hand sides increases. The **1.6-fold reduction in energy per solve** is a separate result for GPU MRHS in QUDA. The abstract does not specify a meter boundary, the number of sources, normalization within the batch, lattice, hardware, residual or complete reference configuration. Neither factor converts the other into an energy-to-solution measurement for openQxD.
+
+A related [openQxD/QUDA paper, Table 1, §5.1 and Fig. 2](https://arxiv.org/pdf/2502.02490#page=7) reports weak scaling and elapsed time for **one** solve at relative residual $10^{-12}$ on a fixed background. Its G8 and C380 tests have different volumes ($64^3\times128$ and $48^3\times96$), pion masses (180 and 380 MeV) and spatial boundaries (periodic and $C^\star$). The CPU implementation uses tuned deflated SAP-GCR, the GPU implementation less extensively tuned multigrid GCR. LUMI-G has four MI250s counted as eight devices per node and the Piz Daint hybrid node has one P100. These conditions belong to that study. Assigning them to the MRHS energy factor would conflate two experiments. See also the [HMC source evidence](openqxd-hmc.md).
+
 ## When a GPU energy result transfers to the whole allocation
 
 Let $s$ be useful work per second relative to baseline, $e$ the measured GPU energy ratio at fixed useful work, and $f$ the fraction of baseline allocation energy spent on those GPUs in the affected interval. If all other devices consume constant power over the interval, which stretches by $1/s$, the total energy ratio is
