@@ -395,6 +395,10 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Shape of the muon time kernel](hvp-kernel.md) Derive a log-concavity inequality, its window conditions and a property of time-weight polynomials.
 * [Which operator directions retain the best bound?](two-time-matrix.md) Exact two-time matrix result for one weighted forward observable. A counterexample to direct cubing and a sharp construction using a resolvent.
 * [What does a zero-width spectral interval identify?](spectral-span.md) Read a recent 16-level example after kernel transformation, distinguish the weighted Lorentzian from the polynomial and quantify the worst ambiguity.
+* [Regularization and posterior variance](spectral-regularization.md) The matched estimator, sign in a variance identity, conditional uncertainty and direction of the parameter scan.
+* [Truncating a spectral reconstruction](spectral-truncation.md) Consecutive and cumulative mode tests, whitening and joint interpretation of mock-data pulls.
+* [How rmsd and pyspec select a reconstruction](spectral-codes.md) Fixed and fitted regulators, time correlations, plateau selection and the error returned to the caller.
+* [Positive spectral measures in LSDensities](spectral-certificates.md) A dual bound, the periodic mass convention, covariance calibration and numerical conditions on the kernel.
 * [Which uncertainty survives positivity?](spectral-noise.md) Published calibration tests, a coverage failure and a sharp robust two-time bound using simultaneous uncertainty in the measured matrices.
 
 ### Gauge fixing and electromagnetism
