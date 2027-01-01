@@ -12,6 +12,8 @@ The literature collection closes with the [indexed corpus](https://github.com/Tr
 
 [Many sources from the physics request to the matrix instruction](analysis-many-sources.md) compares the strongest available controls for batching, block Krylov methods and dense operations. It gives a necessary rank bound for simultaneous residual targets and identifies when source compression cannot help.
 
+[Finite density and critical phenomena](analysis-density.md) compares derivative schedules, noise contracts, reduced spectra, canonical and real-axis methods, continuation limits, complex Langevin, strong-coupling tensors and weak-coupling pairing.
+
 ## Reassessing the design hypotheses
 
 The programme above is provisional. [Exact contraction demands](design-observable-bound.md) show when adaptive queries cannot eliminate solves. [LapH archive reuse](design-projected-reuse.md) follows the actual source signs, projections, record layout and batch boundaries that determine whether the mathematical saving reaches execution.
