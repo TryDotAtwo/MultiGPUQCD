@@ -1,0 +1,47 @@
+# Three pions with resonant subchannels
+
+[Maximal isospin](three-meson.md) · [Operator construction](operator-bases.md) · [Distillation](distillation.md) · [Finite-volume software](quantization-software.md)
+
+The pole of a three-hadron resonance, the pole of a resonant pair inside a three-body state and a fitted three-body interaction are different objects. This distinction changes the reading of several apparently contrasting results. A large Wick-contraction calculation may leave only a few independent energies in the relevant window.
+
+## The same CLQCD ensembles, different information about poles
+
+[The ω calculation, Table I and Fig. 1](https://arxiv.org/pdf/2407.16659#page=2) and [the excited pion calculation, pp. 2–3](https://arxiv.org/pdf/2510.09476#page=2) of Yan et al. use F32P21, F48P21, F32P30 and F48P30. These are $N_f=2+1$ Wilson-clover ensembles at $a=0.07746(18)$ fm with spatial sides of 32 and 48 sites at each of two pion masses, about 208 and 305 MeV. Both reports explicitly assign the **perambulator solves** to QUDA. Sharing these ensemble labels does not establish identical source counts, an identical set of configurations or common GPU time.
+
+| Channel and evidence | Correlation functions | Information available after the spectral fit |
+| --- | --- | --- |
+| $I=0$, $T_1^-$ at rest, ω | The authors count 202 diagrams for three pions at both ends, including noisy annihilation terms. Distillation builds a $4\times4$ three-pion correlation matrix, compared with $3\times3$ in the accompanying two-pion study. See [supplement §2 and following GEVP discussion](https://arxiv.org/pdf/2407.16659#page=10). | A bound ω at the heavier mass and open three-pion phase space at the lighter mass. There are only two volumes at each mass, with sparse coverage of the ω region. |
+| $I=1$, $A_1^-$ at rest, $\pi(1300)$ | OpTion supplies operators including $3\pi,\rho\pi,\sigma\pi,\pi$. [Supplement, pp. 11–14](https://arxiv.org/pdf/2510.09476#page=11) gives 100 or 200 distillation modes respectively on the smaller or larger volume, all available time sources, and the contraction topologies behind hundreds of diagrams. | [Sharpe, Lattice 2025, §3](https://arxiv.org/pdf/2601.04147) counts nine three-pion levels at the heavier mass versus three at the lighter one, alongside twelve two-pion levels at each mass across three isospins. |
+
+[The ω result, Eqs. (4)–(5)](https://arxiv.org/pdf/2407.16659#page=4) uses the four-parameter effective field theory fit linking the two pion masses. It gives extrapolated pole energies of $748.9(10.0)-i\,63.5(1.8)$ MeV for the ρ and $778.0(11.2)-i\,3.0(5)$ MeV for the ω. With $\sqrt{s_p}=M-i\Gamma/2$, the latter means a **full** pole width of $6.0(1.0)$ MeV. The less constrained fits at individual masses face limited data in the resonance region. Small-volume exponential effects and discretization remain possible. The paper names the Peking University platform and QBiG GPU cluster for part of the simulations, without a per-solve device count.
+
+For the excited pion the strongest constraint comes from the **heavier** ensemble pair. [Yan et al., Figs. 3–5 and Eq. (4)](https://arxiv.org/pdf/2510.09476#page=4) locate the nominal resonance at about $4.2M_\pi$ for 305 MeV, versus over $6M_\pi$ for 208 MeV. The five-pion threshold alone lies below the second estimate. Few fits to the light data alone give a pole. The selected heavy-data fits give a pole even in parametrizations without an explicit pole in the three-body force. This is evidence for a pole at the simulated mass under the tested analyses.
+
+The quoted physical-point estimate $(1169\pm46)-i(62\pm169)$ MeV uses chiral mass dependence in the two-body sector, an assumption of negligible mass dependence for the fitted three-body terms in the extrapolation, and Akaike weighting. All extracted poles have negative imaginary parts. The Gaussian error summary imposes no such constraint. The authors also flag a low real part for the ρ pole, $727(3)$ MeV, and suggest discretization. No continuum limit is supplied. [The accompanying archive](https://github.com/wittscien/pi1300-data/tree/b2d28fbd8f92137237ff2a98905db27f398d2fec) separates jackknife level files from central fits and pole files. These products support analysis downstream of the inversions. They do not specify a machine allocation.
+
+An earlier example in the axial channel illustrates a different limit. [Mai et al., Eq. (6) and Figs. 1–3](https://arxiv.org/pdf/2107.03973) use $N_f=2$, $M_\pi=224$ MeV, $M_\pi L\simeq3.3$ and LapH perambulators for the $a_1(1260)$. Two three-body levels leave strong correlations among four parameters including S- and D-wave couplings. Locating poles and evaluating momentum-dependent residues of a three-body unitary amplitude demonstrated the method. The authors identify the missing $\pi\sigma$ channel and limited pole precision. The density of fitted poles also reflects the resampling and starting values used in that fit.
+
+## A ρ inside an isotensor three-pion state
+
+[Briceño et al., version 3, Table 1 and Fig. 1](https://arxiv.org/html/2510.24894v3) study $I=2$, $J^P=1^+$ with a narrow but unstable ρ of width about 10 MeV at $m_\pi\simeq400$ MeV. Their anisotropic ensembles have $a_t=0.0348(3)$ fm and $a_s/a_t=3.444(6)$. They add three-pion correlators including annihilation to earlier two-pion information. The software list includes Chroma, QUDA, QUDA-MG, QPhiX, MG_PROTO, QOPQDP and Redstar. A list shared across the campaign does not assign a device or solver to each volume.
+
+| Lattice | Configurations | Time sources per configuration | Distillation vectors |
+| --- | ---: | ---: | ---: |
+| $16^3\times128$ | 479 | 4 | 64 |
+| $20^3\times256$ | 286 | 4 | 128 |
+| $24^3\times128$ | 553 | 1 | 160 |
+
+The authors show four low levels per volume in $T_1^+$ at rest. Adding $K\bar K\pi$ operators changed the fitted energies by much less than their statistical errors in the range studied. This is a measured check for a **specific additional channel**. The three-pion analysis keeps ${}^3S_1$, ${}^3D_1$ and ${}^1P_1$. It uses an asymmetric three-body K matrix, solves coupled integral equations, symmetrizes the amplitude and sums squared moduli over pair isospins and helicities.
+
+* **Choice of interaction.** The preferred individual fit lets only the ${}^3S_1\to{}^3S_1$ entry of the reduced K matrix float as a constant. Such a fit can distinguish its amplitude from the zero-kernel calculation. After propagating the choice among ten parametrizations the full and zero-kernel amplitudes agree within errors. The ρ bands remain conspicuous in the intensity. The K matrix is scheme dependent.
+* **Numerical resolution.** [Supplement E.1 and Fig. 9](https://arxiv.org/html/2510.24894v3) use a Nyström solve on a Gauss–Legendre mesh, giving a matrix of order $N_c N_k$ for $N_c$ channels and $N_k$ momentum points. Good convergence over much of the plot coexists with a barely resolved one-pion-exchange cusp. The singularity visible in a partial wave is unresolved in the summed intensity, where the ρ dominates. This is a limitation at the amplitude-analysis stage, downstream of distillation.
+
+[Feng et al., Table I, §§III–VI](https://arxiv.org/pdf/2601.16916) also study $I=2$. Their GWQCD ensembles have two flavors of nHYP-smeared clover fermions, $24^3\times48$ with 300 configurations at about 315 MeV and $24^3\times64$ with 400 at about 224 MeV. For LapH perambulators they cite [Alexandru et al.'s GPU inverter work](https://arxiv.org/abs/1103.5103). This identifies a code lineage. The single- versus multi-mass timing in the inverter paper cannot be transferred to this calculation.
+
+Their finite-volume unitarity analysis couples $\pi\rho$ to $\pi G$, where $G$ represents an isospin-two S-wave pair. They use a subtraction to reduce cutoff sensitivity. In their threshold decomposition, one-pion exchange gives weak attraction and the second channel weak repulsion. A short-range repulsive term is needed for the net repulsion in that analysis. The largest variation comes when allowing three-body terms coupling to $\pi G$ (fit 7). The effective phases of order $-20^\circ$ to $-40^\circ$ are defined in a **narrow-ρ limit**. Predicting the lighter spectrum from the heavier one tests a simple extrapolation, with only a few levels in one irrep.
+
+The two conclusions can coexist. The first compares amplitudes at a heavier mass after averaging a family of short-distance descriptions. The second separates contributions in a specified subtraction scheme under additional effective-theory constraints at other masses. Neither a concentration of intensity at the ρ nor a sign for the full interaction determines a unique three-body K matrix across the two analyses.
+
+## Where the channel space changes again
+
+[Romero-López and Sharpe, §4 and appendices C–F](https://arxiv.org/pdf/2609.05006) derive coupled two- and three-particle conditions including the anomalous Wess–Zumino–Witten interaction for $K\bar K\leftrightarrow3\pi$ at $I=0$ and $K\pi\leftrightarrow K\pi\pi$ at $I=1/2,3/2$. Even ω spectroscopy can encounter such mixing on some quark-mass trajectories. They supply threshold parametrizations and leading chiral coefficients. Numerical solutions subject to the nonlinear constraints and a lattice test of weak mixing remain open in that work. A three-particle determinant implementation for a fixed particle number alone does not establish this capability.
