@@ -1,6 +1,6 @@
 # PyQCU and QUDA across four measurement records
 
-[Chinese accelerator platforms](chromaxx-dcu.md) · [Wilson multigrid](wilson-multigrid.md) · [Matched measurements](measured-comparisons.md)
+[Implementation and tuning](pyqcu-code.md) · [Chinese accelerator platforms](chromaxx-dcu.md) · [Wilson multigrid](wilson-multigrid.md) · [Matched measurements](measured-comparisons.md)
 
 A favourable multigrid comparison in one set of small tests, negative strong scaling in another and a reversal between raw and smeared fields in a third can all hold. They come from different accelerators, revisions, residual rules and definitions of elapsed time. The evidence here comes from the implementation authors. The released source, internal comparison reports and a conference talk share provenance.
 
