@@ -352,6 +352,9 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [From a quantization condition to a numerical root](quantization-software.md) TwoHadronsInBox and AmPyL in source, including compiled spin limits, determinants, kernel selection and root filtering.
 * [Three mesons at maximal isospin](three-meson.md) From the contraction count to the amplitudes. Joint and sequential fits, kernel significance versus goodness of fit on E250.
 * [Resonances in three-pion systems](three-resonances.md) QUDA perambulators, available levels, poles and resonant pairs. What changes when the three-body parametrization varies.
+* [Doubly charmed tetraquarks and the left-hand cut](tcc-spectrum.md) A change of pole type on reused spectra, QUDA-LapH measurements and the different near-physical potential result.
+* [Doubly bottom tetraquarks and the correlation matrix](tbb-operators.md) Which levels survive changing the operator basis, the heavy action, the stochastic sources and the channel treatment?
+* [Hidden charm near threshold](hidden-charm.md) Annihilation, missing levels and nonunique amplitudes. Cusp and pole interpretations, including the influence of experimental data.
 * [Which two-baryon levels were resolved?](two-baryon-spectrum.md) The binding controversy across correlated data, competing spectral assumptions, physical channels and pole types.
 * [Neutrinoless double beta decay](double-beta.md) Distinguish a one-GPU convolution, full CPU configuration times, a failed thinning test and conflicting matrix-element normalizations.
 * [Open baryon colors under local gauge transformations](open-color.md) A sink transpose can reverse the sign and rescale the gauge average. Derive the orbit mean and a variance floor.
