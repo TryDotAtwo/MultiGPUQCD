@@ -306,10 +306,12 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [When a contraction fits only if its path is generated](contraction-planning.md) ConCorD's candidate filters, a triton memory reversal, cache semantics, numerical fallback and batching.
 * [Redstar and the sign of multi-GPU scaling](redstar.md) Counterexamples on the same host, conflicting traffic series, MemHC, MICCO and scheduling a shared DAG.
 * [Nuclear correlators and term selection](nuclear-contractions.md) Exact antisymmetry, recursion, determinants, node-level timings, losses invisible to effective masses and NBS wave functions.
+* [Two-baryon workloads on K, HA-PACS, Fugaku and exascale systems](two-baryon-machines.md) NBS kernels, complete measurements, independent tasks and two C103 software paths.
 * [From quark expressions to GPU reductions](contraction-code.md) QCT, Qlattice, bilocal blocks, Halide, harom, PyTorTractor and a pinned Tiramisu GPU generator and wrapper.
 * [Light-by-light scattering and adaptive summation](hlbl.md) Coordinate sampling, contacts, normalization and sampled-point storage in Qlattice.
 * [Thousands of pions at fixed charge](many-pions.md) Generating functions, dynamic range, statistics, finite-time energies and the map to chemical potential.
 * [From transfer-matrix moments to energy levels](spectroscopy.md) Prony, block Lanczos, the noise debate, missing levels and the consequences for sources and sinks.
+* [Which two-baryon levels were resolved?](two-baryon-spectrum.md) The binding controversy across correlated data, competing spectral assumptions, physical channels and pole types.
 * [Open baryon colors under local gauge transformations](open-color.md) A sink transpose can reverse the sign and rescale the gauge average. Derive the orbit mean and a variance floor.
 * [Are those spin-color columns or independent noise vectors?](probe-columns.md) A change in contraction alters the mean and, even after renormalization, inflates conditional loop variance at the same solve count.
 * [Extracting pion and kaon moments](mellin.md) Boosts, positive flow time and nonlocal reanalysis, including statistics, renormalization and a different insertion in LALIBE.
