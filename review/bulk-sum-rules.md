@@ -1,6 +1,6 @@
 # Why an enhanced Euclidean trace correlator did not settle the bulk viscosity
 
-[Review](README.md) · [Equation of state](thermal-eos.md) · [Shifted boundaries](shifted-eos.md) · [Thermal resolution](thermal-resolution.md) · [Heavy-quark diffusion](heavy-diffusion.md)
+[Review](README.md) · [Equation of state](thermal-eos.md) · [Shifted boundaries](shifted-eos.md) · [Thermal resolution](thermal-resolution.md) · [Heavy-quark diffusion](heavy-diffusion.md) · [GPU and multilevel viscosity studies](viscosity.md)
 
 At zero spatial momentum the bulk channel involves the trace of the energy-momentum tensor. A static term from fluctuations of the conserved energy, changes of spectral weight near the vacuum mass gap and a transport contribution can all enter the comparison. They have different meanings for a fluid's response to expansion. It matters which part was measured on a lattice, which part was fixed from thermodynamics and what additional assumption turned an integral into a viscosity.
 
