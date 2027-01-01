@@ -74,6 +74,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Aurora domain walls from one node to 512](aurora-grid.md) Reconstructs per-node weak scaling and the cost hidden by moving the baseline from one node to two.
 * [Automatic schedules from Sunway to DCUs](sunway.md) A manual win over genetic scheduling, later virtual-machine gains, sender identification and a reversal between QCD modules.
 * [Distillation on Hygon DCUs](chromaxx-dcu.md) ChromaXX from registration to binary output, eight-card weak scaling and an unrelated 1,024-card validation.
+* [Chinese accelerator deployment](china-ports.md) From early ROCm functionality to cross-node OpenChiral timings, mixed-action measurements and limitations of DCU and Sunway support.
 * [PyQCU and QUDA on NVIDIA and Hygon machines](pyqcu-evidence.md) Trace-off medians, negative scaling, multi-node results on corrected software and the role of independent residuals.
 * [Wilson and smearing in programmable logic](fpga.md) Trace the gap between arithmetic estimates, local routing, placement failures and measured FPGA rates.
 * [What is in an accelerator HPCG result?](hpcg-fpga.md) Read a neighbouring benchmark's initialization, smoothing, halo and timing paths before transferring a claim.
@@ -171,6 +172,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 ### Solvers and multigrid
 
 * [How Wilson multigrid changes the work](wilson-multigrid.md) Construction, setup, many right-hand sides, and competing coarse operators with source traces.
+* [When multigrid wins at low efficiency](multigrid-denominators.md) K computer light and strange solves, QPACE 2 setup with many right-hand sides and the difference between kernel, setup and solve speedups.
 * [Multigrid and NUMA placement in qc](qc-multigrid.md) Separate partial CPU nodes, hierarchy memory, a collective error path, Schur stopping and a pion test.
 * [Staggered and domain-wall solvers](hisq-domain-wall.md) Kähler–Dirac blocking, rational shifts, alternative 5D coarsenings, split grids and convergence checks.
 * [What many sources share](krylov-and-eigenvectors.md) Separate batched, block, shifted and split-grid approaches, deflation and spectral measurements.
@@ -235,6 +237,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 ### Evolution and forces
 
 * [What an accepted trajectory costs](hmc.md) Determinant factorization, rational corrections, parallel force work, tuning, stability and production evidence.
+* [Selecting integrator parameters in published simulations](differentiable-tuning.md) Shadow Hamiltonian predictions, measured trajectory costs and differentiating a stochastic acceptance estimate in QEX.
 * [The full trajectory in application code](trajectory-code.md) Follow solver choices, cache state, refresh, force, rejection, failure and checkpoint paths from application to device.
 * [Ensemble scans and acceptance control in hmcdj](hmcdj.md) Separate compiled theories, ensemble identity, job resumption, monitored acceptance and the actual termination path.
 * [Domain-decomposed HMC](domain-hmc.md) Boundary determinants, production choices in PACS, an operator-cost bound, mask coverage, and precision confounders in Grid.
@@ -340,6 +343,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Which ensemble paid for deflation?](nucleon-loops.md) Separate B96 from D96, memory forecasts from the E112 light-loop counts, and two different subsets of shared fields.
 * [When satisfying PCAC is insufficient](axial-form-factors.md) Projection, pion–nucleon states, explicit reanalysis, the role of current components and what changes between axial-radius averages.
 * [Nonlocal nucleon structure from common propagators](nonlocal-partons.md) Quasi- and pseudo-PDF data reuse, momentum-dependent statistics and a PartonKit double ratio.
+* [Light-cone amplitudes and transverse structure](parton-machines.md) LPC site counts, competing staple renormalizations, Collins–Soper evolution and the difference between signal gain and final uncertainty.
 * [Gluon distributions and the price of a normalization](gluon-distributions.md) Which measurements can share sources, how quark mixing entered and when a momentum fraction came from another ensemble.
 * [Which covariant derivative product?](moment-order.md) Recover a symmetric traceless table, then separate two time-shift prescriptions with a gauge-field counterexample.
 * [How many fields must travel for a high moment?](moment-transport.md) Derive the exact coefficient space and one-step face ranks while retaining all orderings of the links.
