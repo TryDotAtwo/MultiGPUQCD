@@ -345,6 +345,10 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Isospin density and the speed of sound](isospin.md) Direct pion-source scans, singular values versus complex eigenvalues, SLEPc, charge reconstruction, pressure bounds and a leading QED correction.
 * [From transfer-matrix moments to energy levels](spectroscopy.md) Prony, block Lanczos, the noise debate, missing levels and the consequences for sources and sinks.
 * [Which space does the operator basis span?](operator-bases.md) Compare opbasis, MHI and OpTion in source and trace projection coefficients to a Kπ resonance.
+* [Two-meson workloads](pion-scattering.md) One-end, stochastic LapH and exact distillation, current construction, charge for recomputed modes and what survives in public data.
+* [From levels to the ρ and K*](vector-poles.md) Pole and real-axis definitions on the same samples, window sampling, cutoff estimates and a discrepancy within one version.
+* [Pion scattering near threshold](pion-threshold.md) G-parity and periodic boxes, support of precision corrections and a change of ordering between thermal subtractions.
+* [What resolves a scalar pole?](scalar-poles.md) Crossed channels, quark masses and two different ambiguities in the σ and κ analyses.
 * [Which two-baryon levels were resolved?](two-baryon-spectrum.md) The binding controversy across correlated data, competing spectral assumptions, physical channels and pole types.
 * [Neutrinoless double beta decay](double-beta.md) Distinguish a one-GPU convolution, full CPU configuration times, a failed thinning test and conflicting matrix-element normalizations.
 * [Open baryon colors under local gauge transformations](open-color.md) A sink transpose can reverse the sign and rescale the gauge average. Derive the orbit mean and a variance floor.
@@ -356,6 +360,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Nonlocal nucleon structure from common propagators](nonlocal-partons.md) Quasi- and pseudo-PDF data reuse, momentum-dependent statistics and a PartonKit double ratio.
 * [Does one Wilson-line subtraction transfer?](flowed-lines.md) Order of limits, paired flow radii, hadronic double ratios and a higher central value from the static potential.
 * [Light-cone amplitudes and transverse structure](parton-machines.md) LPC site counts, competing staple renormalizations, Collins–Soper evolution and the difference between signal gain and final uncertainty.
+* [Two-coordinate baryon amplitudes](baryon-amplitudes.md) Proton and Λ exchange symmetry, which ensembles enter each extrapolation and a source-count discrepancy across companion papers.
 * [Gluon distributions and the price of a normalization](gluon-distributions.md) Which measurements can share sources, how quark mixing entered and when a momentum fraction came from another ensemble.
 * [Which covariant derivative product?](moment-order.md) Recover a symmetric traceless table, then separate two time-shift prescriptions with a gauge-field counterexample.
 * [How many fields must travel for a high moment?](moment-transport.md) Derive the exact coefficient space and one-step face ranks while retaining all orderings of the links.
