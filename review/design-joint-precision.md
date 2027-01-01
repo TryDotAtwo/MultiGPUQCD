@@ -15,6 +15,8 @@ A plan can lose on one observable, win on another, and be needed on only a fract
 
 These errors refer to the matched sample in the paper. They are **not** one-field variances. The [implementation report](https://arxiv.org/pdf/1401.6750) describes host sources, transfers, device contractions and momentum transforms in that generation of the workflow. Removing the two overhead columns from the costs would change the decision without demonstrating that the work could be omitted. The 18,628 measurements cannot be interpreted as 18,628 independent fields.
 
+For dependent fields, [the allocation along the chain](design-chain-allocation.md) determines whether the independent-block calculation applies. In particular, a random division of fields and two contiguous segments need different variances even at fixed counts.
+
 ## A change in campaign scope reverses the scalar decision
 
 Assume future independent blocks reproduce the reference statistics and relative errors, all error targets are statistically attainable and the rest of the work adds the same incremental $h$ node-seconds per measured field. Use resource time with additive charges. Denote the two loop costs by $c_i$ and the errors by $s_i,a_i$. For a single scalar measurement the fixed-error ordering reverses when
