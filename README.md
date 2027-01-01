@@ -1,15 +1,15 @@
 # MultiGPUQCD
 
-MultiGPUQCD is a research project to develop a lattice QCD library for multiple GPUs and compute nodes. The proposed library would derive valid computational alternatives from the physical problem and select among them using the data, available hardware and remaining work.
+[Read the literature and software review](review/README.md) · [Compare published measurements](review/measured-comparisons.md) · [Explore the software map](review/software-map.md)
 
-[Read the library design and its evidence](review/library.md) · [Explore the literature and software review](review/README.md)
+## Lattice QCD across GPUs and nodes
 
-## First study
+The review follows lattice calculations from ensemble generation through propagators and contractions to physical observables. It distinguishes published proposals, available implementations, measurements and production use. A result on a stencil, a solve or a simulation campaign has a different interpretation in each case.
 
-The initial study maps the literature and available software before choosing an implementation. It asks which approaches have been proposed, implemented and measured, which failed or only worked under particular assumptions, and where the available evidence still leaves an open question.
+The comparisons retain the action, observable, error criterion, lattice geometry, device count and included stages where the sources specify them. The [evidence conventions](review/README.md#how-to-interpret-the-evidence) explain how to read measurements, source inspections and unresolved discrepancies.
 
-The review covers the physics and numerical assumptions alongside the engineering. A solver, a measurement kernel and a full simulation answer different performance questions. Comparisons should make the observable, precision, lattice size, hardware, communication, memory use and end-to-end cost clear whenever the sources report them.
+## Project context
 
-Research notes and references belong in this repository. Original redistributable data and measurement tables belong in the [companion dataset](https://huggingface.co/datasets/TryDotAtwo/multigpuqcd-results).
+MultiGPUQCD is a research project on a future lattice QCD library. The [exploratory design notes](review/library.md) are separate from the literature findings. The project has no performance result of its own to report here.
 
-The design is a research proposal. The linked measurements are from the literature.
+The [companion dataset](https://huggingface.co/datasets/TryDotAtwo/multigpuqcd-results) is for redistributable data.
