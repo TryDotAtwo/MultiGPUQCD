@@ -88,6 +88,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Electric charge fluctuations](wb-charge.md) Connect discretization effects to source work, continuum checks and finite-volume controls.
 * [SIMULATeQCD campaigns](simulate-production.md) Separate RHMC scaling from dynamical static potentials and quenched magnetic measurements.
 * [The thermal equation of state](thermal-eos.md) Which HISQ and stout discrepancies remained after extrapolation, what adding charm changes and what Wilson flow revealed about the equation of motion.
+* [The strong coupling from step scaling, decoupling and static energy](running-coupling.md) A shared low-energy scale, the ALPHA campaign cost, twisted Yang–Mills flow, four-flavour QEX and reanalysis of HISQ fields.
 * [Moving-frame thermodynamics to 165 GeV](shifted-eos.md) Follow a changed temporal boundary through mass integration, the 130 million core-hour account, statistics allocation and the continuum pressure.
 * [Thermal spectroscopy on anisotropic lattices](fastsum.md) Distinguish changes of solver, instruction set, pion mass and temporal resolution in FASTSUM and inspect the truncated cold-correlator controls.
 * [Do the Wilson lines imply screening?](static-screening.md) Raw and vacuum-subtracted correlators on the same ensembles can give opposite answers. An exact two-dimensional counterexample tests the inference.
@@ -336,6 +337,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [From quark expressions to GPU reductions](contraction-code.md) QCT, Qlattice, bilocal blocks, Halide, harom, PyTorTractor and a pinned Tiramisu GPU generator and wrapper.
 * [Light-by-light scattering and adaptive summation](hlbl.md) Coordinate sampling, contacts, normalization and sampled-point storage in Qlattice.
 * [Thousands of pions at fixed charge](many-pions.md) Generating functions, dynamic range, statistics, finite-time energies and the map to chemical potential.
+* [Isospin density and the speed of sound](isospin.md) Direct pion-source scans, singular values versus complex eigenvalues, SLEPc, charge reconstruction, pressure bounds and a leading QED correction.
 * [From transfer-matrix moments to energy levels](spectroscopy.md) Prony, block Lanczos, the noise debate, missing levels and the consequences for sources and sinks.
 * [Which space does the operator basis span?](operator-bases.md) Compare opbasis, MHI and OpTion in source and trace projection coefficients to a Kπ resonance.
 * [Which two-baryon levels were resolved?](two-baryon-spectrum.md) The binding controversy across correlated data, competing spectral assumptions, physical channels and pole types.
