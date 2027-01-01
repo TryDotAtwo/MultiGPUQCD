@@ -1,0 +1,35 @@
+# What a two-meson spectrum costs
+
+[Distillation](distillation.md) · [Distributed implementations](distillation-code.md) · [Operator bases](operator-bases.md) · [Vector correlators](hvp-tail-record.md)
+
+The light vector channel has several related computational targets. Energies from a matrix of two-point functions can constrain a $\pi\pi$ phase shift. A timelike pion form factor also needs current matrix elements. A tail integral for vacuum polarization can be precise with only a few states well determined. A resonance analysis can need further levels in moving frames. These distinctions survive even when the same gauge fields, light propagators and operators enter the calculation.
+
+## What is included in the inversion count?
+
+* [Bali et al., Eq. 7 and conclusion](https://arxiv.org/pdf/1512.08678#page=4) use two dynamical light flavours near $m_\pi=150$ MeV, stochastic one-end and sequential propagators, fixing one constituent momentum to enable reuse. For the reported $8\times8$ matrices covering their frames, the $(\mathrm{light},\mathrm{strange})$ counts per configuration are $(824,80)$ at $L/a=48$ and $(808,120)$ at 64. Their factor of order 40 compares to 12+12 inversions for one smearing of stable hadrons. It reflects the restricted momenta and time separations of the box diagrams. The authors flag the cost of new momenta as the level density grows. [Machine attribution](https://arxiv.org/pdf/1512.08678#page=14) separates BQCD generation primarily on QPACE from use of Chroma and the openQCD deflated domain-decomposition solver. SuperMUC time is acknowledged.
+* [Andersen et al., Tables 1–2 and §2.2](https://arxiv.org/pdf/1808.05007#page=7) use stochastic LapH with light lines and the openQCD DFL_SAP_GCR solver on CLS ensembles. Their rank tracks **physical** spatial volume for a target smearing scale. The two $64^3\times128$ examples below differ in spacing and in dilution. The coarsest spacing, including D101, supplies scattering data only. The form factor is omitted there.
+* [Paul et al., Table 1](https://arxiv.org/pdf/2112.07385#page=3) extend this line of work to the large periodic physical-point E250 ensemble. The preliminary spectrum uses 210 configurations. The later [HVP analysis, Appendix D](https://arxiv.org/pdf/2411.07969#page=46) gives a different endpoint. Four levels suffice for its E250 reconstruction and adding higher states can lead to a small overshoot at earlier times. The cost of the preliminary spectrum cannot be divided by the later improvement in precision without a correspondence of datasets and stages.
+
+| CLS sample | Configurations in source | Laplacian rank | Light solves per configuration, decomposed |
+|---|---:|---:|---|
+| D101, $a\simeq0.086$ fm, $m_\pi\simeq220$ MeV | 303 | 928 | $4(16)(6\cdot2+2\cdot8)=1792$ |
+| D200, $a\simeq0.064$ fm, $m_\pi\simeq200$ MeV | 558 | 448 | $4(8)(5\cdot2+2\cdot8)=832$ |
+| E250, $96^3\times192$, $m_\pi L\simeq4.1$ | 210 | 1536 | $4(16)(6\cdot4+2\cdot12)=3072$ |
+
+The factors are spin, interlaced Laplacian projectors, then the sum of fixed-line noises times source times and relative-line noises times time projectors. E250 geometry is also given in the [Lattice 2024 presentation, slide 3](https://conference.ippp.dur.ac.uk/event/1265/contributions/7445/attachments/5837/7696/miller_pipi_scattering_lattice_2024.pdf#page=3). Noise permutations and momentum projections add work after solves. Rank alone predicts none of these three solve totals.
+
+## Where the lattice fields disappear
+
+For the earlier CLS calculation [§2.2, pp. 9–10](https://arxiv.org/pdf/1808.05007#page=9) gives unusually informative, approximate shares across machines. Inversion accounts for 70–80%, building hadron sources and sinks in three dimensions for 20–26%, and the final contractions of noise and dilution indices for 1–5%. Laplacian vectors are computed for the solves, discarded to save storage and recomputed for construction. The 1–3% for eigenvectors is already inside this accounting. The authors expect global reorthogonalization to become onerous at larger rank. Inversions still dominate in their boxes through about 5.5 fm. Neither the crossover nor a device-specific profile follows from these ranges.
+
+An unsmeared vector current requires access to the unprojected quark sinks. The calculation exploits $\gamma_5$-hermiticity to put those fields at the sink, builds the current functions while they are resident, then projects and stores the sinks. A stored projected propagator alone generally lacks the discarded components. The distinction matters when interpreting a later reuse of a spectroscopy dataset for a new observable.
+
+## Exact and stochastic at physical masses
+
+[Boyle et al., Table 1 and Figs. 3–5](https://arxiv.org/pdf/2112.09804#page=6) make a sharper comparison on $48^3\times96$ domain-wall fields. They vary smearing and then compare stochastic to exact distillation at **fixed rank 64**. The light-strange vector ground-state test uses an error times $\sqrt{N_{\rm inv}}$. Stochastic results still miss the gauge-noise reference at the largest tested interlacing of 32. The test treats 12 time translations as independent at low statistics, checks progressive binning and explicitly limits its reach to a simple correlator. It cannot determine the uncertainty on all excited levels or a pole at equal machine time.
+
+There is an internal normalization ambiguity in both [the proceedings](https://pos.sissa.it/396/435/pdf#page=6) and the preprint. The table gives 32, 64, 128 and 256 inversions for interlacing 4, 8, 16 and 32. The caption's $2N_\eta L_I$ with $N_\eta=2$ gives half each entry. Full spin dilution with four spin components gives $4N_\eta L_I$, consistent with the rows and the text's equal-count comparison to $4N_{\rm vec}=256$. This explains the reading used here. The printed material alone does not determine which normalization was passed to the plotting code.
+
+The first variational study used even time slices. [The next report, §§1–3](https://arxiv.org/pdf/2211.16601#page=2) describes light and strange inversions on every slice with Grid and Hadrons. [The full paper, §§II–III](https://arxiv.org/pdf/2406.19193#page=9) uses 90 configurations and 96 time origins averaged with equivalent momenta and rows into one estimator per configuration. Exact rank 64 implies $4\cdot64\cdot96=24\,576$ source columns **per flavour** for this coverage. The 2,000 low Dirac modes used for light-quark deflation on CPU and GPU are a separate basis. The paper specifies mixed-precision red-black preconditioned CG. It gives no matched CPU/GPU timing comparison for the full analysis.
+
+[The public data description](https://repository.cern/records/vy9x7-bzn92) identifies HDF5 Wick diagrams after meson-field products and traces, before lattice-irrep projection. This is a useful boundary for reanalysis. Such data permit changes downstream of the contractions within the recorded choices. They do not expose solver traffic, alternative smearings or new Wick diagrams. The [letter](https://arxiv.org/abs/2406.19194), full paper and release describe one calculation.
