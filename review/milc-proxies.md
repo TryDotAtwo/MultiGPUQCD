@@ -1,0 +1,35 @@
+# What survives when MILC becomes a benchmark
+
+A serial generator, many independent copies, a resident matrix kernel and a distributed trajectory have all appeared under the MILC name or as proxies for it. The copy count, the array size and even the meaning of elapsed time change across these studies.
+
+## A serial simulation and a throughput score
+
+[The SPEC CPU2006 433.milc specification](https://www.spec.org/cpu2006/Docs/433.milc.html) identifies the serial su3imp gauge-field generator. Its sample has two flavors, a 28³ × 96 lattice, one trajectory of 125 steps at 0.008, update error per site 0.00005 and propagator error 0.00001. The text distinguishes the three data sets by volume and specifies fresh initialization and discarded final fields for SPEC. The sample is not an independent identification of the exact reference volume used by every score.
+
+[Lenovo's result, p. 2, row 433.milc](https://spec.org/cpu2006/results/res2015q3/cpu2006-20150713-37153.pdf#page=2) gives **144 copies**, with base times of 922, 921 and 922 s on an E7-8870 v3 system. This is a rate run of independent serial copies. It measures throughput under contention, without partitioning one field over 144 ranks. Compare the [64-core EC2 case](commodity-clusters.md), which actually communicates during a MILC calculation, and the [OLCF-6 trajectory descriptions](milc-campaign.md), which specify much larger global work.
+
+## The operation, its inputs and its timer
+
+The [NERSC SU3_Bench project](https://gitlab.com/NERSC/nersc-proxies/su3_bench) traces its kernel to MILC's mult_su3_nn. The [original 2020 presentation](https://p3hpcforum2020.alcf.anl.gov/wp-content/uploads/sites/8/2020/09/P3HPC_Doerfler_Day-1.pdf) identifies more realistic memory access as future work. The following source links refer to the public master branch. They document the baseline semantics, without identifying a particular conference build.
+
+* For each site i and direction j the result is a complex 3 × 3 product C[i,j] = A[i,j] B[j]. The four matrices B are shared over sites. [Tithi et al., Figs. 1–3](https://arxiv.org/pdf/2103.00571#page=2) describe reduced, padded site records of 320 B in FP32 and 640 B in FP64. At 32⁴ each of A and C occupies 320 MiB in FP32 and all of B takes 288 bytes. There is no neighbor field, halo exchange or Krylov reduction.
+* In the [driver](https://gitlab.com/NERSC/nersc-proxies/su3_bench/-/raw/master/su3_nn_bench.cpp) the ordinary initializer fills **every entry** of the four A matrices with 1 and every entry of B with 1/3, unless RANDOM_INIT changes the input. These are not samples of SU(3) gauge links. The validation loop recomputes entries and uses assertions at tolerance 10⁻⁶. This tests arithmetic on the chosen input when assertions are enabled. It does not test gauge covariance or convergence of a solve.
+* The same driver reports 864 real operations per site per iteration and computes its byte count from the sizes of A, C and B. This counts whole site records including padding and charges B once per array pass. It is a defined effective bandwidth. Cache traffic, transactions and measured HBM bytes can differ.
+* The [CUDA version](https://gitlab.com/NERSC/nersc-proxies/su3_bench/-/raw/master/mat_nn_cuda.hpp) selects one device, copies A and B, synchronizes after warmup, times the launch loop through a final device synchronization, then copies C back. The [OpenACC version](https://gitlab.com/NERSC/nersc-proxies/su3_bench/-/raw/master/mat_nn_openacc.hpp) maps the site loop to gangs and collapses the three inner output loops. Those give 4 × 3 × 3 output entries per site. A programming-model comparison can change these implementations as well as the timer.
+
+## Why two portability studies report different effects
+
+| Evidence | Included work | Observation and limit |
+| --- | --- | --- |
+| [Davis et al., §§IV.D and VI, earlier comparison](https://www.osti.gov/servlets/purl/2305595#page=7) | The authors explicitly moved the SU3_Bench timers to include host–device movement. | In the [profiled CUDA and Kokkos comparison](https://www.osti.gov/servlets/purl/2305595), both spend about 39 ms in kernel execution. Kokkos spends about 56% longer **in data movement**, attributed to pageable versus pinned host memory. That percentage is not a total-time ratio. |
+| [ICS 2025, Table 4](https://pssg.cs.umd.edu/assets/papers/2025-06-portability-ics.pdf#page=7) | 32⁴, 100,000 iterations, 10,000 warmups. Three runs averaged. The authors report data movement below 2% relative to device kernel time and plot GPU kernel time. | The long resident loop gives much less weight to the entry and exit copies. There is no conflict with a transfer penalty in the other experiment. |
+| [ICS 2025, §7.2.4](https://pssg.cs.umd.edu/assets/papers/2025-06-portability-ics.pdf#page=11) | The OpenACC port initially exposes 36 threads of a 128-thread block. The authors collapse four loops and also align the complex type. | Alignment reduces global load and store instruction counts for the affected NVIDIA ports. The authors report no effect from alignment on AMD. The combined OpenACC change does not isolate the two contributions. |
+
+The [project description](https://pssg.cs.umd.edu/research/performance-portability/) also distinguishes applications, languages and compilers. The 2025 study uses ROCmCC for OpenMP SU3_Bench on AMD where other applications use Clang. A result for that combination cannot rank a language independently of the code generation and input.
+
+## A simulated machine and a partially connected FPGA
+
+* [Tithi et al., §§4–5, Fig. 10](https://arxiv.org/pdf/2103.00571#page=9) attribute a Xeon performance loss to constructor-driven first touch and NUMA placement. Their PIUMA result uses a cycle-accurate simulator with warmups removed. At 32⁴ in FP64 with four iterations they report parity near 16 cores and a 1.48× advantage for 32 PIUMA cores over 32 Xeon cores. The PIUMA side is a simulation.
+* The [IWOCL 2021 listing and U280 table](https://www.iwocl.org/wp-content/uploads/02-iwocl-syclcon-2021-doerfler-slides.pdf#page=10) use two of 32 HBM channels, one for reads and one for writes. The single-work-item version moves from 0.167 to 4.61 GB/s with a local scratchpad and falls to 1.23 GB/s when the copy and compute loops are combined. The authors attribute the regression to loss of burst reads. The table's 35.2% and the next slide's 35.3% refer to the quoted sustained **single-channel** rate of 13.1 GB/s.
+
+These results document constraints on a local computation. [Wilson and smearing on FPGAs](fpga.md), [distributed stencil ports](portable-kernels.md) and [the MILC application](milc-campaign.md) include different dependencies and different correctness tests. In the official [CORAL](https://asc.llnl.gov/coral-benchmarks), [CORAL-2](https://asc.llnl.gov/coral-2-benchmarks) and [SPEChpc 2021](https://www.spec.org/hpc2021/docs/overview.html) lists examined here, no corresponding standalone lattice-QCD item was identified. QMCPACK is an electronic-structure application, despite the shared Monte Carlo terminology.
