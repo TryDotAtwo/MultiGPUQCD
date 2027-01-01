@@ -1,0 +1,33 @@
+# When fewer bits change the gauge theory
+
+[Review](README.md) · [Compressed records](field-compression.md) · [Early OpenCL results](opencl-fermions.md) · [Independent devices and domains](heterogeneous-slabs.md) · [Thermalization](statistics-and-master-fields.md)
+
+“Bits per link” can refer to three operations. One reconstructs redundant entries of a constrained matrix. Another rounds an existing ensemble onto a mesh. A third restricts the states that a Markov chain may visit. Their error tests are different. Several studies motivated by quantum simulation contain **classical lattice Monte Carlo** measurements on this distinction.
+
+## Reconstruction and projection
+
+[Demchik, 2011, pp. 31–33](https://inspirehep.net/files/0312652e68bc723441609eca58a41071#page=3) describes OpenCL pure SU(3) with 12 single-precision numbers per link and double-precision measurement and averaging. The missing row of a special unitary matrix is constrained. The cluster runs separate parameter jobs, so its aggregate peak gives no rate for a distributed field. The later [QCDGPU account](heterogeneous-slabs.md) distinguishes several parallel modes. Neither precision of the measurements nor exact reconstruction in real arithmetic proves that update errors vanish.
+
+[Hackett et al., §§II–III, Figs. 10–11](https://arxiv.org/pdf/1811.03629#page=5) instead **project previously generated** four-dimensional SU(2) fields onto finite sets, comparing fixed-point truncation, distance-based projection and action-preserving rounding. The inputs include 1,000 $12^4$ configurations at $\beta=2$ and finite-temperature $12^3\times6$ ensembles. In their [six-bit example](https://arxiv.org/pdf/1811.03629#page=11), the error in the static potential at $r/a=2$ can be as low as 6%, with at least 15% for the other listed quantities including the plaquette. At about seven bits they summarize a scale of 10% for short distances and 2% for long distances. The choice of projection also matters at a common mesh size.
+
+This is an observable test of lossy representation on those samples. The paper raises communication as an application. It gives no multi-GPU time with packing, halos and reconstruction, and the projected distribution need not equal that from updating directly on the mesh.
+
+## What happens when the generator is restricted?
+
+[Petcher and Weingarten, 1980](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.22.2465) found evidence of a first-order transition in each of three discrete SU(2) subgroups. Yet the largest, the binary icosahedral group, reproduced several SU(2) observables over a range of couplings. Both observations can hold. The range covered by the observable comparison matters.
+
+[Hartung et al.](https://arxiv.org/pdf/2201.09625) compare finite subgroups with families of point sets that can be refined without group closure. Their [conference account, §§3–4](https://arxiv.org/pdf/2212.09496#page=6) uses ten hits per link on $8^4$, compares hot and cold starts and measures the plaquette. At $\beta=3$, uniform weights on the linear and volleyball partitions leave a persistent discrepancy which the authors relate to uneven point density. Voronoi weights address that problem. The Fibonacci sets agree at $n\ge128$ in this comparison and reach higher freezing couplings at fixed size in the reported scan. The freezing diagnostic uses finite runs, including increased thermalization for Fibonacci sets. The quoted resolution is conditional on the coupling, observable, algorithm and statistics.
+
+## Why two SU(3) conclusions differ
+
+| Study | Physical change and result | Limit |
+|---|---|---|
+| [Bhanot and Rebbi, 1981](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.24.3319) | The four-dimensional Wilson action on five finite SU(3) subgroups exhibited first-order freezing before the desired scaling regime. | Five groups and this action. |
+| [Alexandru et al., Eqs. (1), (3), Figs. 2–3](https://arxiv.org/pdf/1906.11213#page=3) | For $S(1080)$, add a second plaquette term proportional to $\mathrm{Re\,Tr}(U_p^2)$, with $\beta_1=-0.1267\beta_0+0.253$. They reach roughly 0.08 fm and extrapolate $T_c\sqrt{t_0}=0.2489(11)$, consistent with quoted SU(3) values 0.2489(14) and 0.2473(7). | The authors see a possible minimum spacing along this trajectory and leave smaller spacings unresolved. Fitting to $a=0$ does not demonstrate access to arbitrarily small $a$. |
+| [Ji, Lamm and Zhu, §§VI–VII](https://arxiv.org/pdf/2005.14221#page=9) | Integrating out group-space fluctuations gives a cumulant expansion. The third-order single-plaquette study shows agreement with empirical actions at intermediate couplings. | Large second-to-third order changes and omitted contributions limit extrapolation. |
+| [Alexandru et al., Tables I–III and Fig. 2](https://arxiv.org/pdf/2112.08482#page=3) | Three $S(1080)$ ensembles at 0.08–0.16 fm, roughly 650,000 configurations per ensemble described as independent, with a separate SU(3) calibration. The lowest $A_1^{++}$, $E^{++}$ and $A_1^{-+}$ glueball masses agree at the percent level within errors after fits linear in $a^2/t_0$. | The authors discuss a finite-spacing discrepancy in the negative-parity calibration. Measuring loop operators dominated computing time. Faster group updates alone would miss that cost. |
+| [Assi and Lamm, Figs. 2–3 and Tables X–XI](https://arxiv.org/pdf/2405.12204#page=9) | Static potential ratios from 32,000 configurations at an inferred $a=0.085(4)$ fm probe how SU(3) representations split on restriction to $\Sigma(1080)$. Four one-to-one restrictions are within their 5% Casimir-scaling comparison. Some split channels show tension. | The 5% reference comes from earlier SU(3) scaling violations. With noisy unsmeared loops some channels allow only two or three time separations. This is not a bound for other observables. |
+
+In particular the later temperature and mass fits concern a changed action in a finite window. These results do not overturn the original Wilson-action observation. There is no demonstrated replacement here for dynamical SU(3) fermions at fixed physical masses and target accuracy.
+
+A different limit gives a useful caution. [Pásztor and Pesznyák, 2026](https://arxiv.org/pdf/2609.07886) compare $2+1$ dimensional U(1) and $\mathbb Z_N$ on anisotropic lattices, holding the Hamiltonian coupling fixed as the temporal spacing vanishes. They derive different growth laws for the temporal coupling and check the trajectories against exact diagonalization. Finite-$N$ deviations persist even away from freezing. This test concerns a continuous-time limit and an Abelian theory. It explains why an isotropic plaquette comparison alone cannot establish Hamiltonian accuracy.
