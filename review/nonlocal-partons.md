@@ -1,6 +1,6 @@
 # Nonlocal nucleon structure from the same propagators
 
-[Local moments](mellin.md) · [Distillation](distillation.md) · [Disconnected loops](loop-queries.md) · [Corrected measurements](corrected-measurements.md)
+[Gluon distributions](gluon-distributions.md) · [Local moments](mellin.md) · [Distillation](distillation.md) · [Disconnected loops](loop-queries.md) · [Corrected measurements](corrected-measurements.md)
 
 For a straight spatial Wilson line the basic quark observable involves a matrix element of $\bar\psi(0)\Gamma W(0,z)\psi(z)$ in a hadron with momentum $P$. The lattice data cover a finite set of momenta, separations and Euclidean times. A count of these data is distinct from the number of solves, and neither count measures the resolution in the momentum fraction $x$.
 
@@ -8,7 +8,7 @@ For a straight spatial Wilson line the basic quark observable involves a matrix 
 
 ## When two publications share a measurement
 
-[Alexandrou et al., Eq. 14 and Table II](https://arxiv.org/pdf/1902.00587#page=8) and the [pseudo-distribution analysis, Table I](https://arxiv.org/pdf/2005.02102#page=5) use a two-flavour maximally twisted clover ensemble at $m_\pi=130.4(4)$ MeV, $a=0.0938(2)(3)$ fm and $48^3\times96$. For the unpolarized $\gamma^0$ insertion the measurement record at source–sink separation $12a$ is as follows.
+[Alexandrou et al., Eq. 14 and Table II](https://arxiv.org/pdf/1902.00587#page=8) and the [pseudo-distribution analysis by Bhat et al., Table I](https://arxiv.org/pdf/2005.02102#page=5) use a two-flavour maximally twisted clover ensemble at $m_\pi=130.4(4)$ MeV, $a=0.0938(2)(3)$ fm and $48^3\times96$. For the unpolarized $\gamma^0$ insertion the measurement record at source–sink separation $12a$ is as follows.
 
 | Boost, GeV | Configurations | Reported measurements | Relation to the quasi analysis |
 |---:|---:|---:|---|
