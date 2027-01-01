@@ -434,6 +434,8 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Direct sign and phase ensembles](sign-ensembles.md) Mean-sign precision, the real projection, and the different dense kernels used for acceptance and measurement.
 * [Sign nodes and observable variance](sign-observables.md) A conditional divergence of a density estimate and an interpolation with a convex independent-draw objective.
 * [Direct tests of continuation](real-density-tests.md) Same-box comparisons, noisy versus exact derivatives and a low-temperature rooting artifact.
+* [Multi-GPU Grassmann contractions at strong coupling](strong-coupling-tensors.md) The three-colour finite-density endpoint, comparison with dual Monte Carlo, and what the higher-order expansion tested.
+* [Parallel tensor renormalization](tensor-distribution.md) How bond indices and intermediate tensors were distributed, which GPU comparisons used Ising spins and what the open code implements.
 
 ### Complex Langevin and finite volume pairing
 
@@ -514,6 +516,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Neural Wilson–clover preconditioners](learned-preconditioners.md) Compare high-mode layers, covariant pooling, longer paths and discrepancies in the reported stopping tolerance.
 * [The GPT path into FGMRES](ptc-code.md) Normalized training pairs, right versus left inverse residuals and histories censored by layer-dependent limits.
 * [Learning the multigrid setup](learned-setup.md) Separate sequential mode transport from amortization across fields with setup times, transfer records and failures.
+* [Neural prolongation in live Wilson HMC](gauge-rice.md) Gauge-RICE code and timing records, transfer to larger fields, source matching, precision and the limits of a single-device trajectory comparison.
 * [Two costs for neural CG](schwinger-cg.md) How two operation tables reverse the value of repeated solves, plus source, tolerance and shape issues in the JAX paths.
 * [What GMRES bounds](gmres-bound.md) Match the objective in the Wilson propagator comparison and test the claimed polynomial bound on an explicit four-dimensional field.
 * [An exact one-hop baseline](one-hop-fit.md) Compute a shared optimum from oriented plaquette moments. Relate published spin weights to the message size.
