@@ -96,6 +96,7 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 * [Magnetic insertions](magnetic-lines.md) Reuse ordered products or contract all separations by transforms while retaining temporal winding.
 * [HISQ solver reuse and HVP](milc-hvp-scope.md) Derive two multigrid crossovers and distinguish propagator tasks from wall sources and eigenpairs.
 * [Kaon kinematics and a change in resource cost](kaon-campaign.md) Separate periodic and G-parity calculations, trajectory time and node-hours, and the split-grid measurement stage.
+* [Neutral-kaon mixing and the split in the bag parameters](kaon-mixing.md) The same hadronic data, competing intermediate schemes, a revised anomalous dimension and overlapping ensembles change the interpretation of the disagreement.
 * [Rare decays and neutral-kaon mixing](rare-weak.md) Compare error reduction before fitting, evidence for the sign of a form factor, reuse across observables and a missing counterterm calculation.
 * [Heavy quarks with an initial time](heavy-evolution.md) FASTNRQCD, Chroma and thermal B mesons. Separate source parallelism, wall identity, gauge copies and time dependence.
 * [Heavy-meson form factors](heavy-recoil.md) Recoil and mass coverage across three actions, disputed continuum fits for scalar currents and two overlapping blinded programs.
@@ -380,6 +381,9 @@ The [evidence conventions](#how-to-interpret-the-evidence) distinguish measureme
 ### Gauge fixing and electromagnetism
 
 * [Gauge fixing on many devices](gauge-fixing.md) Separate copy choice, convergence, timing and temporal links in cuLGT, MILC, GLU, QUDA and Grid.
+* [Gauge fixing in momentum subtraction](npr-gauge.md) Separate tests of copy selection, residual gauge error and inversion tolerance explain a changed interpretation of long Wilson lines.
+* [The smaller conversion with the larger total error](npr-bilinears.md) Overlap, domain-wall and HISQ calculations expose different infrared, perturbative and extrapolation errors for scalar and tensor bilinears.
+* [Momentum sources and open-index vertex reductions](npr-code.md) Chroma and Hadrons follow different external kinematics, path, gamma, phase and tensor-product conventions down to Grid reductions.
 * [A removed Fourier mode and a long open line](fix-cutoff.md) An exact SU(3) field with positive divergence, zero functional change and a finite open-line error.
 * [How a color permutation changes a Coulomb test](glu-metric.md) The contracted components of GLU's search and stopping metric and their relation to the invariant norm.
 * [Which Fourier operations cross ranks?](temporal-fft.md) Grid packing to MPI, the QUDA transform count and the linearized effect of mixing time in Coulomb gauge.
